@@ -46,6 +46,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-xl bg-white border border-border flex items-center justify-center text-navy hover:text-blue-electric hover:border-blue-electric/40 transition-colors shadow-xs"
                 title="GitHub Profile"
+                aria-label="Vivek Rathod on GitHub"
               >
                 <GithubIcon className="w-4 h-4" />
               </a>
@@ -55,6 +56,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-xl bg-white border border-border flex items-center justify-center text-navy hover:text-blue-electric hover:border-blue-electric/40 transition-colors shadow-xs"
                 title="LinkedIn Profile"
+                aria-label="Vivek Rathod on LinkedIn"
               >
                 <LinkedinIcon className="w-4 h-4" />
               </a>
@@ -62,6 +64,7 @@ export const Footer: React.FC = () => {
                 href={`mailto:${PERSONAL_INFO.email}`}
                 className="w-9 h-9 rounded-xl bg-white border border-border flex items-center justify-center text-navy hover:text-blue-electric hover:border-blue-electric/40 transition-colors shadow-xs"
                 title="Send Email"
+                aria-label="Email Vivek Rathod at vr6011171@gmail.com"
               >
                 <Mail className="w-4 h-4" />
               </a>
@@ -71,6 +74,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="px-2.5 py-1.5 rounded-xl bg-white border border-border text-navy hover:text-blue-electric hover:border-blue-electric/40 transition-colors shadow-xs text-xs font-mono font-semibold"
                 title="TryHackMe Profile"
+                aria-label="Vivek Rathod on TryHackMe"
               >
                 THM
               </a>

@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+.prerender-tmp/
 *.tsbuildinfo
 
 # Environment variables (never commit secrets)

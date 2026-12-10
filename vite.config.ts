@@ -50,7 +50,7 @@ function localContactApiPlugin(mode: string): Plugin {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   plugins: [react(), localContactApiPlugin(mode)],
   resolve: {
     alias: {
@@ -61,16 +61,19 @@ export default defineConfig(({ mode }) => ({
     port: 5173,
     host: true,
   },
-  build: {
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          three: ['three'],
-          framer: ['framer-motion'],
-          lucide: ['lucide-react'],
+  build: isSsrBuild
+    ? {
+        emptyOutDir: true,
+      }
+    : {
+        rollupOptions: {
+          output: {
+            manualChunks: {
+              'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+              three: ['three'],
+              lucide: ['lucide-react'],
+            },
+          },
         },
       },
-    },
-  },
 }));

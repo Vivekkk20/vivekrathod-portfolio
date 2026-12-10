@@ -1,77 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vivekrathod-portfolio.vercel.app/images/vivek-portrait.jpg</image:loc>
+      <image:title>Vivek Rathod — Cybersecurity Student</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://vivekrathod-portfolio.vercel.app/og-image.png</image:loc>
+      <image:title>Vivek Rathod Portfolio</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/about</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/about</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vivekrathod-portfolio.vercel.app/expertise</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/expertise</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/experience</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/experience</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/education</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/education</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/projects</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/projects</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/projects/stegovault</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/projects/stegovault</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/projects/securevault</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/projects/securevault</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/projects/file-integrity-checker</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/projects/file-integrity-checker</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/projects/netguard-vulnerability-scanner</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/projects/netguard-vulnerability-scanner</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/projects/smartpark-management-dashboard</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/projects/smartpark-management-dashboard</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/projects/ai-cybersecurity-learning-ctf-platform</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/projects/ai-cybersecurity-learning-ctf-platform</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/certifications</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/certifications</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/certifications/all</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://vivek-rathod-portfolio.lovable.app/contact</loc>
+    <loc>https://vivekrathod-portfolio.vercel.app/contact</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

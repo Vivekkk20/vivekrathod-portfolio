@@ -126,10 +126,14 @@ export const HeroPortrait3D: React.FC = () => {
             {/* Sharp Rectangular Photograph Window */}
             <div className="relative border border-navy/25 bg-surface-100 overflow-hidden aspect-[5/6]">
               <picture>
-                <source srcSet="/images/vivek-portrait.webp" type="image/webp" />
+                <source
+                  srcSet="/images/vivek-portrait-480.webp 400w, /images/vivek-portrait.webp 800w"
+                  sizes="(max-width: 640px) 290px, (max-width: 1024px) 340px, 385px"
+                  type="image/webp"
+                />
                 <img
                   src="/images/vivek-portrait.jpg"
-                  alt="Vivek Rathod — Cybersecurity Student"
+                  alt="Vivek Rathod — Cybersecurity Student and B.Sc. Cyber Digital Science Undergraduate"
                   width={800}
                   height={800}
                   fetchPriority="high"

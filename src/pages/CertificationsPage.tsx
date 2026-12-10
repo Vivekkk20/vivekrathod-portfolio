@@ -1,9 +1,12 @@
-import React, { useState, useMemo } from 'react';
+import React, { Suspense, useState, useMemo } from 'react';
 import { Search, ArrowRight } from 'lucide-react';
 import { Card3D } from '../components/common/Card3D';
-import { CertificateModal } from '../components/common/CertificateModal';
 import { CERTIFICATES_DATA } from '../data/portfolioData';
 import { Certificate } from '../types';
+
+const CertificateModal = React.lazy(() =>
+  import('../components/common/CertificateModal').then((m) => ({ default: m.CertificateModal }))
+);
 
 export const CertificationsPage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
@@ -262,10 +265,14 @@ export const CertificationsPage: React.FC = () => {
       </div>
 
       {/* Lightbox Modal */}
-      <CertificateModal
-        certificate={activeModalCert}
-        onClose={() => setActiveModalCert(null)}
-      />
+      {activeModalCert && (
+        <Suspense fallback={null}>
+          <CertificateModal
+            certificate={activeModalCert}
+            onClose={() => setActiveModalCert(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

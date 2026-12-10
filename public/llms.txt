@@ -1,0 +1,25 @@
+# Vivek Rathod
+
+> Official portfolio of Vivek Rathod — B.Sc. Cyber Digital Science student at Savitribai Phule Pune University (SPPU), Nashik, India, focused on Offensive Security, SOC Operations, Vulnerability Assessment, and practical security tooling.
+
+- Website: https://vivekrathod-portfolio.vercel.app/
+- Location: Nashik, Maharashtra, India
+- Education: B.Sc. Cyber Digital Science (2025–2028), K. K. Wagh Arts, Commerce and Science and Computer Science College, Savitribai Phule Pune University (SPPU)
+- Experience: Cybersecurity Intern, Bits and Bytes Services
+- Contact: vr6011171@gmail.com
+
+## Primary Pages
+- [Home](https://vivekrathod-portfolio.vercel.app/): Overview of Vivek Rathod, focus areas, projects, certifications, and contact
+- [About](https://vivekrathod-portfolio.vercel.app/about): Biography, focus domains, and learning profiles on TryHackMe and Hack The Box
+- [Expertise](https://vivekrathod-portfolio.vercel.app/expertise): Offensive security, networking, Python/C development, and defensive SOC skills
+- [Experience](https://vivekrathod-portfolio.vercel.app/experience): Cybersecurity Internship details at Bits and Bytes Services
+- [Education](https://vivekrathod-portfolio.vercel.app/education): Academic degree details and learning objectives
+- [Projects](https://vivekrathod-portfolio.vercel.app/projects): Six practical security and software engineering projects (StegoVault, SecureVault, File Integrity Checker, NetGuard Scanner, SmartPark 3D, CYBERSEC AI)
+- [Certifications](https://vivekrathod-portfolio.vercel.app/certifications): Industry simulations and cybersecurity training credentials
+- [Contact](https://vivekrathod-portfolio.vercel.app/contact): Direct contact form and verified profile links
+
+## Verified External Profiles
+- GitHub: https://github.com/Vivekkk20
+- LinkedIn: https://www.linkedin.com/in/vivek-rathod-06871335a
+- TryHackMe: https://tryhackme.com/p/vivekkk20
+- Hack The Box: https://app.hackthebox.com/profile/overview

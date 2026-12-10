@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 
 export interface Button3DProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -73,22 +74,42 @@ export const Button3D: React.FC<Button3DProps> = ({
   );
 
   if (href) {
+    const { title, 'aria-label': ariaLabel } = props;
+    const accessibleLabel = ariaLabel || title;
+
     if (external) {
       return (
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
+          title={title}
+          aria-label={accessibleLabel}
           className={cn(combinedClasses, 'group')}
         >
           {content}
         </a>
       );
     }
+    if (href.startsWith('/') && !download) {
+      return (
+        <Link
+          to={href}
+          title={title}
+          aria-label={accessibleLabel}
+          className={cn(combinedClasses, 'group')}
+          onClick={onClick as any}
+        >
+          {content}
+        </Link>
+      );
+    }
     return (
       <a
         href={href}
         download={download}
+        title={title}
+        aria-label={accessibleLabel}
         className={cn(combinedClasses, 'group')}
         onClick={onClick as any}
       >

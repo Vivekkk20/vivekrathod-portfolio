@@ -24,7 +24,7 @@ export default {
           950: '#060E18',
         },
         blue: {
-          electric: '#0066FF',
+          electric: '#005CE6',
           deep: '#0F172A',
         },
         cyan: {
@@ -37,8 +37,8 @@ export default {
         },
         text: {
           main: '#17243A',
-          muted: '#65758B',
-          light: '#8898AA',
+          muted: '#526277',
+          light: '#6E7F94',
         }
       },
       fontFamily: {

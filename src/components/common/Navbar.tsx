@@ -85,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
           </Link>
 
           {/* Desktop Navigation - Primary Links */}
-          <nav className="hidden xl:flex items-center gap-0.5 bg-surface-100/90 p-1 rounded-2xl border border-border/80 shadow-xs">
+          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-0.5 bg-surface-100/90 p-1 rounded-2xl border border-border/80 shadow-xs">
             {navLinks.map((link) => {
               const active = isLinkActive(link.path);
               return (

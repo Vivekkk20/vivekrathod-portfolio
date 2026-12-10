@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Car,
@@ -8,12 +8,20 @@ import {
 } from 'lucide-react';
 import { GithubIcon } from '../../components/common/Icons';
 import { Button3D } from '../../components/common/Button3D';
-import { SmartPark3D } from '../../components/projects/SmartPark3D';
 import { PROJECTS_DATA } from '../../data/portfolioData';
+
+const SmartPark3D = React.lazy(() =>
+  import('../../components/projects/SmartPark3D').then((m) => ({ default: m.SmartPark3D }))
+);
 
 export const SmartParkPage: React.FC = () => {
   const project = PROJECTS_DATA.find((p) => p.slug === 'smartpark-management-dashboard')!;
   const [showQrModal, setShowQrModal] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 space-y-16">
@@ -115,7 +123,21 @@ export const SmartParkPage: React.FC = () => {
           </p>
         </div>
 
-        <SmartPark3D />
+        {isClient ? (
+          <Suspense
+            fallback={
+              <div className="h-[440px] sm:h-[520px] rounded-3xl bg-surface-100 border border-border flex items-center justify-center text-xs text-text-muted">
+                Loading interactive 3D parking visualizer...
+              </div>
+            }
+          >
+            <SmartPark3D />
+          </Suspense>
+        ) : (
+          <div className="h-[440px] sm:h-[520px] rounded-3xl bg-surface-100 border border-border flex items-center justify-center text-xs text-text-muted">
+            Interactive 3D Parking Lot Visualizer (WebGL)
+          </div>
+        )}
       </div>
 
       {/* Features & Billing System */}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ShieldAlert,
@@ -18,7 +18,6 @@ import { GithubIcon, LinkedinIcon } from '../components/common/Icons';
 import { Button3D } from '../components/common/Button3D';
 import { Card3D } from '../components/common/Card3D';
 import { HeroPortrait3D } from '../components/hero/HeroPortrait3D';
-import { CertificateModal } from '../components/common/CertificateModal';
 import {
   PERSONAL_INFO,
   PROJECTS_DATA,
@@ -26,6 +25,10 @@ import {
   SKILL_CATEGORIES,
 } from '../data/portfolioData';
 import { Certificate } from '../types';
+
+const CertificateModal = React.lazy(() =>
+  import('../components/common/CertificateModal').then((m) => ({ default: m.CertificateModal }))
+);
 
 export const HomePage: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
@@ -398,7 +401,8 @@ export const HomePage: React.FC = () => {
 
               <div className="space-y-1">
                 <p className="text-sm font-semibold text-blue-electric">
-                   Phule Pune University (SPPU)</p>
+                  {PERSONAL_INFO.university}
+                </p>
                 <p className="text-xs text-text-muted">
                   K. K. Wagh Arts, Commerce and Science and Computer Science College, Nashik · 2025–2028
                 </p>
@@ -646,10 +650,14 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Certificate Modal Lightbox (Preserved) */}
-      <CertificateModal
-        certificate={selectedCert}
-        onClose={() => setSelectedCert(null)}
-      />
+      {selectedCert && (
+        <Suspense fallback={null}>
+          <CertificateModal
+            certificate={selectedCert}
+            onClose={() => setSelectedCert(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

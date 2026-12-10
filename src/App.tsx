@@ -1,11 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
-import { ArrowUp } from 'lucide-react';
+import React, { Suspense, useState, useEffect } from 'react';
+import { Routes, Route, useLocation, Link } from 'react-router-dom';
+import { ArrowUp, ShieldAlert, ArrowLeft } from 'lucide-react';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { ScrollProgress } from './components/common/ScrollProgress';
 import { CustomCursor } from './components/common/CustomCursor';
-import { CommandPalette } from './components/common/CommandPalette';
+import { SeoHead } from './components/seo/SeoHead';
+
+const CommandPalette = React.lazy(() =>
+  import('./components/common/CommandPalette').then((m) => ({ default: m.CommandPalette }))
+);
 
 // Pages
 import { HomePage } from './pages/HomePage';
@@ -30,6 +34,35 @@ function ScrollToTop() {
   }, [pathname]);
   return null;
 }
+
+const NotFoundPage: React.FC = () => (
+  <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center space-y-6">
+    <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-50 border border-blue-200 text-blue-electric mx-auto">
+      <ShieldAlert className="w-7 h-7" />
+    </div>
+    <h1 className="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
+      404 — Page Not Found
+    </h1>
+    <p className="text-sm sm:text-base text-text-muted leading-relaxed">
+      The page you requested does not exist on Vivek Rathod&apos;s portfolio.
+    </p>
+    <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <Link
+        to="/"
+        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-electric text-white text-sm font-semibold hover:opacity-95 transition-opacity"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Back to Home
+      </Link>
+      <Link
+        to="/projects"
+        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-border text-navy text-sm font-semibold hover:border-blue-electric/40 transition-colors"
+      >
+        View Projects
+      </Link>
+    </div>
+  </section>
+);
 
 export const App: React.FC = () => {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
@@ -62,6 +95,7 @@ export const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-navy font-sans antialiased selection:bg-blue-electric selection:text-white relative">
+      <SeoHead />
       <ScrollToTop />
       <ScrollProgress />
       <CustomCursor />
@@ -87,8 +121,8 @@ export const App: React.FC = () => {
           <Route path="/certifications" element={<CertificationsPage />} />
           <Route path="/certifications/all" element={<CertificationsPage />} />
           <Route path="/contact" element={<ContactPage />} />
-          {/* Catch-all route */}
-          <Route path="*" element={<HomePage />} />
+          {/* Catch-all 404 route */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
 
@@ -96,10 +130,14 @@ export const App: React.FC = () => {
       <Footer />
 
       {/* Command Palette Modal */}
-      <CommandPalette
-        isOpen={commandPaletteOpen}
-        onClose={() => setCommandPaletteOpen(false)}
-      />
+      {commandPaletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            isOpen={commandPaletteOpen}
+            onClose={() => setCommandPaletteOpen(false)}
+          />
+        </Suspense>
+      )}
 
       {/* Back to top floating button */}
       {showBackToTop && (
