@@ -196,7 +196,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link to="/projects/ai-cybersecurity-learning-ctf-platform" className="hover:text-blue-electric transition-colors flex items-center gap-1">
-                  CYBERSEC AI <span className="text-[10px] text-amber-600 bg-amber-50 px-1 rounded">Dev</span>
+                  CYBERSEC AI <span className="text-[10px] font-semibold text-amber-800 bg-amber-50 px-1 rounded">Dev</span>
                 </Link>
               </li>
             </ul>
