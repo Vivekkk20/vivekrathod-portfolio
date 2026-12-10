@@ -2,8 +2,8 @@
 
 **Portfolio URL:** https://vivekrathod-portfolio.vercel.app/  
 **GitHub Repository:** https://github.com/Vivekkk20/vivekrathod-portfolio  
-**Production Branch / Latest Deployed Commit:** `main` (`d521bd8`)  
-**Vercel Deployment:** `dpl_E7ir1EsX78oFJpUMQZgAUkN6HnCR` (`READY`, `nits15/vivekrathod-portfolio`)  
+**Production Branch / Latest Deployed Commit:** `main` (`2313693`)  
+**Vercel Deployment:** `dpl_84cGyQv2ddtbq872hJSMGeXVY6yB` (`READY`, `nits15/vivekrathod-portfolio`)  
 **Benchmark Reference:** https://soheet.vercel.app/  
 **Last Updated:** 2026-12-10 (IST)
 
@@ -19,7 +19,7 @@
 | Structured Data (`JSON-LD`) | **VERIFIED** | `WebSite`, `Person` (`givenName`, `familyName`, `nationality`, `homeLocation`, `sameAs`), `ProfilePage`, `ItemList`, `BreadcrumbList`, `SoftwareApplication` |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | **VERIFIED** | All live `200 OK`; `sitemap.xml` lists all 14 canonical URLs |
 | Vercel Hosting (`vr6011171@gmail.com`) | **VERIFIED** | Linked to `nits15/vivekrathod-portfolio` (`prj_7fbsWOV4gbQVk0V12cuvfTZhFA9X`); preserved all 5 env vars; `ssoProtection` set to `preview`; production public |
-| Production Deployment | **VERIFIED** | Deployed `d521bd8` to `https://vivekrathod-portfolio.vercel.app/` (`dpl_E7ir1EsX78oFJpUMQZgAUkN6HnCR`, `READY`) |
+| Production Deployment | **VERIFIED** | Deployed `2313693` to `https://vivekrathod-portfolio.vercel.app/` (`dpl_84cGyQv2ddtbq872hJSMGeXVY6yB`, `READY`) |
 | GitHub Repository & Backlinks (`Vivekkk20`) | **VERIFIED** | Repo created & synced (`main`, `feat/seo-optimization`, `backup/pre-seo-baseline`); `homepageUrl` set on 7 repos; `Vivekkk20/Vivekkk20` `README.md` updated (`eebb1176`) |
 | GitHub ↔ Vercel Auto-Deploy | **MANUAL ACTION REQUIRED** | `vercel git connect` requires adding a GitHub Login Connection for `Vivekkk20` in Vercel Account Settings (`vr6011171-6590`) |
 | Production HTTP, Redirects & CDP Validation | **VERIFIED** | All 14 routes `200 OK` (`35.5–144.8 KB`); `/index.html`, `/certifications/all`, `/about/` → `308`; 404 → `404` (`noindex`); Chrome CDP `0` console/hydration/network/image errors |
