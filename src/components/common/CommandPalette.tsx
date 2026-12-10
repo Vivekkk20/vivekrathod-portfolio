@@ -56,7 +56,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       { id: 'p-about', title: 'About Vivek Rathod', subtitle: 'Biography & Focus Areas', category: 'Page', url: '/about' },
       { id: 'p-skills', title: 'Interactive Expertise', subtitle: '4 Categories of Technical Skills', category: 'Page', url: '/expertise' },
       { id: 'p-exp', title: 'Experience & Internship', subtitle: 'Bits and Bytes Services', category: 'Page', url: '/experience' },
-      { id: 'p-edu', title: 'Education & Roadmap', subtitle: 'SPPU B.Sc. Cyber Digital Science', category: 'Page', url: '/education' },
+      { id: 'p-edu', title: 'Education & Roadmap', subtitle: 'SPPU B.Sc. (Cyber and Digital Science)', category: 'Page', url: '/education' },
       { id: 'p-projects', title: 'All Projects Gallery', subtitle: '6 Full Projects & Case Studies', category: 'Page', url: '/projects' },
       { id: 'p-certs', title: 'Certifications Gallery', subtitle: `All ${CERTIFICATES_DATA.length} Verified Credentials`, category: 'Page', url: '/certifications' },
       { id: 'p-contact', title: 'Contact Vivek', subtitle: "Have an idea or opportunity? Let's connect.", category: 'Page', url: '/contact' },

@@ -20,9 +20,9 @@ export const PERSONAL_INFO = {
   tryhackmeUser: '@vivekkk20',
   hacktheboxUrl: 'https://app.hackthebox.com/profile/overview',
   hacktheboxUser: '@vivekkk20',
-  degree: 'B.Sc. Cyber Digital Science',
+  degree: 'B.Sc. (Cyber and Digital Science)',
   university: 'Savitribai Phule Pune University (SPPU)',
-  college: 'K. K. Wagh Arts, Commerce and Science and Computer Science College, Nashik',
+  college: 'K. K. Wagh Arts, Commerce, Science and Computer Science College, Nashik',
   duration: '2025–2028',
   contactCTA: "Have an idea or opportunity? Let's connect.",
   heroDescription:
@@ -31,7 +31,7 @@ export const PERSONAL_INFO = {
     'A cybersecurity student who learns by doing — testing, breaking and defending systems in safe environments.',
   aboutHeading: 'Building a career in security, one hands-on lab at a time.',
   aboutParagraphs: [
-    'I am Vivek Rathod, a B.Sc. Cyber Digital Science student at Savitribai Phule Pune University with a strong interest in cybersecurity.',
+    'I am Vivek Rathod, a B.Sc. (Cyber and Digital Science) student at Savitribai Phule Pune University (SPPU) with a strong interest in cybersecurity.',
     'My learning journey focuses on Offensive Security, Vulnerability Assessment, Networking, Linux Administration and Defensive Security Operations.',
     'I enjoy building practical security-related projects, understanding vulnerabilities, experimenting in cybersecurity labs and continuously improving my technical knowledge.',
   ],

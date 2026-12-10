@@ -133,7 +133,7 @@ export const HeroPortrait3D: React.FC = () => {
                 />
                 <img
                   src="/images/vivek-portrait.jpg"
-                  alt="Vivek Rathod — Cybersecurity Student and B.Sc. Cyber Digital Science Undergraduate"
+                  alt="Vivek Rathod — Cybersecurity Student and B.Sc. (Cyber and Digital Science) Undergraduate"
                   width={800}
                   height={800}
                   fetchPriority="high"

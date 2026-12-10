@@ -14,6 +14,7 @@
 | Task | Status | Evidence / Notes |
 | --- | --- | --- |
 | Technical SEO & Prerendering | **VERIFIED** | 15 prerendered flat `.html` files (`dist/index.html`, 13 route files, `404.html`) matching `cleanUrls: true` & `trailingSlash: false`; intrinsic portrait sizes corrected (`800x800`, `400w`/`800w`) |
+| Education Information Update | **VERIFIED** | Verified official SPPU/KKWagh names (`B.Sc. (Cyber and Digital Science)`, `K. K. Wagh Arts, Commerce, Science and Computer Science College, Nashik`, `Savitribai Phule Pune University (SPPU)`) across visible UI, metadata, `Person` JSON-LD (`affiliation`, `alumniOf`, `description`), and `llms.txt` |
 | Metadata, Canonical, OG & Twitter | **VERIFIED** | Unique `<title>`, `<meta name="description">` (136–160 chars), self-referencing `<link rel="canonical">`, `robots` (`max-image-preview:large`), Open Graph & Twitter tags across all 14 routes |
 | Structured Data (`JSON-LD`) | **VERIFIED** | `WebSite`, `Person` (`givenName`, `familyName`, `nationality`, `homeLocation`, `sameAs`), `ProfilePage`, `ItemList`, `BreadcrumbList`, `SoftwareApplication` |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | **VERIFIED** | All live `200 OK`; `sitemap.xml` lists all 14 canonical URLs |

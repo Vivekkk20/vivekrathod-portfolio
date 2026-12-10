@@ -33,7 +33,7 @@ export const EducationPage: React.FC = () => {
           <span className="text-blue-electric">hands-on learning.</span>
         </h1>
         <p className="text-base text-text-muted leading-relaxed">
-          A degree in Cyber Digital Science, paired with a self-driven path through networking, systems, offensive and defensive security.
+          A degree in Cyber and Digital Science, paired with a self-driven path through networking, systems, offensive and defensive security.
         </p>
       </div>
 

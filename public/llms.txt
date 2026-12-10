@@ -1,10 +1,10 @@
 # Vivek Rathod
 
-> Official portfolio of Vivek Rathod — B.Sc. Cyber Digital Science student at Savitribai Phule Pune University (SPPU), Nashik, India, focused on Offensive Security, SOC Operations, Vulnerability Assessment, and practical security tooling.
+> Official portfolio of Vivek Rathod — B.Sc. (Cyber and Digital Science) student at Savitribai Phule Pune University (SPPU), Nashik, India, focused on Offensive Security, SOC Operations, Vulnerability Assessment, and practical security tooling.
 
 - Website: https://vivekrathod-portfolio.vercel.app/
 - Location: Nashik, Maharashtra, India
-- Education: B.Sc. Cyber Digital Science (2025–2028), K. K. Wagh Arts, Commerce and Science and Computer Science College, Savitribai Phule Pune University (SPPU)
+- Education: B.Sc. (Cyber and Digital Science) (2025–2028), K. K. Wagh Arts, Commerce, Science and Computer Science College, Savitribai Phule Pune University (SPPU)
 - Experience: Cybersecurity Intern, Bits and Bytes Services
 - Contact: vr6011171@gmail.com
 

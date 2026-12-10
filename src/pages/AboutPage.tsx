@@ -324,7 +324,7 @@ export const AboutPage: React.FC = () => {
             Academic Degree & 7-Step Learning Journey
           </h3>
           <p className="text-sm text-text-muted leading-relaxed">
-            Pursuing B.Sc. Cyber Digital Science at Savitribai Phule Pune University (2025–2028), paired with a self-driven 7-step roadmap from computing fundamentals to offensive security, defensive monitoring, and AI-assisted defense.
+            Pursuing {PERSONAL_INFO.degree} at {PERSONAL_INFO.university} ({PERSONAL_INFO.duration}), paired with a self-driven 7-step roadmap from computing fundamentals to offensive security, defensive monitoring, and AI-assisted defense.
           </p>
         </div>
 

@@ -395,7 +395,7 @@ export const HomePage: React.FC = () => {
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-text-muted block">
                     Education
                   </span>
-                  <h3 className="text-lg font-bold text-navy mt-0.5">B.Sc. Cyber Digital Science</h3>
+                  <h3 className="text-lg font-bold text-navy mt-0.5">{PERSONAL_INFO.degree}</h3>
                 </div>
               </div>
 
@@ -404,7 +404,7 @@ export const HomePage: React.FC = () => {
                   {PERSONAL_INFO.university}
                 </p>
                 <p className="text-xs text-text-muted">
-                  K. K. Wagh Arts, Commerce and Science and Computer Science College, Nashik · 2025–2028
+                  {PERSONAL_INFO.college} · {PERSONAL_INFO.duration}
                 </p>
               </div>
 

@@ -99,7 +99,7 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
     path: '/',
     title: 'Vivek Rathod — Cybersecurity Student | Offensive Security & SOC',
     description:
-      'Official portfolio of Vivek Rathod, B.Sc. Cyber Digital Science student at SPPU, Nashik. Explore security projects, SOC labs, and 19 verified credentials.',
+      'Official portfolio of Vivek Rathod, B.Sc. (Cyber and Digital Science) student at SPPU, Nashik. Explore security projects, SOC labs, and 19 credentials.',
     keywords:
       'Vivek Rathod, Vivek Rathod Nashik, Vivek Rathod SPPU, Vivek Rathod cybersecurity, Offensive Security, SOC Operations, StegoVault, SecureVault, NetGuard',
     canonicalUrl: `${SITE_URL}/`,
@@ -111,7 +111,7 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
     path: '/about',
     title: 'About Vivek Rathod — Cybersecurity Student & Lab Practitioner',
     description:
-      'About Vivek Rathod (vivekkk20): SPPU Cyber Digital Science student focused on offensive security, vulnerability assessment, Linux, and SOC operations.',
+      'About Vivek Rathod (vivekkk20): B.Sc. (Cyber and Digital Science) student at SPPU focused on offensive security, VAPT, Linux, and SOC operations.',
     keywords:
       'About Vivek Rathod, vivekkk20, Vivek Rathod TryHackMe, Vivek Rathod Hack The Box, Cybersecurity Student Nashik',
     canonicalUrl: `${SITE_URL}/about`,
@@ -154,11 +154,11 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
   },
   '/education': {
     path: '/education',
-    title: 'Education — Vivek Rathod | B.Sc. Cyber Digital Science (SPPU)',
+    title: 'Education — Vivek Rathod | B.Sc. (Cyber and Digital Science), SPPU',
     description:
-      'Academic background of Vivek Rathod pursuing B.Sc. Cyber Digital Science (2025–2028) at K. K. Wagh College, Savitribai Phule Pune University (SPPU), Nashik.',
+      'Academic background of Vivek Rathod pursuing B.Sc. (Cyber and Digital Science) (2025–2028) at K. K. Wagh College, SPPU, Nashik.',
     keywords:
-      'Vivek Rathod education, Vivek Rathod K. K. Wagh, Vivek Rathod SPPU, B.Sc. Cyber Digital Science',
+      'Vivek Rathod education, Vivek Rathod K. K. Wagh, Vivek Rathod SPPU, B.Sc. Cyber and Digital Science, B.Sc. Cyber Digital Science',
     canonicalUrl: `${SITE_URL}/education`,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     ogType: 'website',
