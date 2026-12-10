@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #17243A;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7FAFF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+  border: 2px solid #F7FAFF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Subtle Ice-Blue Cyber Grid Background */
+.cyber-grid-light {
+  background-image: 
+    linear-gradient(to right, rgba(229, 236, 245, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 236, 245, 0.45) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.cyber-grid-dense {
+  background-image: 
+    linear-gradient(to right, rgba(0, 102, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 102, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.mesh-gradient-subtle {
+  background: radial-gradient(at 0% 0%, rgba(0, 102, 255, 0.04) 0px, transparent 50%),
+              radial-gradient(at 100% 0%, rgba(0, 210, 255, 0.04) 0px, transparent 50%),
+              radial-gradient(at 50% 100%, rgba(11, 25, 44, 0.02) 0px, transparent 50%);
+}
+
+/* White Glassmorphism */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(229, 236, 245, 0.9);
+}
+
+.glass-panel-elevated {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(229, 236, 245, 0.9);
+  box-shadow: 0 16px 36px -12px rgba(11, 25, 44, 0.06), 0 0 1px 1px rgba(229, 236, 245, 0.7);
+}
+
+/* 3D Button Utility Classes */
+.btn-3d-primary {
+  background: linear-gradient(180deg, #1A75FF 0%, #005ce6 100%);
+  color: #ffffff;
+  border-bottom: 4px solid #0047b3;
+  box-shadow: 0 6px 16px rgba(0, 102, 255, 0.28);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+}
+
+.btn-3d-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(180deg, #2b82ff 0%, #0066ff 100%);
+  border-bottom: 6px solid #0047b3;
+  box-shadow: 0 10px 24px rgba(0, 102, 255, 0.38);
+}
+
+.btn-3d-primary:active {
+  transform: translateY(2px);
+  border-bottom: 2px solid #0047b3;
+  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.28);
+}
+
+.btn-3d-secondary {
+  background: #ffffff;
+  color: #0B192C;
+  border: 1px solid #D5E1F0;
+  border-bottom: 4px solid #C4D4E8;
+  box-shadow: 0 4px 12px rgba(11, 25, 44, 0.04);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+}
+
+.btn-3d-secondary:hover {
+  transform: translateY(-2px);
+  border-bottom: 6px solid #BACCE2;
+  box-shadow: 0 8px 18px rgba(11, 25, 44, 0.08);
+  background: #F9FBFE;
+}
+
+.btn-3d-secondary:active {
+  transform: translateY(2px);
+  border-bottom: 2px solid #BACCE2;
+  box-shadow: 0 2px 6px rgba(11, 25, 44, 0.05);
+}
+
+/* 3D Card Hover Depth */
+.card-3d-depth {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease;
+}
+
+.card-3d-depth:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -10px rgba(0, 102, 255, 0.08), 0 0 0 1px rgba(0, 102, 255, 0.25);
+  border-color: rgba(0, 102, 255, 0.35);
+}
+
+/* Glow effects */
+.glow-cyan {
+  filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.4));
+}
+
+.glow-blue {
+  filter: drop-shadow(0 0 12px rgba(0, 102, 255, 0.35));
+}
+
+/* Hero Ambient Particle Motion (Compositor-only, Opt-in for Reduced Motion) */
+@keyframes hero-particle-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+    opacity: 0.85;
+  }
+}
+
+.hero-ambient-dot {
+  transform: translate3d(0, 0, 0);
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ambient-dot {
+    animation: hero-particle-drift 6s ease-in-out infinite;
+  }
+
+  .hero-ambient-dot-delayed {
+    animation: hero-particle-drift 7.5s ease-in-out 1.5s infinite;
+  }
+}

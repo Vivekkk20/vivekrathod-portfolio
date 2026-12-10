@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://vivek-rathod-portfolio.lovable.app/sitemap.xml
