@@ -5,7 +5,7 @@
 **Production Branch / Latest Deployed Commit:** `main` (`2313693`)  
 **Vercel Deployment:** `dpl_84cGyQv2ddtbq872hJSMGeXVY6yB` (`READY`, `nits15/vivekrathod-portfolio`)  
 **Benchmark Reference:** https://soheet.vercel.app/  
-**Last Updated:** 2026-12-11 22:32 IST (Day 2)
+**Last Updated:** 2026-12-11 22:37 IST (Day 2 Final)
 
 ---
 
@@ -18,7 +18,7 @@
 | **GSC Indexing → Pages Report** | `"Processing data, please check again in a day or so"` (`0` confirmed indexed) | Still `"Processing data, please check again in a day or so"` (`0` confirmed indexed) | **PENDING** |
 | **GSC Priority URL Discovery** | `/about` and `/contact` were `URL is unknown to Google` | `/about` and `/contact` upgraded to **`Discovered - currently not indexed`**; `/projects` now also shows internal referring URL `/projects/smartpark-management-dashboard`; `/education` & `/certifications` show `URL is unknown to Google` | **VERIFIED (DISCOVERY)** |
 | **GSC `Request Indexing`** | Hit `Quota Exceeded` on `/` | **`/` succeeded** (`"URL was added to a priority crawl queue"`); `/about` hit **`Quota Exceeded`** → stopped cleanly | **PARTIAL / QUOTA EXCEEDED** |
-| **Bing Webmaster Tools** | Verified (`msvalidate.01`), `sitemap.xml` submitted (`Processing`), 5 priority URLs submitted (`Success`) under `vr6011171@gmail.com` | Google OAuth auto-signed into `vr6011172@gmail.com` (`/u/0`), which owns `0` sites; needs manual Bing sign-out & sign-in as **`vr6011171@gmail.com`** | **BLOCKED (MANUAL AUTH)** |
+| **Bing Webmaster Tools** | Verified (`msvalidate.01`), `sitemap.xml` submitted (`Processing`), 5 priority URLs submitted (`Success`) on Dec 10 | Inspected `vr6011171@gmail.com` (Profile confirmed) & `vr6011172@gmail.com`: **0 sites listed** (`Welcome to Bing Webmaster Tools` onboarding shown; `No Search Console account is linked`). Dec 10 verified property belongs to another Bing login (likely a Microsoft account); did not recreate property | **BLOCKED (WRONG BING ACCOUNT)** |
 | **Google Search (`Vivek Rathod Cybersecurity`)** | LinkedIn at **#2** | LinkedIn holds **#2** AND **Google AI Overview** now explicitly cites `Vivek Rathod B.Sc. Cyber and Digital Science at SPPU` (`in.linkedin.com/in/vivek-rathod-06871335a`) | **VERIFIED** |
 | **Google Search (`Vivek Rathod Ethical Hacker`)** | LinkedIn at **#1** | LinkedIn holds **#1**; AI Overview present (conflated ADYPU Netlify portfolio with Bits & Bytes Services) | **VERIFIED** |
 | **Google Images & AI Mode (`udm=2`, `udm=50`)** | Images checked on `"Vivek Rathod" Cybersecurity` (none of yours in top 5); AI Mode not available unauthenticated | **Images:** Your LinkedIn appears at **#24** for `Vivek Rathod Cybersecurity`. **AI Mode:** Explicitly profiles your Nashik/SPPU/Bits & Bytes identity under `Vivek Rathod Cybersecurity` (citing your LinkedIn #1 of 6) | **VERIFIED** |
@@ -57,13 +57,15 @@
 
 ## 4. Bing Webmaster Tools Status
 
-- **Prior Verified State (`2026-12-10` under `vr6011171@gmail.com`):**
-  - Ownership verified (`msvalidate.01 = 7BE2A7E1C891560608E9ECE75AB2650E`).
-  - `sitemap.xml` submitted (`Processing`), 5 priority URLs (`/`, `/about`, `/projects`, `/certifications`, `/contact`) submitted (`Success: 5 URLs submitted Succesfully`, `95` daily quota remaining).
-- **Today's Blocker (`2026-12-11`):**
-  - Navigating to `https://www.bing.com/webmasters/home?siteUrl=https%3A%2F%2Fvivekrathod-portfolio.vercel.app%2F` redirected to the signed-out landing page.
-  - Clicking **Sign In → Google** auto-authenticated into **`vr6011172@gmail.com`** (`/u/0`, which shows `Welcome to Bing Webmaster Tools` with `0` sites) instead of **`vr6011171@gmail.com`**.
-  - **Required Manual Action:** Sign out of `vr6011172@gmail.com` in Bing Webmaster Tools and explicitly select **`vr6011171@gmail.com`** on the Google account chooser so live Bing sitemap/crawl/index stats can be read.
+- **Prior Verified State (`2026-12-10`):**
+  - Ownership verified (`msvalidate.01 = 7BE2A7E1C891560608E9ECE75AB2650E`, permanently present in [index.html](file:///d:/projects/portfolio/index.html#L12)).
+  - `sitemap.xml` submitted (`Processing`), Live URL Inspection (`/` → `URL can be indexed by Bing`, `2 Markup types found`), and 5 priority URLs (`/`, `/about`, `/projects`, `/certifications`, `/contact`) submitted (`Success: 5 URLs submitted Succesfully`, `95` daily quota remaining).
+- **Today's Inspection (`2026-12-11` at ~22:36 IST):**
+  - **Signed-in Account Confirmed:** `Vivek Rathod` (`vr6011171@gmail.com`) in Bing Webmaster Tools Profile dialog.
+  - **Observed Property Status:** `https://vivekrathod-portfolio.vercel.app/` is **not listed or verified** under `vr6011171@gmail.com` (nor under `vr6011172@gmail.com` checked earlier).
+  - `/webmasters/home`, `/webmasters/sitemaps`, and `/webmasters/urlsubmission` all render the onboarding view (`Welcome to Bing Webmaster Tools` — `Import your sites from GSC` / `Add your site manually`), and `Settings → Google search console accounts` shows `No Search Console account is linked to Bing Webmaster Tools`.
+  - **Sitemaps / Discovered / Crawled / Indexed / Crawl Errors / Previous Submissions:** **Not accessible** under `vr6011171@gmail.com` because the Dec 10 verified property was created under a different Bing login (likely a **Microsoft account** rather than Google OAuth `vr6011171@gmail.com` or `vr6011172@gmail.com`).
+  - Per instructions, the existing property was **not** recreated (`Import` / `Add` were not clicked).
 
 ---
 
@@ -93,7 +95,8 @@
 
 ### D. Supporting Evidence Artifacts
 - **Day 2 Chrome Recordings:**
-  - `C:\Users\vr601\.gemini\antigravity\brain\20c03398-a2d0-44bf-97a4-f7c456c10d5d\recording.mp4` (GSC & Bing check)
+  - `C:\Users\vr601\.gemini\antigravity\brain\20c03398-a2d0-44bf-97a4-f7c456c10d5d\recording.mp4` (GSC & initial Bing check)
+  - `C:\Users\vr601\.gemini\antigravity\brain\20c03398-a2d0-44bf-97a4-f7c456c10d5d\recording_2.mp4` (Bing Webmaster Tools inspection under `vr6011171@gmail.com`)
   - `C:\Users\vr601\.gemini\antigravity\brain\871b4cb8-e4ed-4f91-84df-e9d387ca46bb\recording.mp4` (Day 2 Live Search, Images & AI Mode audit)
 - **Day 1 Google Search Screenshots:** `01-vivek-rathod.png` – `14-vivek-videos.png` in `C:\Users\vr601\.gemini\antigravity\brain\542d9a70-1d43-4008-87b1-48b1e3e5f110\screenshots\`.
 
@@ -101,8 +104,11 @@
 
 ## 6. Remaining Blockers & Next Required Actions
 
-1. **Bing Webmaster Tools Re-Auth (`vr6011171@gmail.com`):**
-   - Sign out of `vr6011172@gmail.com` in Bing Webmaster Tools and sign back in selecting **`vr6011171@gmail.com`** to inspect `sitemap.xml` processing and crawled/indexed URLs.
+1. **Bing Webmaster Tools Account Identification (`2026-12-11`):**
+   - Neither `vr6011171@gmail.com` nor `vr6011172@gmail.com` contains the Dec 10 verified property (`Welcome to Bing Webmaster Tools` onboarding shown on both).
+   - **Choose one:**
+     - **Option A (Inspect original property):** Sign into Bing Webmaster Tools using the **Microsoft account** (Outlook/Hotmail/Live or original Bing sign-in used on Dec 10) to view `sitemap.xml` status, crawled/indexed URLs, and the 5 submitted URLs.
+     - **Option B (Manage under `vr6011171@gmail.com`):** Authorize clicking **`Import`** (from Google Search Console) or **`Add`** (uses existing `msvalidate.01` tag already live in `index.html`) inside Bing Webmaster Tools under `vr6011171@gmail.com`.
 2. **GSC Indexing Follow-Up (`2026-12-12`+):**
    - Homepage `/` is now in Google's priority crawl queue (`Dec 11, 2026`).
    - Once the daily quota resets tomorrow, retry **Request Indexing** (once per URL) for `/about`, `/education`, `/projects`, `/certifications`, and `/contact` if they have not yet transitioned to `URL is on Google`.
