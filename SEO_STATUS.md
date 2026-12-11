@@ -5,7 +5,7 @@
 **Production Branch / Latest Deployed Commit:** `main` (`2313693`)  
 **Vercel Deployment:** `dpl_84cGyQv2ddtbq872hJSMGeXVY6yB` (`READY`, `nits15/vivekrathod-portfolio`)  
 **Benchmark Reference:** https://soheet.vercel.app/  
-**Last Updated:** 2026-12-11 22:45 IST (Day 2 Complete)
+**Last Updated:** 2026-12-11 22:58 IST (Day 2 Complete + Advanced Technical, Image, Entity & Non-Personalized Baseline Audits)
 
 ---
 
@@ -111,7 +111,54 @@
 
 ---
 
-## 6. Remaining Blockers & Next Required Actions
+## 6. Advanced Indexing Readiness, Internal Linking, Image SEO & Entity Readiness (`2026-12-11`)
+
+Live production audit run against `https://vivekrathod-portfolio.vercel.app/` (`advanced-seo-report.json`):
+
+### A. Advanced Indexing Readiness & Crawler Accessibility
+- **Googlebot & Bingbot HTTP Status:** `200 OK` across all **14 canonical routes** (`/`, `/about`, `/expertise`, `/experience`, `/education`, `/projects`, 6 project detail pages, `/certifications`, `/contact`).
+- **X-Robots-Tag & Meta Directives:** `X-Robots-Tag: null` on all 14 routes; `<meta name="robots">` = `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`; zero `noindex` directives detected.
+- **Canonical URLs & Redirects:** Exact canonical self-reference match (`canonicalOk: true`) on all 14 routes. Non-canonical variants cleanly `308` redirect (`/index.html` → `/`, `/about.html` → `/about`, `/about/` → `/about`, `/projects/` → `/projects`, `/certifications/all` → `/certifications`), and `/nonexistent-soft404-test` returns HTTP `404` (no soft 404).
+- **No-JS Content Readability:** All 14 prerendered pages contain `"Vivek Rathod"` and substantive HTML copy without requiring JavaScript execution (`194`–`1,693` words per route: `/` `1,160`, `/about` `519`, `/expertise` `1,693`, `/experience` `292`, `/education` `509`, `/projects` `382`, project detail pages `379`–`584`, `/certifications` `1,112`, `/contact` `194`).
+- **Sitemap vs Production Parity:** `/sitemap.xml` (`14` `<url>` entries) matches the 14 live canonical routes 1:1 (`sitemapExactMatch: true`), and `/robots.txt` (`Allow: /`, `Disallow: /api/`, `Sitemap: https://vivekrathod-portfolio.vercel.app/sitemap.xml`) permits full crawl access.
+
+### B. Internal Linking & Crawl Depth
+- **Orphan Pages:** `0` (`orphans: []`).
+- **Crawl Depth:** `/` is at depth `0`; all remaining `13` canonical routes are reachable via crawlable HTML links at depth `1` from `/`.
+- **External Link Health (`advanced-seo-report.json`):** HTTP `200 OK` on `https://github.com/Vivekkk20`, all 5 GitHub project repositories (`StegoVault`, `securevault`, `file-integrity-checker`, `netguard-vulnerability-scanner`, `SmartPark`), and `https://app.hackthebox.com/profile/overview`. LinkedIn (`999`) and TryHackMe (`429`) block automated bot requests as expected; `https://smartparking-system.onrender.com/login` timed out at `7s` (Render free-tier cold start, not a broken link).
+
+### C. Google Image SEO & Asset Headers
+- **Hero Portrait (`/`):** `/images/vivek-portrait.jpg` (`800x800`, `alt="Vivek Rathod — Cybersecurity Student and B.Sc. (Cyber and Digital Science) Undergraduate"`), returns `200 OK` (`57,464` bytes, `image/jpeg`, `max-age=2592000`, `X-Robots-Tag: null`). WebP variants (`/images/vivek-portrait.webp`, `/images/vivek-portrait-480.webp`) and `/og-image.png` (`202,659` bytes, `image/png`, `max-age=604800`), `/resume.pdf` (`200 OK`, `44,915` bytes), and `/favicon.svg` (`200 OK`, `683` bytes) all return `200` with `X-Robots-Tag: null`.
+- **Person Schema Association:** `BASE_PERSON_SCHEMA` (`@id: https://vivekrathod-portfolio.vercel.app/#person`) links the `ImageObject` (`vivek-portrait.jpg`, `800x800`) directly to `Vivek Rathod`.
+- **Image Sitemap Evaluation:** `/sitemap.xml` already declares `<image:image>` tags on `/` for `vivek-portrait.jpg` and `og-image.png`, and `/` is the sole route rendering an `<img>` element in static HTML. No additional image sitemap changes are needed unless images are added to subpages later.
+
+### D. Entity & AI Search Readiness
+- **Structured Data Validation:** Valid JSON-LD (`jsonLdValid: true`) verified across all 14 routes (`Person`, `ProfilePage`, `WebSite`, `ItemList`, `BreadcrumbList`, `SoftwareApplication`).
+- **Identity & `sameAs` Consistency:** `Person` schema uses verified public profiles (`github.com/Vivekkk20`, `linkedin.com/in/vivek-rathod-06871335a`, `tryhackme.com/p/vivekkk20`) and verified academic affiliation (`B.Sc. (Cyber and Digital Science)`, `K. K. Wagh Arts, Commerce, Science and Computer Science College, Nashik`, `Savitribai Phule Pune University (SPPU)`, and `Bits and Bytes Services`), with zero fabricated properties and clean crawler access for search/AI features (noting structured data improves eligibility rather than guaranteeing AI Mode inclusion).
+
+---
+
+## 7. Non-Personalized vs Personalized Search Visibility Baseline (`2026-12-11`)
+
+Non-personalized, signed-out Chrome audit (`pws=0&hl=en&gl=in`, `signedIn: false`, Nagpur IP) compared against the signed-in Day 2 personalized baseline (`hl=en&gl=in`):
+
+| Query | Signed-Out Non-Personalized (`pws=0`) | Signed-In Personalized (Day 2) | Key Difference |
+| :--- | :--- | :--- | :--- |
+| `Vivek Rathod` | **0 portfolio/LinkedIn/GitHub in top 8** (social/trading accounts); AI Overview lists trading/Instagram accounts | 0 portfolio/LinkedIn/GitHub on Page 1 | Both confirm Page 1 name competition |
+| `Vivek Rathod Cybersecurity` | **0 portfolio/LinkedIn/GitHub in top 8**; **No AI Overview** | **#2 LinkedIn**, 0 portfolio/GitHub | LinkedIn rank #2 was personalization/location-boosted |
+| `Vivek Rathod Ethical Hacker` | **LinkedIn cited in AI Overview** (mentions SPPU B.Sc. Cyber & Digital Science + internship); 0 portfolio/LinkedIn in top 7 organic | **#1 LinkedIn**, 0 portfolio/GitHub | Google already treats your LinkedIn as a verified cybersecurity student entity in AI Overviews |
+| `Vivek Rathod Nashik` | **0 portfolio/LinkedIn/GitHub in top 8** | Not audited separately | Geographic disambiguation pending |
+| `Vivek Rathod Portfolio` | **0 portfolio/LinkedIn/GitHub in top 8** (unrelated companies/creators) | 0 portfolio in top results | Portfolio still unindexed (`0` pages) |
+| `Vivek Rathod GitHub` | **#5 LinkedIn (`Vivek Rathod - Intern at Bits and Bytes Services`)**; **AI Overview cites LinkedIn** and notes *"No direct GitHub profile for a Vivek Rathod showed up"* | #8 GitHub (`Vivekkk20`), LinkedIn present | LinkedIn ranks #5 globally unpersonalized; `github.com/Vivekkk20` dropped off Page 1 signed-out |
+| `site:vivekrathod-portfolio.vercel.app` | **0 indexed pages** (`did not match any documents`) | **0 indexed pages** | Portfolio crawl/indexing pending in GSC |
+| `Vivek Rathod Cybersecurity` (Images) | Other `Vivek Rathod` LinkedIn profiles in top slots; none from portfolio/GitHub | **#24** LinkedIn photo | Portfolio photo unindexed until page crawl completes |
+| `Vivek Rathod Cybersecurity` (AI Mode) | **`AI Mode is not currently available on your device or account`** (signed-out) | Available when signed in; no portfolio yet | Signed-in session required to test Google AI Mode |
+
+- **Non-Personalized Audit Screenshots (`nonpers-01-*.png` – `nonpers-09-*.png`):** Saved in `C:\Users\vr601\.gemini\antigravity\brain\542d9a70-1d43-4008-87b1-48b1e3e5f110\screenshots\`.
+
+---
+
+## 8. Remaining Blockers & Next Required Actions
 
 1. **GSC Indexing Follow-Up (`2026-12-12`+):**
    - Homepage `/` is now in Google's priority crawl queue (`Dec 11, 2026`).
@@ -119,4 +166,4 @@
 2. **Bing Webmaster Tools 48-Hour Crawl Processing:**
    - All 6 priority URLs and `/sitemap.xml` (`14` discovered URLs, `Success`) are now active under `vr6011171@gmail.com`. Recheck Site Explorer and Search Performance after 48 hours (`2026-12-13`) to confirm crawled/indexed counts.
 3. **Wait for Googlebot Crawl & Recrawl of External Backlinks:**
-   - GitHub (`github.com/Vivekkk20`), TryHackMe (`tryhackme.com/p/vivekkk20`), and LinkedIn link to `https://vivekrathod-portfolio.vercel.app/`, while Google currently shows `0` indexed pages (`site:vivekrathod-portfolio.vercel.app`). Monitor `site:vivekrathod-portfolio.vercel.app`, `"Vivek Rathod Portfolio"`, `"Vivek Rathod Cybersecurity"`, and bare `"Vivek Rathod"` over the 7 / 14 / 30-day window.
+   - GitHub (`github.com/Vivekkk20`), TryHackMe (`tryhackme.com/p/vivekkk20`), and LinkedIn link to `https://vivekrathod-portfolio.vercel.app/`, while Google currently shows `0` indexed pages (`site:vivekrathod-portfolio.vercel.app`). Signed-out AI Overviews already recognize your LinkedIn (`B.Sc. in Cyber and Digital Science` at `SPPU` + `Bits and Bytes Services`); monitor `site:vivekrathod-portfolio.vercel.app`, `"Vivek Rathod Portfolio"`, `"Vivek Rathod Cybersecurity"`, and bare `"Vivek Rathod"` over the 7 / 14 / 30-day window as `/` and `github.com/Vivekkk20` get indexed.
