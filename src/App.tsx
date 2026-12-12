@@ -6,6 +6,7 @@ import { Footer } from './components/common/Footer';
 import { ScrollProgress } from './components/common/ScrollProgress';
 import { CustomCursor } from './components/common/CustomCursor';
 import { SeoHead } from './components/seo/SeoHead';
+import { VercelTelemetry } from './components/analytics/VercelTelemetry';
 
 const CommandPalette = React.lazy(() =>
   import('./components/common/CommandPalette').then((m) => ({ default: m.CommandPalette }))
@@ -96,6 +97,7 @@ export const App: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-white text-navy font-sans antialiased selection:bg-blue-electric selection:text-white relative">
       <SeoHead />
+      <VercelTelemetry />
       <ScrollToTop />
       <ScrollProgress />
       <CustomCursor />

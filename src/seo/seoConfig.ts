@@ -301,7 +301,7 @@ export function getStructuredDataForRoute(pathname: string): Record<string, unkn
       name: meta.title,
       description: meta.description,
       inLanguage: 'en-IN',
-      dateModified: '2026-12-10',
+      dateModified: '2026-12-10T20:28:09+05:30',
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': PERSON_ID },
     });
