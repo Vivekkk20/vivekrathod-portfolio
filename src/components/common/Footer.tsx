@@ -205,7 +205,13 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-text-muted">
-          <p>&copy; {currentYear} Vivek Rathod. All Rights Reserved.</p>
+          <p>
+            &copy; {currentYear}{' '}
+            <Link to="/" className="hover:text-blue-electric transition-colors">
+              {PERSONAL_INFO.name}
+            </Link>
+            . All Rights Reserved.
+          </p>
         </div>
       </div>
     </footer>

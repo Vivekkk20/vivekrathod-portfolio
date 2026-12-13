@@ -109,7 +109,7 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
   },
   '/about': {
     path: '/about',
-    title: 'About Vivek Rathod — Cybersecurity Student & Lab Practitioner',
+    title: 'Vivek Rathod — About | Cybersecurity Student & Lab Practitioner',
     description:
       'About Vivek Rathod (vivekkk20): B.Sc. (Cyber and Digital Science) student at SPPU focused on offensive security, VAPT, Linux, and SOC operations.',
     keywords:
@@ -124,7 +124,7 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
   },
   '/expertise': {
     path: '/expertise',
-    title: 'Technical Expertise — Vivek Rathod | Offensive & Defensive Skills',
+    title: 'Vivek Rathod — Technical Expertise | Offensive & Defensive Skills',
     description:
       'Technical expertise of Vivek Rathod across offensive security, networking, Linux administration, Python scripting, and defensive SOC monitoring.',
     keywords:
@@ -139,7 +139,7 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
   },
   '/experience': {
     path: '/experience',
-    title: 'Experience — Vivek Rathod | Cybersecurity Intern',
+    title: 'Vivek Rathod — Experience | Cybersecurity Intern',
     description:
       'Cybersecurity Internship experience of Vivek Rathod at Bits and Bytes Services covering systems security, network traffic analysis, and defensive monitoring.',
     keywords:
@@ -154,7 +154,7 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
   },
   '/education': {
     path: '/education',
-    title: 'Education — Vivek Rathod | B.Sc. (Cyber and Digital Science), SPPU',
+    title: 'Vivek Rathod — Education | B.Sc. (Cyber and Digital Science), SPPU',
     description:
       'Academic background of Vivek Rathod pursuing B.Sc. (Cyber and Digital Science) (2025–2028) at K. K. Wagh College, SPPU, Nashik.',
     keywords:
@@ -169,7 +169,7 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
   },
   '/projects': {
     path: '/projects',
-    title: 'Projects — Vivek Rathod | Security Tools & Software Engineering',
+    title: 'Vivek Rathod — Projects | Security Tools & Software Engineering',
     description:
       'Cybersecurity and software projects by Vivek Rathod: StegoVault, SecureVault, File Integrity Checker, NetGuard Scanner, SmartPark 3D, and CYBERSEC AI.',
     keywords:
@@ -184,7 +184,7 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
   },
   '/certifications': {
     path: '/certifications',
-    title: `Certifications (${CERTIFICATES_DATA.length}) — Vivek Rathod | Credentials`,
+    title: `Vivek Rathod — Certifications (${CERTIFICATES_DATA.length}) | Credentials`,
     description:
       `Explore ${CERTIFICATES_DATA.length} verified cybersecurity certificates by Vivek Rathod from Deloitte, Mastercard, Tata, Cisco, CyberWarfare Labs, and TryHackMe.`,
     keywords:
@@ -199,7 +199,7 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
   },
   '/contact': {
     path: '/contact',
-    title: 'Contact Vivek Rathod — Get In Touch',
+    title: 'Vivek Rathod — Contact | Get In Touch',
     description:
       'Contact Vivek Rathod for cybersecurity internships, SOC analyst and junior penetration testing opportunities, or technical collaboration.',
     keywords:
@@ -244,9 +244,9 @@ export function getRouteSeoMeta(pathname: string): RouteSeoMeta {
     const project = PROJECTS_DATA.find((p) => p.slug === slug);
     if (project) {
       const compactTitle =
-        project.title.length > 42
-          ? `${project.officialName || project.title} — Vivek Rathod | Case Study`
-          : `${project.title} — Vivek Rathod | Project Case Study`;
+        project.title.length > 36
+          ? `Vivek Rathod — ${project.officialName || project.title} | Case Study`
+          : `Vivek Rathod — ${project.title} | Project Case Study`;
       const rawDesc = `${project.shortDescription} Built by Vivek Rathod (${project.technologies.slice(0, 3).join(', ')}).`;
       const compactDesc =
         rawDesc.length > 160 ? `${rawDesc.slice(0, 157).trimEnd()}...` : rawDesc;
