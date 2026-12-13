@@ -2,10 +2,10 @@
 
 **Portfolio URL:** https://vivekrathod-portfolio.vercel.app/  
 **GitHub Repository:** https://github.com/Vivekkk20/vivekrathod-portfolio  
-**Production Branch / Latest Deployed Commit:** `main` (`3d9ec2e`)  
-**Vercel Deployment:** `dpl_Ab6eU1YbUTZnq8KRmVfWxr4RkeXe` (`READY`, `nits15/vivekrathod-portfolio`)  
+**Production Branch / Latest Deployed Commit:** `main` (`765df4d`)  
+**Vercel Deployment:** `dpl_4fDFfb2KThdXrrMSuUddqMaCNZpE` (`READY`, `nits15/vivekrathod-portfolio`)  
 **Benchmark Reference:** https://soheet.vercel.app/  
-**Last Updated:** 2026-12-12 22:08 IST (Day 3 Telemetry, ProfilePage Schema Fix & Production Deployment Complete)
+**Last Updated:** 2026-12-13 17:02 IST (Day 4 Name SEO Implementation, GitHub Attribution & External Prep Complete)
 
 ---
 
@@ -248,13 +248,143 @@ Audited via isolated headless Chrome (`pws=0&hl=en&gl=in`, `signedIn: false`, `0
 
 ---
 
-## 12. Remaining Blockers & Tomorrow's Action Plan (`2026-12-13`)
+## 12. Day 4 Progress & Day 3 vs Day 4 Comparison (`2026-12-13`)
 
-1. **GSC Priority Indexing Queue (`2026-12-13`):**
-   - `/` is **indexed** (`Dec 11, 2026, 10:26:11 PM`) and `/about` entered the priority crawl queue on `Dec 12`.
-   - Once the daily quota resets tomorrow (`2026-12-13`), inspect `/about` to confirm `URL is on Google`, inspect `/` to confirm the `ProfilePage` `dateModified` optional warning clears on recrawl, and submit **Request Indexing** (stopping immediately on `Quota Exceeded`) for `/education`, `/projects`, `/certifications`, and `/contact`.
-2. **Bing Webmaster Tools 48-Hour Audit (`2026-12-13`):**
-   - Run the scheduled post-48-hour Bing audit under `vr6011171@gmail.com` to inspect Site Explorer crawled/indexed counts, Search Performance, and confirm all 6 submitted URLs (`/`, `/about`, `/education`, `/projects`, `/certifications`, `/contact`) are crawling cleanly.
-3. **Genuine Telemetry & Search Visibility Monitoring:**
-   - Monitor Vercel **Web Analytics** and **Speed Insights** under `nits15/vivekrathod-portfolio` over 24h–7d as real organic/referral visitors arrive (no artificial test traffic).
-   - Monitor `site:vivekrathod-portfolio.vercel.app`, `"Vivek Rathod Portfolio"`, `"Vivek Rathod Cybersecurity"`, and `"Vivek Rathod"` as `/` propagates from URL Inspection + Google Images (`#1` / `#2`) into Web Search results.
+| Area | Day 3 (`2026-12-12`) | Day 4 (`2026-12-13`) | Classification |
+| :--- | :--- | :--- | :--- |
+| **Chrome Browser Connection** | `DevToolsActivePort` active on port `9222` | Verified running (`DevToolsActivePort` on `9222` `/devtools/browser/f3db6d26-faf2-421c-9f53-6e27ea54b770`), authenticated sessions preserved | **VERIFIED** |
+| **Google Indexing (`/`)** | `URL is on Google` (`Dec 11, 2026, 10:26:11 PM`) | Remains **`URL is on Google` / `Page is indexed`** (Dec 11 cache; not resubmitted) | **VERIFIED** |
+| **Google Indexing (`/about`)** | `Request Indexing` queued (`Dec 12`) | **NOW INDEXED:** **`URL is on Google` / `Page is indexed`** (Last crawl **`Dec 12, 2026, 12:14:57 PM`**, `Googlebot smartphone`, Canonical: `Inspected URL`, **`0` schema issues**) | **VERIFIED** |
+| **GSC Crawl Stats** | `9` requests (`12/10/26` batch), `197 ms` avg | Jumped to **`47` crawl requests (`1.5M`, `109 ms` avg, `OK 200: 96%`, `12/11/26` batch)** | **VERIFIED** |
+| **GSC Priority Queue (`/education`, `/projects`, `/certifications`, `/contact`)** | `/education` hit `Quota Exceeded`; others pending | `/education` & `/projects` `URL is unknown to Google`; `/certifications` & `/contact` `Discovered - currently not indexed`; `/education` hit daily **`Quota Exceeded`** (stopped immediately) | **PENDING** *(quota blocked)* |
+| **`ProfilePage` `dateModified` Warning** | Deployed fix (`2026-12-10T20:28:09+05:30` in `3d9ec2e`) | Live HTML serves corrected `2026-12-10T20:28:09+05:30`, while GSC `/` still displays **Dec 11 cached crawl** (`2026-12-10` warning); `/about` shows `0` issues | **PENDING** *(awaiting `/` recrawl)* |
+| **Bing Webmaster Tools (48-Hour Audit)** | Scheduled for `Dec 13` | Sitemap `/sitemap.xml` **`Success` (`14` URLs, `0` errors)**; all 6 priority URLs listed; Site Explorer & Search Performance still show **`48 hours` processing** (`No data available`) | **PENDING** |
+| **Google Search (`Vivek Rathod Cybersecurity`) — Signed-Out (`pws=0`)** | `0` portfolio results on Page 1 | **Major Gain:** Portfolio homepage jumped to **#3** (`Vivek Rathod — Cybersecurity Student \| Offensive Security ...`), plus **`#8` `Cybersecurity Student & Lab Practitioner \| Vercel`**, LinkedIn **#2**, and SPPU B.Sc. summary in AI Overview | **VERIFIED** |
+| **Google Search (`Vivek Rathod`) — Signed-Out (`pws=0`)** | `0` portfolio/LinkedIn/GitHub in top 8 | `0` portfolio/LinkedIn/GitHub in top 8 (`Vivek Rathod` Research Scientist / `@tradewithvivekrathodofficial` / Toptal / SPIE) | **VERIFIED** |
+| **Remaining Signed-Out Google & Images Checks** | Images **#1** (`Ethical Hacker`) & **#2** (`Cybersecurity`) | Headless Chrome hit Google **`/sorry/` anti-bot rate limit** after 2 queries (not bypassed); Images, AI Mode signed-out, and remaining 5 Google Web queries unverified today | **BLOCKED** |
+| **Bing Signed-Out Search (7 Queries)** | Not audited | All **7** completed cleanly: LinkedIn **#1** (`Ethical Hacker`) & **#2** (`Cybersecurity`), LinkedIn TryHackMe post **#7** (`Ethical Hacker`); `0` portfolio results (`site:` = `0`) | **VERIFIED** |
+| **Vercel Web Analytics & Speed Insights** | Activated (`0` prior events) | **Web Analytics:** **`4` Visitors**, **`4` Page Views**, `google.com` (`2` visitors), India `50%` / US `50%`. **Speed Insights:** Desktop RES **`100` (`Great`, `4` events on `/`)** | **VERIFIED** |
+| **LinkedIn / Source Edits / IndexNow / Paid Services** | Untouched / Not implemented | Preserved completely untouched per strict restrictions | **NOT REQUIRED** |
+
+---
+
+## 13. Day 4 Google Search Console & Bing 48-Hour Audit Details (`2026-12-13`)
+
+### A. Google Search Console (`vr6011171@gmail.com` via `/u/1`)
+- **Indexing → Pages Summary (`PENDING`):** Still shows `"Processing data, please check again in a day or so"`. Directly verified **`2` indexed URLs** via URL Inspection (`/` and `/about`).
+- **Sitemaps (`VERIFIED`):** `/sitemap.xml` (`Success`, Submitted `Dec 10, 2026`, Last read `Dec 11, 2026`, Discovered pages: **`14`**, Discovered videos: `0`).
+- **Crawl Stats (`12/11/26` update — `VERIFIED`):** `robots.txt` `Valid`, Host status `"Host had no problems in the last 90 days"`, **`47` crawl requests**, **`1.5M`** total download size, **`109 ms`** avg response time (`OK (200)` `96%`, `Not found (404)` `4%`; `Refresh` `81%`, `Discovery` `19%`; `Googlebot`: `Page resource load` `38%`, `Image` `19%`, `Other` `17%`, `Desktop` `17%`, `Smartphone` `9%`).
+- **URL Inspection Breakdown (`2026-12-13`):**
+  1. `/` *(Read-Only)*: **`URL is on Google`** (`Page is indexed`), Last crawl **`Dec 11, 2026, 10:26:11 PM`** (`Googlebot smartphone`, `Inspected URL`). Shows **Dec 11 cached `ProfilePage`** (`dateModified: 2026-12-10`, optional non-critical warning), distinct from the corrected live schema in commit `3d9ec2e` (`2026-12-10T20:28:09+05:30`).
+  2. `/about` *(Read-Only)*: **`URL is on Google`** (`Page is indexed`), Last crawl **`Dec 12, 2026, 12:14:57 PM`** (`Googlebot smartphone`, `Inspected URL`), referring page `/projects/stegovault`, `HTTPS` & `Breadcrumbs` valid, `Profile page` valid (**`0` non-critical issues**).
+  3. `/education`: `URL is unknown to Google` (`Last crawl: N/A`) → **`Quota Exceeded`** on Request Indexing (stopped immediately).
+  4. `/projects` *(Read-Only)*: `URL is unknown to Google` (`Last crawl: N/A`).
+  5. `/certifications` *(Read-Only)*: `Discovered - currently not indexed` (`sitemap.xml`, referring page `/experience`).
+  6. `/contact` *(Read-Only)*: `Discovered - currently not indexed` (`sitemap.xml`, referring page `/certifications`).
+
+### B. Bing Webmaster Tools (`vr6011171@gmail.com` — Read-Only 48-Hour Check)
+- **Site Explorer (`PENDING`):** `"Your data and reports are being processed and it may take upto 48 hours to reflect."` Both `Indexed URLs` and `All URLs` show `"No data available"`.
+- **Search Performance (`PENDING`):** `"Please check back in 48 hours while we prepare the data for your site"`.
+- **Sitemaps (`VERIFIED`):** `/sitemap.xml` (`Success`, Last submit `12/11/2026` Imported, Last crawl `12/11/2026`, **`14` URLs discovered**, `0` errors, `0` warnings).
+- **URL Inspection `/` (`PENDING`):** `"Discovered but not crawled URL cannot appear on Bing"` (`Discovered on: 10 Dec 2026`; SEO/GEO and Markup checks unavailable until Bing crawls the URL).
+- **Submitted URLs List (`VERIFIED`):** All 6 priority URLs present (`/`, `/education`, `/certifications`, `/contact`, `/projects`, `/about`; `99` URL submission quota remaining).
+
+---
+
+## 14. Day 4 Google & Bing Search + AI Visibility Audit (`2026-12-13`)
+
+### A. Signed-Out Google Search (`hl=en&gl=in&pws=0`, headless Chrome `9223`)
+- **`Vivek Rathod` (`VERIFIED` — `day4-google-01-vivek-rathod.png`):** `0` portfolio/LinkedIn/GitHub in top 8 (top results: Apple Research Scientist LinkedIn, `@tradewithvivekrathodofficial`, `twvr.in`, Google Scholar, YouTube, Toptal, Data & AI Leader LinkedIn, Dr. Vivek T. Rathod).
+- **`Vivek Rathod Cybersecurity` (`VERIFIED` — `day4-google-02-cybersecurity.png`):**
+  - **#1:** `vivekrathodportfolio.netlify.app` (ADYPU B.Tech student)
+  - **#2:** **Your LinkedIn** (`Vivek Rathod - Intern at Bits and Bytes Services`)
+  - **#3:** **Your Portfolio Homepage (`/`)** (`Vivek Rathod — Cybersecurity Student | Offensive Security ... | Vercel`) — **first Page 1 Top-3 signed-out organic appearance!**
+  - **#8:** `Cybersecurity Student & Lab Practitioner | Vercel` (matches `/about` title suffix; full URL obscured by Google redirect wrapper in `day4-serp-report.json`)
+  - **AI Overview (signed-out):** Includes **`B.Sc. Cyber & Digital Science Student (SPPU, Pune): Pursuing a B.Sc. in Cyber and Digital Science (2025–2028) at Savitribai Phule Pune University, focusing on network security, digital forensics, and Linux fundamentals`**.
+- **Blocked Queries (`BLOCKED` — Google `/sorry/` anti-bot rate limit on headless Chrome):** `Vivek Rathod Ethical Hacker`, `Vivek Rathod Nashik`, `Vivek Rathod Portfolio`, `Vivek Rathod GitHub`, `site:vivekrathod-portfolio.vercel.app`, Google Images (`Vivek Rathod`, `Cybersecurity`, `Ethical Hacker`), and signed-out AI Mode (`day4-google-03-*` through `day4-gaimode-*`) hit `/sorry/` and were **not** bypassed. *(Day 3 signed-out Image rankings **#1** for `Ethical Hacker` and **#2** for `Cybersecurity` from `vivekrathod-portfolio.vercel.app` remain the latest verified image checks.)*
+
+### B. Signed-In Google AI Mode (`udm=50`, `vr6011172@gmail.com`, `VERIFIED`)
+- **`Vivek Rathod`:** Lists Apple ML Scientist, Trader, Tech Architect, Dr. Vivek T. Rathod, and medical professionals across `8` citations; **`vivekrathod-portfolio.vercel.app` is NOT cited yet.**
+- **`Vivek Rathod Cybersecurity`:** Explicitly profiles **`3. Vivek Rathod (Cyber & Digital Science Student – SPPU Pune)`** (`B.Sc. in Cyber and Digital Science (2025–2028)`, Bits and Bytes Services, network security, digital forensics, Linux) across `5` citations, **citing your LinkedIn (`in.linkedin.com/in/vivek-rathod-06871335a`) directly — `vivekrathod-portfolio.vercel.app` is NOT yet cited directly by AI Mode.**
+
+### C. Signed-Out Bing Search (`setlang=en&cc=IN`, `VERIFIED` — `day4-bing-01-*` to `day4-bing-07-*`)
+
+| Query | Portfolio Position | Your LinkedIn / GitHub Position | AI / Special Box & Top Competitors |
+| :--- | :--- | :--- | :--- |
+| `Vivek Rathod` | Not in top 10 | Not in top 10 | `@TradeWithVivekRathod`, `twvr.in`, ResearchGate, Google Scholar, LinkedIn `vivekrathod20` |
+| `Vivek Rathod Cybersecurity` | Not in top 10 | **#2 LinkedIn** (`vivek-rathod-06871335a`); your GitHub not in top 10 (`Vivekrathod002` at #3) | #1 Triflo SOC Analyst, #4 IEEE Xplore ADYPU |
+| `Vivek Rathod Ethical Hacker` | Not in top 10 | **#1 LinkedIn** (`vivek-rathod-06871335a`) + **#7 LinkedIn Post** (`TryHackMe Hacker Holidays`) | **Bing AI Overview** cites SPPU `B.Sc. in Cyber & Digital Science` + Lifenity from LinkedIn mixed with `Vivekrathod002` CEH GitHub |
+| `Vivek Rathod Nashik` | Not in top 10 | Not in top 10 | Jalgaon/Nashik aerospace/Navy Sub-Lt., `loksatta.com` |
+| `Vivek Rathod Portfolio` | Not in top 10 | Not in top 10 | PitchBook, Wix UX portfolio, `VivekRthod21`, `viveksrathod` |
+| `Vivek Rathod GitHub` | Not in top 10 | Not in top 10 | `vivekrathodd`, `vivek-rathod`, `viveksrathod.com`, CatalyzeX |
+| `site:vivekrathod-portfolio.vercel.app` | `0` results | N/A | `"There are no results for site:vivekrathod-portfolio.vercel.app"` (Bing still reports URL discovered/not crawled) |
+
+---
+
+## 15. Day 4 Vercel Web Analytics & Speed Insights (`2026-12-13`, Read-Only)
+
+- **Web Analytics (`nits15/vivekrathod-portfolio`, `Production`, Last 7 & 30 Days — `VERIFIED`):**
+  - `1 online` | **Visitors:** `4` | **Page Views:** `4` | **Bounce Rate:** `100 %`
+  - **Pages (Visitors):** `/` (`2`), `/education` (`2`)
+  - **Referrers (Visitors):** `google.com` (`2` visitors) — `0` from Bing, GitHub, or LinkedIn so far
+  - **Countries:** `India` (`50%`), `United States of America` (`50%`)
+  - **Devices / OS:** `Desktop` (`50%`), `Mobile` (`50%`) | `Android` (`50%`), `GNU/Linux` (`25%`), `Windows` (`25%`)
+  - *(Note: US/GNU-Linux/Android hits likely include automated search crawler renders alongside real visits; do not treat all `4` hits purely as external human traffic.)*
+- **Speed Insights (`Production`, Last 7 Days — `VERIFIED`):**
+  - **Desktop:** **Real Experience Score (RES): `100` (`Great`)** across `4` events on `/` (`FCP`, `LCP`, `INP`, `CLS`, and `TTFB` show `–` because individual Core Web Vitals breakdowns are restricted to Pro / insufficient granular event volume on Hobby).
+  - **Mobile:** `0` events collected (`No data was reported for the current selection.`).
+
+---
+
+## 16. Remaining Blockers & Day 5 Monitoring Plan (`2026-12-14`)
+
+1. **GSC Priority Queue & Schema Recrawl (`PENDING`):**
+   - Wait for `/` recrawl after `2026-12-10T20:28:09+05:30` deployment to confirm `ProfilePage` optional warning clears, and inspect `/education`, `/projects`, `/certifications`, and `/contact` tomorrow once GSC daily indexing quota resets.
+2. **Bing Crawl & Indexation Lag (`PENDING`):**
+   - Bing still reports `/` as `"Discovered but not crawled"` (`0` indexed URLs in Site Explorer, 48h report banner still active). Recheck Bing Site Explorer and URL Inspection `/` on Day 5 (`2026-12-14`) without resubmitting unchanged URLs.
+3. **Signed-Out Google Rate-Limit (`BLOCKED` in Headless Chrome):**
+   - Remaining signed-out Google queries & Google Images (`Ethical Hacker`, `Portfolio`, `GitHub`, `site:`) were paused cleanly at `/sorry/`; re-test gently with spacing or via signed-out normal browser window on Day 5.
+4. **Authentic Search & Referral Growth:**
+   - Monitor Vercel **Web Analytics** (`google.com` vs Bing/GitHub/LinkedIn referrals) and **Speed Insights** mobile collection alongside bare `"Vivek Rathod"` and `"Vivek Rathod Cybersecurity"` (currently **#3** in signed-out Google!) as `/about`, project pages, and GitHub `Vivekkk20` consolidate authority.
+- **Day 4 Evidence:** [day4-google-01-vivek-rathod.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day4-google-01-vivek-rathod.png), [day4-google-02-cybersecurity.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day4-google-02-cybersecurity.png), [day4-bing-01-vivek-rathod.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day4-bing-01-vivek-rathod.png) – [day4-bing-07-site.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day4-bing-07-site.png), [day4-prod-verified.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day4-prod-verified.png), and [recording.mp4](file:///C:/Users/vr601/.gemini/antigravity/brain/1047b87d-2caa-4cd6-a341-2636b1c9cd5b/recording.mp4).
+
+---
+
+## 17. Day 4 Personal Name SEO Implementation, GitHub Attribution & External Prep (`2026-12-13`)
+
+### A. GitHub Identity Optimization (`github.com/Vivekkk20` — `VERIFIED`)
+Updated README author attribution cleanly (preserving all existing docs, licenses, disclaimers, and avoiding duplicate backlinks or username changes):
+1. `Vivekkk20/Vivekkk20` (`ab54b18`) — updated portfolio link anchor to `[Vivek Rathod — Official Portfolio](https://vivekrathod-portfolio.vercel.app/)`.
+2. `Vivekkk20/StegoVault` (`ba718c5`) — linked `Vivek Rathod` and StegoVault case study URL.
+3. `Vivekkk20/securevault` (`e123612`) — updated Author section to `Vivek Rathod`, `@Vivekkk20`, and SecureVault case study link.
+4. `Vivekkk20/netguard-vulnerability-scanner` (`fa07745`) — added `## 10. Author` with `Vivek Rathod` and case study link.
+5. `Vivekkk20/file-integrity-checker` (`b227ca5`) — added `## 11. Author` with `Vivek Rathod` and case study link.
+6. `Vivekkk20/SmartPark` (`b26c47d`) — added `## Author` with `Vivek Rathod` and SmartPark case study link.
+7. `Vivekkk20/nmap-sentinel` (`832d25e`) — added `## 9. Author` with `Vivek Rathod` and portfolio link.
+8. `Vivekkk20/stegnography` (`d492952`) — added `## Author` with `Vivek Rathod` and portfolio link.
+9. `Vivekkk20/vivekrathod-portfolio` (`765df4d`) — created [README.md](file:///d:/projects/portfolio/README.md) with stack overview and `Vivek Rathod` portfolio attribution.
+
+### B. Targeted Portfolio SEO Updates (`VERIFIED`)
+- **Rollback Reference:** Created local backup branch `backup/pre-name-seo-2026-12-13` at `a5a93f1`.
+- **Name-First Subpage Titles ([seoConfig.ts](file:///d:/projects/portfolio/src/seo/seoConfig.ts)):** Updated all `13` subpages (`/about`, `/expertise`, `/experience`, `/education`, `/projects`, `6` project case studies, `/certifications`, `/contact`) to begin with `"Vivek Rathod — ..."` while keeping unique titles per route.
+- **Preserved Homepage Identity:** `/` `<title>` (`Vivek Rathod — Cybersecurity Student | Offensive Security & SOC`), `<h1>Vivek Rathod</h1>`, `/images/vivek-portrait.jpg` URL and `alt`, structured data (`Person`, `ProfilePage`, `WebSite`, `sameAs`), GSC/Bing verification tags, and Vercel telemetry kept intact.
+- **Footer Internal Link ([Footer.tsx](file:///d:/projects/portfolio/src/components/common/Footer.tsx#L207-L214)):** Added `<Link to="/">Vivek Rathod</Link>` in the copyright bar with unchanged visual appearance.
+
+### C. Validation, GitHub Push & Production Deployment (`VERIFIED`)
+- **Pre-Deploy Checks:** `npm run typecheck` (`0` errors) and `npm run build` (`15` prerendered HTML files) passed cleanly; local preview runtime confirmed `vaScripts: 1`, `siScripts: 1`, `consoleErrors: []`, `pageErrors: []`.
+- **GitHub Commit:** `765df4d` pushed to `main` and `feat/seo-optimization`.
+- **Vercel Production Deployment:** `dpl_4fDFfb2KThdXrrMSuUddqMaCNZpE` (`READY`, `nits15/vivekrathod-portfolio` via `vr6011171-6590`, preview `https://vivekrathod-portfolio-lff4mt26v-nits15.vercel.app`, aliased to `https://vivekrathod-portfolio.vercel.app/`).
+- **Live Verification (`day4-live-prod-report.json`):**
+  - `allRoutes200: true`, `allCanonicalOk: true`, `allJsonLdValid: true`, `allXRobotsNull: true`, `allTitlesStartWithName: true` (`14/14`), `allFooterHomeLinks: true` (`14/14`).
+  - Homepage `/` verified `hasGsc: true`, `hasBing: true`, `dateModified: "2026-12-10T20:28:09+05:30"`.
+  - `/sitemap.xml`, `/robots.txt`, `/images/vivek-portrait.jpg`, `/og-image.png`, `/resume.pdf`, `/_vercel/insights/script.js`, `/_vercel/speed-insights/script.js` all returned `200 OK`.
+  - Live Chrome check (with telemetry beacons blocked so zero artificial events were sent) confirmed `vaScripts: 1`, `siScripts: 1`, `hasVaQueue: true`, `hasSiQueue: true`, `consoleErrors: []`, `pageErrors: []`, and unchanged visual UI ([day4-prod-verified.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day4-prod-verified.png)).
+
+### D. External Identity Plan & Technical Article Drafts (`PREPARED — PENDING USER APPROVAL / AUTH`)
+- **External Identity Setup Plan ([external-identity-plan.md](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/external-identity-plan.md)):**
+  - Prepared verified bios, portrait guidance, and portfolio link formats for **Dev.to**, **Hashnode**, **Gravatar**, and **Peerlist** (`vivek-rathod` / `vivekrathod20`).
+  - HTTP checks found `dev.to/vivekrathod` taken (`200`), while `dev.to/vivek-rathod`, `dev.to/vivekrathod20`, `dev.to/vivekkk20`, and `gravatar.com/*` returned `404` (appear unregistered); Hashnode returned `200` SSR shell and Peerlist returned `403`, so both require interactive verification during signup.
+  - **Pending Manual Action:** User signup, OAuth/email verification, or OTP on those platforms, followed by confirmation before adding live URLs to `Person.sameAs`.
+- **Three Original Technical Article Drafts ([technical-articles-drafts.md](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/technical-articles-drafts.md)):**
+  - Authored directly from real repository source code for **StegoVault** (`crypto/`, `core/payload.py`, `analysis/`), **NetGuard Vulnerability Scanner** (`netguard/scanner.py`, `fingerprint.py`, `checks.py`, `dns_intel.py`, `osint.py`, `risk.py`, `database.py`), and **File Integrity Checker** (`core/hasher.py`, `file_handler.py`, `comparator.py`, `database.py`, `cli.py`, `app.py`), including authentic limitations and `Vivek Rathod` portfolio attribution.
+  - **Pending Approval:** Review drafts and approve publishing after Dev.to / Hashnode accounts are created.
