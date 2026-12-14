@@ -5,7 +5,7 @@
 **Production Branch / Latest Deployed Commit:** `main` (`765df4d`)  
 **Vercel Deployment:** `dpl_4fDFfb2KThdXrrMSuUddqMaCNZpE` (`READY`, `nits15/vivekrathod-portfolio`)  
 **Benchmark Reference:** https://soheet.vercel.app/  
-**Last Updated:** 2026-12-13 17:02 IST (Day 4 Name SEO Implementation, GitHub Attribution & External Prep Complete)
+**Last Updated:** 2026-12-14 11:09 IST (Day 5 Audit Complete)
 
 ---
 
@@ -388,3 +388,30 @@ Updated README author attribution cleanly (preserving all existing docs, license
 - **Three Original Technical Article Drafts ([technical-articles-drafts.md](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/technical-articles-drafts.md)):**
   - Authored directly from real repository source code for **StegoVault** (`crypto/`, `core/payload.py`, `analysis/`), **NetGuard Vulnerability Scanner** (`netguard/scanner.py`, `fingerprint.py`, `checks.py`, `dns_intel.py`, `osint.py`, `risk.py`, `database.py`), and **File Integrity Checker** (`core/hasher.py`, `file_handler.py`, `comparator.py`, `database.py`, `cli.py`, `app.py`), including authentic limitations and `Vivek Rathod` portfolio attribution.
   - **Pending Approval:** Review drafts and approve publishing after Dev.to / Hashnode accounts are created.
+
+---
+
+## 18. Day 5 Progress & Day 4 vs Day 5 Comparison (`2026-12-14`)
+
+### A. Day 4 vs Day 5 Comparison
+
+| Metric / Area | Day 4 (`2026-12-13`) | Day 5 (`2026-12-14`) | Status |
+| :--- | :--- | :--- | :--- |
+| **GSC Page Indexing Report** | `"Processing data..."` | First aggregate numbers populated (`Last update: 12/11/26`): **`1` Indexed**, **`1` Not indexed** (`Crawled - currently not indexed`) | **VERIFIED** |
+| **GSC URL Inspection (`/` & `/about`)** | `/` & `/about` `URL is on Google` | Both remain **`URL is on Google` / `Page is indexed`** (`/`: Dec 11 crawl, `dateModified: 2026-12-10` still cached; `/about`: Dec 12 crawl, old `<title>` still cached) | **VERIFIED** *(recrawl **PENDING**)* |
+| **GSC Priority Queue (`/education`, `/projects`, `/certifications`, `/contact`)** | `/education` hit `Quota Exceeded` | `/education` **`Request Indexing` SUCCEEDED** (`priority crawl queue`); `/projects` hit **`Quota Exceeded`**; `/certifications` (`Unknown`) & `/contact` (`Discovered`) inspected read-only | **PARTIAL / QUOTA EXCEEDED** |
+| **GSC Sitemap & Crawl Stats** | `/sitemap.xml` Last read `Dec 11`; `47` crawl requests (`1.5M`, `109 ms`) | `/sitemap.xml` Last read **`Dec 13, 2026`** (`14` URLs, `Success`); Crawl Stats up to **`54` requests (`1.72M`, `121 ms`, `OK 200: 96%`, `12/12/26`)** | **VERIFIED** |
+| **GSC Performance (Search Results)** | `2` clicks, `5` impressions (`avg pos 4.2`, `Dec 9–11`) | Up to **`3` clicks, `9` impressions (`33.3%` CTR, `avg pos 12.4`, `Dec 9–12`)**; `/` (`3` clicks/`5` imp) + `/about` (`0` clicks/`5` imp); `"vivek rathod"` not in reported `QUERIES` (`3` clicks / `5` imp anonymized) | **VERIFIED** |
+| **GSC Links Report** | `0` External / `0` Internal | Still **`0` External / `0` Internal** (`No data` populated yet) | **PENDING** |
+| **Bing Webmaster Tools** | Site Explorer `No data available`; `/` `"Discovered but not crawled"` | Even past 48h: Site Explorer still `"No data available"`, Search Performance `"check back in 48 hours"`, `/` still **`"Discovered but not crawled"`** (`10 Dec 2026`); `/sitemap.xml` `Success` (`14` URLs) & all `6` URLs listed (`0` resubmissions today) | **PENDING** *(Bing crawl lag)* |
+| **Bing Signed-Out Search (`7` Queries)** | LinkedIn `#1` (`Ethical Hacker`) & `#2` (`Cybersecurity`), `0` portfolio results | LinkedIn **rose `#2 → #1`** on `Vivek Rathod Cybersecurity`, held **#1** (`Ethical Hacker`) + **#6** post, and **Bing AI Overview** (`Ethical Hacker`) now cleanly profiles **100% YOUR SPPU/Nashik identity**; `0` portfolio/GitHub results (`site:` = `0`) | **VERIFIED** |
+| **Google Signed-Out Search & Images (`pws=0`)** | `#3` (`Vivek Rathod Cybersecurity`), `0` bare-name; blocked after #2 | Hit Google **`/sorry/` anti-bot rate limit** on the first query (`Vivek Rathod`, `49.36.43.10`) and stopped immediately per policy (not bypassed) | **BLOCKED** |
+| **Google AI Mode (Signed-In `udm=50`)** | LinkedIn cited on `Cybersecurity`; `0` portfolio citations | `Vivek Rathod`: `8` sites (no portfolio/GitHub); `Vivek Rathod Cybersecurity`: profiles `2. Vivek Rathod (SPPU)` citing **only LinkedIn** (`0` direct portfolio/GitHub citations) | **VERIFIED** |
+| **GitHub Attribution (`9` Repos)** | Updated all 9 READMEs | Verified read-only all **9** repos retain `"Vivek Rathod"` & `vivekrathod-portfolio.vercel.app` (`0` edits made today); not yet on Bing/Google Page 1 for name-only searches | **VERIFIED** |
+| **Vercel Web Analytics & Speed Insights** | `4` Visitors, `4` Views, `google.com` `2`, Desktop RES `100` (`4` events) | Up to **`8` Visitors**, **`15` Page Views**, `50%` Bounce Rate, **`google.com` `4` visitors**, `/` (`4`/`6`), `/education` (`4`/`4`), `/projects` (`2`/`2`), `/about` (`1`/`3`); Desktop RES **`100` (`26` events)** (`/` `17`, `/about` `9`); Mobile `0` events | **VERIFIED** |
+
+### B. Remaining Blockers & Day 6 Monitoring Plan (`2026-12-15`)
+1. **Google Recrawl Freshness & Remaining Priority Queue:** `/` (`Dec 11` cache) and `/about` (`Dec 12` cache) have not yet been recrawled since commit `765df4d` (name-first subpage titles & ISO-8601 `dateModified`), while `/education` just entered the priority queue today (`Dec 14`). On Day 6 (`2026-12-15`), inspect `/education` to confirm indexing and queue `/projects`, `/certifications`, `/contact` as quota permits.
+2. **Bing Crawl Blocker:** Bing URL Inspection `/` remains `"Discovered but not crawled"` (`10 Dec 2026`) past 48 hours with `"has some issues which are preventing indexation"` (generic Bing notice before initial fetch, while live production returns `200 OK` to `Bingbot`). Monitor Bing crawl status without repeating URL submissions.
+3. **Signed-Out Google IP Rate-Limit & Pending External Backlinks:** Wait for IP rate-limiting (`/sorry/`) to clear before re-checking bare `"Vivek Rathod"` and Google Images rankings. Publishing the drafted articles on **Dev.to** / **Hashnode** and creating **Gravatar** / **Peerlist** profiles (pending your manual signup & approval) remains the highest-leverage next step for `Vivek Rathod` name-only authority and direct AI Mode portfolio citations.
+- **Day 5 Evidence:** [day5-bing-01-vivek-rathod.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day5-bing-01-vivek-rathod.png) – [day5-bing-07-site.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day5-bing-07-site.png), [day5-google-01-vivek-rathod.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day5-google-01-vivek-rathod.png) (`/sorry/` rate-limit capture), and GSC/Bing/Vercel/AI Mode recordings [recording.mp4](file:///C:/Users/vr601/.gemini/antigravity/brain/0b1e9bdb-0b80-4bd6-8f6a-5442e9d541b2/recording.mp4) – [recording_4.mp4](file:///C:/Users/vr601/.gemini/antigravity/brain/0b1e9bdb-0b80-4bd6-8f6a-5442e9d541b2/recording_4.mp4).
