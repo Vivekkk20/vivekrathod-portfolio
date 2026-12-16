@@ -9,7 +9,7 @@ import {
   Award,
   ArrowRight,
 } from 'lucide-react';
-import { INTERNSHIP_DATA, CERTIFICATES_DATA } from '../data/portfolioData';
+import { INTERNSHIP_DATA, CERTIFICATES_DATA, PROJECTS_DATA } from '../data/portfolioData';
 import { Card3D } from '../components/common/Card3D';
 
 export const ExperiencePage: React.FC = () => {
@@ -19,7 +19,7 @@ export const ExperiencePage: React.FC = () => {
       description: 'Steganography, integrity checking, scanning and web applications.',
       link: '/projects',
       icon: <FolderGit2 className="w-5 h-5 text-blue-electric" />,
-      tag: '6 Projects',
+      tag: `${PROJECTS_DATA.length} Projects`,
     },
     {
       title: 'Labs & CTF practice',

@@ -40,7 +40,7 @@ export const ProjectsPage: React.FC = () => {
           Practical security <span className="text-blue-electric">projects.</span>
         </h1>
         <p className="text-base text-text-muted leading-relaxed">
-          Six hands-on projects spanning steganography, file integrity, network scanning, password security, management systems and an AI platform.
+          Seven hands-on projects spanning steganography, file integrity, Windows logon analysis, network scanning, password security, management systems and an AI platform.
         </p>
       </div>
 
@@ -57,7 +57,7 @@ export const ProjectsPage: React.FC = () => {
             }`}
           >
             {filter !== 'All' && categoryIcons[filter]}
-            <span>{filter === 'All' ? 'All projects (6)' : filter}</span>
+            <span>{filter === 'All' ? `All projects (${PROJECTS_DATA.length})` : filter}</span>
           </button>
         ))}
       </div>

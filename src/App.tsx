@@ -25,6 +25,7 @@ import { FileIntegrityCheckerPage } from './pages/projects/FileIntegrityCheckerP
 import { NetguardPage } from './pages/projects/NetguardPage';
 import { SmartParkPage } from './pages/projects/SmartParkPage';
 import { CybersecAiPage } from './pages/projects/CybersecAiPage';
+import { WindowsLoginLogAnalyzerPage } from './pages/projects/WindowsLoginLogAnalyzerPage';
 import { CertificationsPage } from './pages/CertificationsPage';
 import { ContactPage } from './pages/ContactPage';
 
@@ -120,6 +121,7 @@ export const App: React.FC = () => {
           <Route path="/projects/netguard-vulnerability-scanner" element={<NetguardPage />} />
           <Route path="/projects/smartpark-management-dashboard" element={<SmartParkPage />} />
           <Route path="/projects/ai-cybersecurity-learning-ctf-platform" element={<CybersecAiPage />} />
+          <Route path="/projects/windows-login-log-analyzer" element={<WindowsLoginLogAnalyzerPage />} />
           <Route path="/certifications" element={<CertificationsPage />} />
           <Route path="/certifications/all" element={<CertificationsPage />} />
           <Route path="/contact" element={<ContactPage />} />

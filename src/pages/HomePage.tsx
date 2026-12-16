@@ -440,7 +440,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <Button3D variant="secondary" size="md" href="/projects" icon={<ArrowRight className="w-4 h-4" />} iconPosition="right">
-            View All 6 Projects
+            View All {PROJECTS_DATA.length} Projects
           </Button3D>
         </div>
 

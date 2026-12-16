@@ -82,6 +82,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://vivekrathod-portfolio.vercel.app/projects/windows-login-log-analyzer</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://vivekrathod-portfolio.vercel.app/certifications</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>

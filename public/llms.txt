@@ -14,7 +14,7 @@
 - [Expertise](https://vivekrathod-portfolio.vercel.app/expertise): Offensive security, networking, Python/C development, and defensive SOC skills
 - [Experience](https://vivekrathod-portfolio.vercel.app/experience): Cybersecurity Internship details at Bits and Bytes Services
 - [Education](https://vivekrathod-portfolio.vercel.app/education): Academic degree details and learning objectives
-- [Projects](https://vivekrathod-portfolio.vercel.app/projects): Six practical security and software engineering projects (StegoVault, SecureVault, File Integrity Checker, NetGuard Scanner, SmartPark 3D, CYBERSEC AI)
+- [Projects](https://vivekrathod-portfolio.vercel.app/projects): Seven practical security and software engineering projects (StegoVault, SecureVault, File Integrity Checker, NetGuard Scanner, SmartPark 3D, CYBERSEC AI, Windows Login Log Analyzer)
 - [Certifications](https://vivekrathod-portfolio.vercel.app/certifications): Industry simulations and cybersecurity training credentials
 - [Contact](https://vivekrathod-portfolio.vercel.app/contact): Direct contact form and verified profile links
 

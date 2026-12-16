@@ -313,6 +313,39 @@ export const PROJECTS_DATA: Project[] = [
     ],
     isFlagship: false,
   },
+  {
+    id: 'windows-login-log-analyzer',
+    slug: 'windows-login-log-analyzer',
+    title: 'Windows Login Log Analyzer',
+    tagline: 'Browser-based Windows Security CSV analyzer',
+    category: 'Defensive',
+    subCategory: 'Log Analysis',
+    status: 'Completed',
+    shortDescription:
+      'Analyze Windows Security log CSVs in your browser. Review successful and failed logons, filter by account or date, and see which accounts recorded the most failures.',
+    fullDescription:
+      'Windows Login Log Analyzer is a single-file, privacy-first browser application for inspecting exported Windows Security Event Log CSVs (Event IDs 4624 and 4625). Everything runs locally in client-side JavaScript without uploading files to any server — calculating logon summaries, daily activity comparisons, top-failing accounts, and filterable logon event tables.',
+    technologies: ['Windows Security', 'Log Analysis', 'JavaScript'],
+    keyFeatures: [
+      '100% client-side browser processing for Windows Security log CSV files up to 20 MB',
+      'Tracks Event ID 4624 (Successful logons) and Event ID 4625 (Failed logons) with failure rate KPIs',
+      'Interactive Top 4 Accounts with Failures ranking and one-click failed-logon isolation',
+      'Daily activity breakdown comparing successful vs failed logon counts across dates',
+      'Multi-criteria filtering by account or domain, outcome (4624/4625), computer host, and date range',
+      'Maps Windows logon types (Interactive 2, Network 3, Batch 4, Service 5, Unlock 7, Remote 10, Cached 11)',
+      'Built-in sample dataset plus PowerShell Get-WinEvent CSV export command helper',
+      'Zero external dependencies or uploads — single self-contained HTML, CSS, and JavaScript file',
+    ],
+    githubUrl: 'https://github.com/Vivekkk20/windows-login-log-analyzer',
+    liveDemoUrl: 'https://windows-login-log-analyzer.pages.dev/',
+    stats: [
+      { label: 'Event IDs', value: '4624 & 4625 Logs' },
+      { label: 'Execution', value: 'Local Browser JS' },
+      { label: 'Max CSV Size', value: 'Up to 20 MB' },
+      { label: 'Hosting', value: 'Cloudflare Pages' },
+    ],
+    isFlagship: false,
+  },
 ];
 
 export const CERTIFICATES_DATA: Certificate[] = [
