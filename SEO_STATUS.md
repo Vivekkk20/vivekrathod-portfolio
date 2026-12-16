@@ -5,7 +5,7 @@
 **Production Branch / Latest Deployed Commit:** `main` (`765df4d`)  
 **Vercel Deployment:** `dpl_4fDFfb2KThdXrrMSuUddqMaCNZpE` (`READY`, `nits15/vivekrathod-portfolio`)  
 **Benchmark Reference:** https://soheet.vercel.app/  
-**Last Updated:** 2026-12-14 11:09 IST (Day 5 Audit Complete)
+**Last Updated:** 2026-12-16 11:14 IST (December 16 Audit Complete)
 
 ---
 
@@ -415,3 +415,47 @@ Updated README author attribution cleanly (preserving all existing docs, license
 2. **Bing Crawl Blocker:** Bing URL Inspection `/` remains `"Discovered but not crawled"` (`10 Dec 2026`) past 48 hours with `"has some issues which are preventing indexation"` (generic Bing notice before initial fetch, while live production returns `200 OK` to `Bingbot`). Monitor Bing crawl status without repeating URL submissions.
 3. **Signed-Out Google IP Rate-Limit & Pending External Backlinks:** Wait for IP rate-limiting (`/sorry/`) to clear before re-checking bare `"Vivek Rathod"` and Google Images rankings. Publishing the drafted articles on **Dev.to** / **Hashnode** and creating **Gravatar** / **Peerlist** profiles (pending your manual signup & approval) remains the highest-leverage next step for `Vivek Rathod` name-only authority and direct AI Mode portfolio citations.
 - **Day 5 Evidence:** [day5-bing-01-vivek-rathod.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day5-bing-01-vivek-rathod.png) – [day5-bing-07-site.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day5-bing-07-site.png), [day5-google-01-vivek-rathod.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/day5-google-01-vivek-rathod.png) (`/sorry/` rate-limit capture), and GSC/Bing/Vercel/AI Mode recordings [recording.mp4](file:///C:/Users/vr601/.gemini/antigravity/brain/0b1e9bdb-0b80-4bd6-8f6a-5442e9d541b2/recording.mp4) – [recording_4.mp4](file:///C:/Users/vr601/.gemini/antigravity/brain/0b1e9bdb-0b80-4bd6-8f6a-5442e9d541b2/recording_4.mp4).
+
+---
+
+## 19. December 16, 2026 Audit & Exact-Name SEO Progress
+
+*(Note: No Day 6 session occurred on Dec 15; this section compares Day 5 `2026-12-14` directly against today `2026-12-16`.)*
+
+### A. Previous (Dec 14) vs Current (Dec 16) Summary & Task Classifications
+
+| Area / Metric | Dec 14 (`Day 5`) | Dec 16 (`Current`) | Classification |
+| :--- | :--- | :--- | :--- |
+| **GSC Confirmed Indexed Pages (URL Inspection)** | `2` (`/`, `/about`; `/education` queued) | **`3` confirmed indexed** (`/`, `/about`, and **newly indexed `/education`** crawled `Dec 14, 11:01 AM`) | **VERIFIED** |
+| **Name-First Title Processing** | Neither `/` nor `/about` recrawled yet | **`/education` crawled with `Vivek Rathod — Education \| B.Sc. (Cyber and Digital Science), SPPU`** (`765df4d` live in Google!); `/` (`Dec 11`) & `/about` (`Dec 12`) still await recrawl | **VERIFIED** *(recrawl on `/`, `/about` **PENDING**)* |
+| **`ProfilePage` `dateModified` Warning (`/`)** | Cached `Dec 11` warning (`2026-12-10`) | Still displays **Dec 11 cache** (`2026-12-10`); `/about` (`Dec 12`) & live `/` serve valid ISO-8601 (`2026-12-10T20:28:09+05:30`) | **PENDING** *(awaiting `/` recrawl)* |
+| **GSC Priority Queue (`/projects`, `/certifications`, `/contact`)** | `/education` queued; `/projects` hit quota | `/projects` hit **`Quota Exceeded`** on Request Indexing (stopped immediately); all `14` canonical routes inspected read-only | **PENDING** *(quota blocked)* |
+| **GSC Sitemap, Crawl Stats & Pages Report** | Sitemap `Dec 13`; `54` crawl reqs; Pages `1`/`1` | Sitemap `Success` (`14` URLs, `Dec 13`); **Crawl Stats `74` reqs (`2.24M`, `98 ms` avg, `OK 200: 97%`, `12/14/26`)**; Pages chart still `12/11/26` (`1`/`1`) | **VERIFIED** |
+| **GSC Performance & Name-Only Queries** | `3` clicks, `9` imp (`Dec 9–12`); `0` named `"vivek rathod"` | **`8` clicks, `27` imp (`29.6%` CTR, avg pos `8.3`, `Dec 9–14`)** across `/` (`8`/`22`), `/about` (`0`/`18`), `/education` (`0`/`1`); `"vivek rathod"` absent from top `3` queries (`8` clicks / `22` imp anonymized) | **VERIFIED** |
+| **GSC External & Internal Links** | `0` External / `0` Internal | Still **`0` External / `0` Internal** (`No data` populated yet) | **PENDING** |
+| **Bing Webmaster Tools & Crawl Investigation** | Site Explorer `No data`; `/` `"Discovered but not crawled"` | Live `Bingbot/2.0` (`200 OK`, `49–497 ms`) & Bing `Test Live URL` (`"URL can be indexed by Bing"`, `"No SEO/GEO issues found"`, `JSON-LD` + `OpenGraph`) **pass 100%**; Bing Index still `"Discovered but not crawled"` (`0` indexed) due to Bing queue lag on new subdomain without external backlinks | **PENDING** *(technical health **VERIFIED**)* |
+| **Bing Search Rankings (Signed-Out, Visible Chrome)** | LinkedIn `#1` (`Cybersecurity`, `Ethical Hacker`), `0` portfolio/`Vivekkk20` | **6/7 queries verified cleanly:** LinkedIn **`#1`** & **`#6`** (`Cybersecurity`), **`#1`** & **`#8`** (`Ethical Hacker`); `0` portfolio/`Vivekkk20` results for `Vivek Rathod`, `Portfolio`, `GitHub`, `Nashik`; `#7 site:` stopped immediately at Cloudflare Turnstile CAPTCHA | **VERIFIED** *(`site:` **BLOCKED**)* |
+| **Google Signed-Out Search & Images (`pws=0`)** | Headless hit `/sorry/` on #1 `Vivek Rathod` | Headless Chrome hit Google **`/sorry/` anti-bot rate limit** immediately on #1 (`Vivek Rathod`, `49.36.43.10`) and stopped; **manual browser check required** *(Day 3 Images `#1` `Ethical Hacker`, `#2` `Cybersecurity`, Day 4 `#3` `Cybersecurity` remain latest baselines)* | **BLOCKED** |
+| **Google AI Mode (Signed-In `udm=50`)** | LinkedIn cited on `Cybersecurity`; `0` portfolio citations | `Vivek Rathod` (`9` citations, none yours); `Vivek Rathod Cybersecurity` (`7` citations, profiles `"Vivek Rathod (SPPU Student & Intern)"` via `linkedin.com/in/vivek-rathod-06871335a`; `0` direct portfolio/`Vivekkk20` citations) | **VERIFIED** |
+| **Vercel Analytics & Speed Insights (`nits15`)** | `8` Visitors, `15` Views, `4` Google, `50%` Bounce, Desktop RES `100` (`26`) | **`13` Visitors, `24` Views, `6` Google referrals, `62%` Bounce** (`/` `7`/`10`, `/projects` `5`/`6`, `/education` `4`/`4`, `/about` `1`/`3`, `/projects/stegovault` `1`/`1`); Desktop RES `100` (`32` events: `/about` RES `100` x`9`, `/` RES `65` x`23`); Mobile `0` events | **VERIFIED** |
+| **LinkedIn / External Accounts / Code / IndexNow / Paid Services** | Untouched / Pending manual approval | Completely preserved untouched per strict restrictions | **NOT REQUIRED** |
+
+### B. Full 14-Route GSC Indexing Status (`2026-12-16`)
+- **Indexed (`3`):** `/` (`Dec 11, 10:26 PM`), `/about` (`Dec 12, 12:14 PM`), `/education` (`Dec 14, 11:01 AM` — includes new name-first title).
+- **Discovered – currently not indexed (`6` via `sitemap.xml`):** `/contact`, `/projects/securevault`, `/projects/file-integrity-checker`, `/projects/netguard-vulnerability-scanner`, `/projects/smartpark-management-dashboard`, `/projects/ai-cybersecurity-learning-ctf-platform`.
+- **URL is unknown to Google (`5` — `Last crawl: N/A`):** `/projects` (hit daily Request Indexing `Quota Exceeded`), `/certifications`, `/expertise`, `/experience`, `/projects/stegovault`.
+
+### C. Bing Indexing Investigation & Proposed Solutions (Approval Required)
+- **Verified Finding:** Zero technical obstacles exist on Vercel — `Bingbot/2.0` gets `200 OK` (`49–497 ms`, `X-Robots-Tag: null`, valid `index, follow`, exact canonicals) on `/`, `/about`, `/education`, `/projects`, `/robots.txt`, and `/sitemap.xml`, and Bing's own `Test Live URL` (`11:02 IST`) returned **`URL can be indexed by Bing`** with **`No SEO/GEO issues found`**.
+- **Diagnosis:** The delay is **crawl prioritization lag** on a 6-day-old `*.vercel.app` subdomain with zero recognized external backlinks in GSC/Bing (`Links = 0`) rather than any robots/meta/HTTP block.
+- **Proposed Solutions (No Action Taken Without Approval):**
+  1. **Preferred (Zero Portfolio Code Risk):** Publish the prepared articles on **Dev.to / Hashnode** and create **Gravatar / Peerlist** profiles (`external-identity-plan.md`, `technical-articles-drafts.md`) so Bingbot discovers and trusts `vivekrathod-portfolio.vercel.app` via high-authority crawled domains.
+  2. **Optional Technical Accelerator (Requires Approval):** Add **IndexNow** (`<key>.txt` in `public/` + single initial submission of the 14 canonical URLs, triggered only on real content changes).
+  3. **Queue Monitoring:** Do **not** recreate the Bing property or repeatedly re-submit unchanged URLs.
+
+### D. Recommended Next Actions
+1. **Manual Signed-Out Google Check (`USER ACTION`):** Check `"Vivek Rathod"`, `"Vivek Rathod Portfolio"`, `"Vivek Rathod Cybersecurity"` (All & Images) from a clean desktop/incognito browser session while automated Google queries remain `/sorry/`-limited.
+2. **External Profiles & Technical Articles (`PENDING USER SIGNUP/APPROVAL`):** Complete signup/verification on **Dev.to**, **Hashnode**, **Gravatar**, and **Peerlist** (`vivek-rathod` / `vivekrathod20`) and approve publishing the 3 verified project writeups (`StegoVault`, `NetGuard`, `File Integrity Checker`) to start generating real `"Vivek Rathod"` external backlinks (`GSC Links > 0`) and Bing crawl triggers.
+3. **Next GSC Queue Window:** Retry Request Indexing (1/day as quota permits) for `/projects`, `/certifications`, `/expertise`, `/experience`, `/projects/stegovault`, and check when `/` and `/about` pick up the `765df4d` recrawl.
+4. **Optional Performance Follow-Up:** Investigate why `/` registered Desktop Speed Insights RES `65` (`Needs Improvement` across `23` events vs `/about`'s `100` across `9` events) without altering layout/visuals, if you wish to tune desktop LCP/TBT later.
+- **Dec 16 Evidence:** [dec16-google-01-vivek-rathod.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/dec16-google-01-vivek-rathod.png) (`/sorry/` capture), `dec16-bing-*.png` in screenshots, and visible Chrome recordings [recording.mp4](file:///C:/Users/vr601/.gemini/antigravity/brain/7bd6a03a-cb5e-44b0-adac-2fb082443b13/recording.mp4) – [recording_4.mp4](file:///C:/Users/vr601/.gemini/antigravity/brain/7bd6a03a-cb5e-44b0-adac-2fb082443b13/recording_4.mp4).
