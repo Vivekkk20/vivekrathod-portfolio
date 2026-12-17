@@ -10,7 +10,7 @@ on:
       - scripts/test-sync-profile-readme.mjs
       - .github/workflows/sync-profile-readme.yml
   schedule:
-    # Daily fallback sync (off-peak UTC)
+    # Daily fallback sync at 8:00 AM IST (02:30 UTC)
     - cron: "30 2 * * *"
   workflow_dispatch:
     inputs:
@@ -51,15 +51,34 @@ jobs:
         run: node scripts/test-sync-profile-readme.mjs
 
       - name: Verify cross-repository push credential is configured
+        id: auth
         env:
           PROFILE_README_SYNC_TOKEN: ${{ secrets.PROFILE_README_SYNC_TOKEN }}
+          PROFILE_README_SYNC_KEY: ${{ secrets.PROFILE_README_SYNC_KEY }}
         run: |
-          if [ -z "$PROFILE_README_SYNC_TOKEN" ]; then
-            echo "::error::Missing repository secret PROFILE_README_SYNC_TOKEN (fine-grained PAT scoped to Vivekkk20/Vivekkk20 with Contents: Read and write)."
+          if [ -n "$PROFILE_README_SYNC_TOKEN" ]; then
+            echo "mode=pat" >> "$GITHUB_OUTPUT"
+            echo "[auth] Using repository secret PROFILE_README_SYNC_TOKEN."
+          elif [ -n "$PROFILE_README_SYNC_KEY" ]; then
+            echo "mode=ssh" >> "$GITHUB_OUTPUT"
+            echo "[auth] Using repository secret PROFILE_README_SYNC_KEY (single-repo deploy key)."
+          else
+            echo "::error::Missing cross-repo sync credential (PROFILE_README_SYNC_KEY or PROFILE_README_SYNC_TOKEN)."
             exit 1
           fi
 
-      - name: Checkout target profile repository (Vivekkk20/Vivekkk20)
+      - name: Checkout target profile repository via Deploy Key
+        if: steps.auth.outputs.mode == 'ssh'
+        uses: actions/checkout@v4
+        with:
+          repository: Vivekkk20/Vivekkk20
+          ref: main
+          ssh-key: ${{ secrets.PROFILE_README_SYNC_KEY }}
+          path: .profile-repo
+          persist-credentials: true
+
+      - name: Checkout target profile repository via Token
+        if: steps.auth.outputs.mode == 'pat'
         uses: actions/checkout@v4
         with:
           repository: Vivekkk20/Vivekkk20
