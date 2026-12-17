@@ -1,0 +1,112 @@
+name: Sync GitHub Profile README
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - src/data/portfolioData.ts
+      - scripts/sync-profile-readme.mjs
+      - scripts/test-sync-profile-readme.mjs
+      - .github/workflows/sync-profile-readme.yml
+  schedule:
+    # Daily fallback sync (off-peak UTC)
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate and preview diff without pushing to Vivekkk20/Vivekkk20"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-profile-readme
+  cancel-in-progress: false
+
+jobs:
+  sync-profile-readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout portfolio source repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run portfolio TypeScript check
+        run: npm run typecheck
+
+      - name: Run README synchronization test suite
+        run: node scripts/test-sync-profile-readme.mjs
+
+      - name: Verify cross-repository push credential is configured
+        env:
+          PROFILE_README_SYNC_TOKEN: ${{ secrets.PROFILE_README_SYNC_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_README_SYNC_TOKEN" ]; then
+            echo "::error::Missing repository secret PROFILE_README_SYNC_TOKEN (fine-grained PAT scoped to Vivekkk20/Vivekkk20 with Contents: Read and write)."
+            exit 1
+          fi
+
+      - name: Checkout target profile repository (Vivekkk20/Vivekkk20)
+        uses: actions/checkout@v4
+        with:
+          repository: Vivekkk20/Vivekkk20
+          ref: main
+          token: ${{ secrets.PROFILE_README_SYNC_TOKEN }}
+          path: .profile-repo
+          persist-credentials: true
+
+      - name: Generate and validate managed README sections
+        id: sync
+        run: |
+          node scripts/sync-profile-readme.mjs --target .profile-repo/README.md --json | tee sync-result.json
+          node -e '
+            const fs = require("fs");
+            const res = JSON.parse(fs.readFileSync("sync-result.json", "utf8"));
+            if (!res.projectCount || !res.certificationCount) {
+              throw new Error("Invalid sync counts returned.");
+            }
+            const md = fs.readFileSync(".profile-repo/README.md", "utf8");
+            for (const marker of [
+              "<!-- AUTO:PROJECTS:START -->",
+              "<!-- AUTO:PROJECTS:END -->",
+              "<!-- AUTO:CERTIFICATIONS:START -->",
+              "<!-- AUTO:CERTIFICATIONS:END -->"
+            ]) {
+              if (!md.includes(marker)) throw new Error("Missing marker after sync: " + marker);
+            }
+            if (process.env.GITHUB_OUTPUT) {
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, "changed=" + res.changed + "\n");
+            }
+            console.log("[sync-validation] verified counts and markers; changed=" + res.changed);
+          '
+
+      - name: Preview diff when dry_run is enabled
+        if: ${{ inputs.dry_run == true }}
+        run: |
+          git -C .profile-repo diff -- README.md || true
+
+      - name: Commit and push updated profile README
+        if: ${{ inputs.dry_run != true && steps.sync.outputs.changed == 'true' }}
+        run: |
+          git -C .profile-repo config user.name "github-actions[bot]"
+          git -C .profile-repo config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C .profile-repo add README.md
+          if git -C .profile-repo diff --cached --quiet; then
+            echo "No staged README changes detected; skipping commit."
+            exit 0
+          fi
+          git -C .profile-repo commit -m "chore(readme): sync portfolio projects and certifications"
+          git -C .profile-repo push origin main
