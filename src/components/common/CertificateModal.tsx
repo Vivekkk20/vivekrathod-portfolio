@@ -81,7 +81,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
   const viewSrc = localFile ?? remoteDirectFile ?? null;
   const downloadSrc = localFile ?? remoteDirectFile ?? null;
   const profilePageUrl =
-    !localFile && certificate.verificationUrl && !isDirectFileUrl(certificate.verificationUrl)
+    certificate.verificationUrl && (!localFile || !isDirectFileUrl(certificate.verificationUrl))
       ? certificate.verificationUrl
       : null;
 
@@ -342,7 +342,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-electric text-white text-xs font-semibold hover:bg-blue-700 transition-colors"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
-                  Verify on Issuer Platform
+                  Verify
                   <ExternalLink className="w-3 h-3 ml-0.5 opacity-70" />
                 </a>
               )}

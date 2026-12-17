@@ -1,5 +1,5 @@
 import React, { Suspense, useState, useMemo } from 'react';
-import { Search, ArrowRight } from 'lucide-react';
+import { Search, ArrowRight, ExternalLink } from 'lucide-react';
 import { Card3D } from '../components/common/Card3D';
 import { CERTIFICATES_DATA } from '../data/portfolioData';
 import { Certificate } from '../types';
@@ -115,21 +115,34 @@ export const CertificationsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-4 mt-4 border-t border-border flex items-center justify-between text-xs">
+              <div className="pt-4 mt-4 border-t border-border flex items-center justify-between gap-2 text-xs">
                 {cert.originalFile ? (
                   <span className="text-blue-electric font-semibold flex items-center gap-1">
-                    View Original Certificate <ArrowRight className="w-3.5 h-3.5" />
+                    View Certificate <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 ) : (
                   <span className="text-text-muted font-mono text-[11px] flex items-center gap-1">
                     Certificate File Coming Soon
                   </span>
                 )}
-                {cert.credentialId && (
-                  <span className="text-[10px] font-mono text-text-muted truncate max-w-[120px]">
-                    ID: {cert.credentialId}
-                  </span>
-                )}
+                <div className="flex items-center gap-2.5">
+                  {cert.credentialId && (
+                    <span className="text-[10px] font-mono text-text-muted truncate max-w-[110px]">
+                      ID: {cert.credentialId}
+                    </span>
+                  )}
+                  {cert.verificationUrl && (
+                    <a
+                      href={cert.verificationUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-blue-electric font-semibold hover:underline inline-flex items-center gap-1"
+                    >
+                      Verify <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
+                </div>
               </div>
             </Card3D>
           ))}
@@ -242,21 +255,34 @@ export const CertificationsPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-border flex items-center justify-between text-xs">
+                <div className="pt-4 mt-4 border-t border-border flex items-center justify-between gap-2 text-xs">
                   {cert.originalFile ? (
                     <span className="text-blue-electric font-semibold flex items-center gap-1">
-                      View Original Certificate <ArrowRight className="w-3.5 h-3.5" />
+                      View Certificate <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   ) : (
                     <span className="text-text-muted font-mono text-[11px] flex items-center gap-1">
                       Certificate File Coming Soon
                     </span>
                   )}
-                  {cert.credentialId && (
-                    <span className="text-[10px] font-mono text-text-muted truncate max-w-[120px]">
-                      ID: {cert.credentialId}
-                    </span>
-                  )}
+                  <div className="flex items-center gap-2.5">
+                    {cert.credentialId && (
+                      <span className="text-[10px] font-mono text-text-muted truncate max-w-[110px]">
+                        ID: {cert.credentialId}
+                      </span>
+                    )}
+                    {cert.verificationUrl && (
+                      <a
+                        href={cert.verificationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-blue-electric font-semibold hover:underline inline-flex items-center gap-1"
+                      >
+                        Verify <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </Card3D>
             ))

@@ -421,6 +421,71 @@ export const CERTIFICATES_DATA: Certificate[] = [
 
   // ADDITIONAL CERTIFICATES
   {
+    id: 'red-team-leaders-cyber-security-architecture-v1',
+    title: 'Cyber Security Architecture v1',
+    issuer: 'Red Team Leaders',
+    category: 'Courses',
+    issueDate: '16 December 2026',
+    originalFile: '/certificates/cyber-security-architecture-v1.pdf',
+    verificationUrl: 'https://courses.redteamleaders.com/completion/05cc4a3e9dab4d28',
+    skills: ['Security Architecture', 'Defense Design', 'Network Security'],
+    featured: false,
+    description:
+      'Completed the Cyber Security Architecture v1 certificate of completion awarded by Red Team Leaders.',
+  },
+  {
+    id: 'red-team-leaders-aerospace-satellite-hacking',
+    title: 'Aerospace & Satellite Hacking',
+    issuer: 'Red Team Leaders',
+    category: 'Courses',
+    issueDate: '16 December 2026',
+    originalFile: '/certificates/aerospace-satellite-hacking.pdf',
+    verificationUrl: 'https://courses.redteamleaders.com/completion/4c26d0f35e0887c4',
+    skills: ['Aerospace Security', 'Satellite Systems', 'Offensive Security'],
+    featured: false,
+    description:
+      'Completed the Aerospace & Satellite Hacking certificate of completion awarded by Red Team Leaders.',
+  },
+  {
+    id: 'opswat-ocfa',
+    title: 'OPSWAT Cybersecurity Fundamentals Associate',
+    issuer: 'OPSWAT Academy',
+    category: 'Courses',
+    issueDate: '16 December 2026',
+    credentialId: 'nUfPhbGlhw',
+    originalFile: '/certificates/opswat-cybersecurity-fundamentals-associate.jpg',
+    verificationUrl: 'https://learn.opswatacademy.com/certificate/nUfPhbGlhw',
+    skills: ['Cybersecurity Fundamentals', 'Threat Prevention', 'Critical Infrastructure'],
+    featured: false,
+    description:
+      'Recognized as an OPSWAT Cybersecurity Fundamentals Associate (OCFA) — 1.25 CPE credits (expires 12/16/2027).',
+  },
+  {
+    id: 'raspberry-pi-teach-teens-cybersecurity',
+    title: 'Teach teens computing: Cybersecurity',
+    issuer: 'Raspberry Pi Foundation',
+    category: 'Courses',
+    issueDate: '5 December 2026',
+    originalFile: '/certificates/teach-teens-computing-cybersecurity.pdf',
+    skills: ['Cybersecurity Foundations', 'Computing Education', 'Digital Safety'],
+    featured: false,
+    description:
+      'Completed the Teach teens computing: Cybersecurity course awarded by the Raspberry Pi Foundation.',
+  },
+  {
+    id: 'red-team-leaders-advanced-osint-mastery',
+    title: 'Advanced OSINT Mastery',
+    issuer: 'Red Team Leaders',
+    category: 'Courses',
+    issueDate: '5 December 2026',
+    originalFile: '/certificates/advanced-osint-mastery.pdf',
+    verificationUrl: 'https://courses.redteamleaders.com/completion/9365022825fe4c7e',
+    skills: ['OSINT', 'Open Source Intelligence', 'Reconnaissance'],
+    featured: false,
+    description:
+      'Completed the Advanced OSINT Mastery certificate of completion awarded by Red Team Leaders.',
+  },
+  {
     id: 'cwl-csf',
     title: 'Certified Cloud Security Fundamentals (CSF)',
     issuer: 'CyberWarfare Labs',
