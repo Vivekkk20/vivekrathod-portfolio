@@ -127,7 +127,7 @@ export const HeroPortrait3D: React.FC = () => {
             <div className="relative border border-navy/25 bg-surface-100 overflow-hidden aspect-[5/6]">
               <picture>
                 <source
-                  srcSet="/images/vivek-portrait-480.webp 400w, /images/vivek-portrait.webp 800w"
+                  srcSet="/images/vivek-portrait-480.webp 480w, /images/vivek-portrait.webp 800w"
                   sizes="(max-width: 640px) 290px, (max-width: 1024px) 340px, 385px"
                   type="image/webp"
                 />

@@ -27,10 +27,10 @@ function injectHeadTags(templateHtml, meta, jsonLd) {
   // Replace route-specific SEO tags marked between <!-- SEO_DYNAMIC_START --> and <!-- SEO_DYNAMIC_END -->
   const preloadHero =
     meta.path === '/'
-      ? '\n    <link rel="preload" as="image" type="image/webp" imagesrcset="/images/vivek-portrait-480.webp 400w, /images/vivek-portrait.webp 800w" imagesizes="(max-width: 640px) 290px, (max-width: 1024px) 340px, 385px" fetchpriority="high" />'
+      ? '\n    <link rel="preload" as="image" type="image/webp" imagesrcset="/images/vivek-portrait-480.webp 480w, /images/vivek-portrait.webp 800w" imagesizes="(max-width: 640px) 290px, (max-width: 1024px) 340px, 385px" fetchpriority="high" />'
       : '';
 
-  const dynamicBlock = `<!-- SEO_DYNAMIC_START -->
+  const dynamicBlock = `<!-- SEO_DYNAMIC_START -->${preloadHero}
     <meta name="description" content="${escapeHtmlAttr(meta.description)}" />
     <meta name="keywords" content="${escapeHtmlAttr(meta.keywords)}" />
     <meta name="robots" content="${escapeHtmlAttr(meta.robots)}" />
@@ -49,7 +49,7 @@ function injectHeadTags(templateHtml, meta, jsonLd) {
     <meta name="twitter:title" content="${escapeHtmlAttr(meta.title)}" />
     <meta name="twitter:description" content="${escapeHtmlAttr(meta.description)}" />
     <meta name="twitter:image" content="https://vivekrathod-portfolio.vercel.app/og-image.png" />
-    <script id="structured-data-jsonld" type="application/ld+json">${JSON.stringify(jsonLd)}</script>${preloadHero}
+    <script id="structured-data-jsonld" type="application/ld+json">${JSON.stringify(jsonLd)}</script>
     <!-- SEO_DYNAMIC_END -->`;
 
   html = html.replace(
