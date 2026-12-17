@@ -63,10 +63,6 @@ const BASE_PERSON_SCHEMA = {
       name: PERSONAL_INFO.college,
     },
   ],
-  worksFor: {
-    '@type': 'Organization',
-    name: INTERNSHIP_DATA.company,
-  },
   knowsAbout: [
     'Cybersecurity',
     'Digital Forensics',
@@ -306,7 +302,7 @@ export function getStructuredDataForRoute(pathname: string): Record<string, unkn
       name: meta.title,
       description: meta.description,
       inLanguage: 'en-IN',
-      dateModified: '2026-12-17T21:15:00+05:30',
+      dateModified: '2026-12-17T21:50:00+05:30',
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': PERSON_ID },
     });
@@ -331,7 +327,7 @@ export function getStructuredDataForRoute(pathname: string): Record<string, unkn
       name: meta.title,
       description: meta.description,
       inLanguage: 'en-IN',
-      dateModified: '2026-12-17T21:15:00+05:30',
+      dateModified: '2026-12-17T21:50:00+05:30',
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': PERSON_ID },
     });

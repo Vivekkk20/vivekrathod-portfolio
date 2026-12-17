@@ -90,7 +90,7 @@ export const ExpertisePage: React.FC = () => {
           <span className="text-blue-electric">offense and defense.</span>
         </h1>
         <p className="text-base text-text-muted leading-relaxed">
-          Technical competencies and tools practised by Vivek Rathod across cybersecurity, digital forensics, SOC operations, networking, Linux, and system administration — supported by{' '}
+          Technical competencies and tools practised by Vivek Rathod across Cybersecurity, Digital Forensics, SOC Operations, Networking and Linux Administration, and System Administration — supported by{' '}
           <Link to="/education" className="text-blue-electric font-medium hover:underline">
             academic coursework at SPPU
           </Link>
