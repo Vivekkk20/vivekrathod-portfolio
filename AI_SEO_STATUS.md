@@ -340,3 +340,21 @@ Reviewed live [public/llms.txt](file:///d:/projects/portfolio/public/llms.txt) (
 - **Status:** `NOT TESTED — Authentication required on claude.ai`
 - **Detail:** Navigating cleanly in Chrome (`deb6a32c-5e43-43dd-bb09-a4d6cef04a0a`) to `https://claude.ai/` redirected immediately to `https://claude.ai/login`. Stopped without bypassing login; evidence saved at `C:\Users\vr601\.gemini\antigravity\brain\deb6a32c-5e43-43dd-bb09-a4d6cef04a0a\.system_generated\steps\13\media_0.png`.
 - **Re-testing Note:** Did **not** immediately re-run AI search tests after deploying `042d234` so Google, Bing, ChatGPT, and Gemini can recrawl the updated pages and `llms.txt` first.
+
+
+---
+
+## 13. Automated Portfolio-to-GitHub Profile README Sync System *(2026-12-17)*
+
+- **Source Repository:** `Vivekkk20/vivekrathod-portfolio` (`main` commit `6c941e3981b1cee88593f7d3ba32cf4d64e27df9`)
+- **Target Repository:** `Vivekkk20/Vivekkk20` (`main` commit `fca1e5c86039a17087c020ed4186826ed53d51ce`)
+- **Backup Branches:**
+  - Source repo: `backup/pre-readme-sync-2026-12-17` (`6d86289ddbde36782c197e496d0e436ec4d7e66d`)
+  - Target repo: `backup/pre-auto-sync-2026-12-17` (`0a0a35d7247f50425de59d93c6d88c3848eeda86`)
+- **Delivered Files:**
+  1. [scripts/sync-profile-readme.mjs](file:///d:/projects/portfolio/scripts/sync-profile-readme.mjs) — Transpiles and reads `PROJECTS_DATA` & `CERTIFICATES_DATA` directly from [src/data/portfolioData.ts](file:///d:/projects/portfolio/src/data/portfolioData.ts), dynamically calculates counts, validates schema/URLs/uniqueness, updates only `<!-- AUTO:PROJECTS:START --> ... <!-- AUTO:PROJECTS:END -->` and `<!-- AUTO:CERTIFICATIONS:START --> ... <!-- AUTO:CERTIFICATIONS:END -->`, and enforces byte-for-byte preservation of all personal identity text, banners, badges, stats, and snake animation outside those markers.
+  2. [scripts/test-sync-profile-readme.mjs](file:///d:/projects/portfolio/scripts/test-sync-profile-readme.mjs) — Automated 9-case fixture suite (`9/9 PASS` covering add/update/remove project, add/remove certification, unchanged no-op idempotency, missing optional links, invalid data/markers aborting cleanly, and missing token failure).
+  3. [.github/workflows/sync-profile-readme.yml](file:///d:/projects/portfolio/.github/workflows/sync-profile-readme.yml) — Active GitHub Actions workflow (`id: 458181224`) triggering on `push` to `main` touching portfolio data/sync files, daily cron (`30 2 * * *`), and `workflow_dispatch` (with `dry_run` option) under `concurrency` protection (`cancel-in-progress: false`).
+- **Image Asset Decision (`05-projects-certifications.png`):** Audited all `6` `1024x341` raster banners; `05-projects-certifications.png` cannot be identically pixel-regenerated in pure code without altering its raster artwork, so per user approval all `6` PNG banners are preserved untouched above the managed dynamic Markdown blocks.
+- **Initial Sync & Live Rendering Verification (`VERIFIED`):** Synchronized `7` projects (including `Windows Login Log Analyzer` + case-study & live demo links) and `24` certifications (dynamic breakdown + collapsible full list), confirmed idempotent second `--dry-run` (`changed: false`), and verified live rendering on desktop (`1366x900`) and mobile (`390x844`, zero horizontal overflow) via Chrome.
+- **Remaining Manual Step (`Authentication`):** Create a GitHub Fine-Grained PAT scoped strictly to `Vivekkk20/Vivekkk20` (`Contents: Read and write`) and store it in `Vivekkk20/vivekrathod-portfolio` Secrets as **`PROFILE_README_SYNC_TOKEN`** so automated Actions pushes can write to `Vivekkk20/Vivekkk20`.
