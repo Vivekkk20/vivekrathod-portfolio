@@ -2,10 +2,10 @@
 
 **Portfolio URL:** https://vivekrathod-portfolio.vercel.app/  
 **GitHub Repository:** https://github.com/Vivekkk20/vivekrathod-portfolio  
-**Production Branch / Latest Deployed Commit:** `main` (`765df4d`)  
-**Vercel Deployment:** `dpl_4fDFfb2KThdXrrMSuUddqMaCNZpE` (`READY`, `nits15/vivekrathod-portfolio`)  
+**Production Branch / Latest Deployed Commit:** `main` (`452020a`)  
+**Vercel Deployment:** `dpl_4af2LRDSsq9TYEGppzb5Rs5kyqCH` (`READY`, `nits15/vivekrathod-portfolio`)  
 **Benchmark Reference:** https://soheet.vercel.app/  
-**Last Updated:** 2026-12-16 11:14 IST (December 16 Audit Complete)
+**Last Updated:** 2026-12-17 21:05 IST (Day 8 IndexNow, Perf Preload & Identity Audit Complete)
 
 ---
 
@@ -459,3 +459,163 @@ Updated README author attribution cleanly (preserving all existing docs, license
 3. **Next GSC Queue Window:** Retry Request Indexing (1/day as quota permits) for `/projects`, `/certifications`, `/expertise`, `/experience`, `/projects/stegovault`, and check when `/` and `/about` pick up the `765df4d` recrawl.
 4. **Optional Performance Follow-Up:** Investigate why `/` registered Desktop Speed Insights RES `65` (`Needs Improvement` across `23` events vs `/about`'s `100` across `9` events) without altering layout/visuals, if you wish to tune desktop LCP/TBT later.
 - **Dec 16 Evidence:** [dec16-google-01-vivek-rathod.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/dec16-google-01-vivek-rathod.png) (`/sorry/` capture), `dec16-bing-*.png` in screenshots, and visible Chrome recordings [recording.mp4](file:///C:/Users/vr601/.gemini/antigravity/brain/7bd6a03a-cb5e-44b0-adac-2fb082443b13/recording.mp4) – [recording_4.mp4](file:///C:/Users/vr601/.gemini/antigravity/brain/7bd6a03a-cb5e-44b0-adac-2fb082443b13/recording_4.mp4).
+
+---
+
+## 20. Day 8 Progress & Audit (`2026-12-17`)
+
+*(Deployment state at audit time: `main` commit `b715294` — includes `Windows Login Log Analyzer` case study from `6556ef6` and `5` newly added certificates from `b715294`, aliased on `https://vivekrathod-portfolio.vercel.app/` via `dpl_7WXW7HSvetBzB7CRw7HJuUVCDWpu`.)*
+
+### A. Day 7 (`2026-12-16`) vs Day 8 (`2026-12-17`) Comparison
+
+| Metric / Area | Dec 16 (`Day 7`) | Dec 17 (`Day 8`) | Classification |
+| :--- | :--- | :--- | :--- |
+| **GSC Confirmed Indexed Pages** | `3` (`/`, `/about`, `/education`) | **`3`** (`/`, `/about`, `/education`; Overview shows `3` indexed, `11` not indexed) | **VERIFIED** |
+| **GSC Sitemap (`/sitemap.xml`)** | Last read `Dec 13`, `14` URLs, `Success` | Last read **`Dec 17, 2026`**, **`15` discovered pages**, `Success` | **VERIFIED** |
+| **GSC Crawl Stats** | `74` reqs (`2.24M`, `98 ms`, `12/14/26`) | `74` reqs (`2.24M`, `98 ms`, `OK 200: 97%`, updated `12/15/26`) | **VERIFIED** |
+| **GSC Search Performance (`Dec 9–15`)** | `8` clicks, `27` imp, avg pos `8.3` | **`8` clicks, `34` imp (`+7`), `23.5%` CTR, avg pos `7.5` (`+0.8`)**; `"vivek rathod"` still not in Top `3` reported queries | **VERIFIED** |
+| **GSC External & Internal Links** | `0` External / `0` Internal | **`1` External link (`github.com` -> `/education`)**, **`3` Internal links** (`/education` `2`, `/about` `1`) | **VERIFIED** |
+| **GSC Priority Request Indexing** | `/projects` hit `Quota Exceeded` | `/contact` hit **`Quota Exceeded`** immediately (`0` submitted today; stopped immediately) | **BLOCKED (QUOTA)** |
+| **Bing Confirmed Indexed Pages & IndexNow** | `0` indexed; `/` `Discovered but not crawled`; sitemap `14` URLs | Still **`0` indexed** (`No data available` in Site Explorer & Search Performance); `/` `Discovered but not crawled`; `/projects/windows-login-log-analyzer` `Not discovered`; sitemap still `14` URLs (`12/11/26`); **IndexNow NOT configured** | **PENDING** *(Proposal Ready)* |
+| **Bing Search Visibility (`6` Queries + AI)** | LinkedIn `#1`/`#6` (`Cybersecurity`), `#1`/`#8` (`Ethical Hacker`), `0` portfolio/GitHub | **NEW: `github.com/Vivekkk20/vivekrathod-portfolio` debuted at #4** for `Vivek Rathod Cybersecurity` (LinkedIn `#1`); LinkedIn `#1`/`#6` (`Ethical Hacker`); **Bing AI Mode (`Vivek Rathod Cybersecurity`) now cites `vivekrathod-portfolio.vercel.app` via GitHub** (though splitting it from LinkedIn); `0` results for bare `Vivek Rathod`, `Portfolio`, `GitHub`, `Nashik`, or Images | **VERIFIED** |
+| **Vercel Analytics (`nits15`, `Last 7 Days`)** | `13` Visitors, `24` Views, `6` Google, `62%` Bounce | **`23` Visitors (`+10`), `40` Views (`+16`), `65%` Bounce**, `google.com` `8` (`+2`), **`github.com` `1` (new)**; Top pages: `/` (`15`), `/projects` (`5`), `/education` (`4`), `/certifications` (`3`), `/about` (`1`), `/projects/stegovault` (`1`), `/projects/windows-login-log-analyzer` (`1`); India `65%`, US `35%`; Desktop `52%`, Mobile `48%` | **VERIFIED** |
+| **Vercel Speed Insights (`Last 7 Days`)** | Desktop RES `100` (`32`), `/` `65` (`23`), `/about` `100` (`9`), Mobile `0` | **Desktop RES `100` (`51` events):** `/` recovered to **`92` (`32` events)** after earlier Dec 13–14 dip `<50`, `/certifications` **`100` (`10`)**, `/about` **`100` (`9`)**; **Mobile RES `99` (`18` events, `/` `99`)**; individual CWV metrics `–` (`Available in Plus`) | **VERIFIED** |
+
+---
+
+### B. Task 1 — IndexNow Investigation & Implementation Proposal (`PENDING USER APPROVAL`)
+
+- **Current Status:** Not configured (`0` verification `.txt` key files in `public/`, and Bing Webmaster Tools IndexNow tab shows `"Get Started"` onboarding state).
+- **Generated Verification Key (Proposed, NOT yet written to repo):** `bbd2e5675508f573b4fdc43046c5f2b2`
+- **All 15 Canonical URLs Verified on Live Sitemap (`https://vivekrathod-portfolio.vercel.app/sitemap.xml`):**
+  1. `https://vivekrathod-portfolio.vercel.app/`
+  2. `https://vivekrathod-portfolio.vercel.app/about`
+  3. `https://vivekrathod-portfolio.vercel.app/expertise`
+  4. `https://vivekrathod-portfolio.vercel.app/experience`
+  5. `https://vivekrathod-portfolio.vercel.app/education`
+  6. `https://vivekrathod-portfolio.vercel.app/projects`
+  7. `https://vivekrathod-portfolio.vercel.app/projects/stegovault`
+  8. `https://vivekrathod-portfolio.vercel.app/projects/securevault`
+  9. `https://vivekrathod-portfolio.vercel.app/projects/file-integrity-checker`
+  10. `https://vivekrathod-portfolio.vercel.app/projects/netguard-vulnerability-scanner`
+  11. `https://vivekrathod-portfolio.vercel.app/projects/smartpark-management-dashboard`
+  12. `https://vivekrathod-portfolio.vercel.app/projects/ai-cybersecurity-learning-ctf-platform`
+  13. `https://vivekrathod-portfolio.vercel.app/projects/windows-login-log-analyzer`
+  14. `https://vivekrathod-portfolio.vercel.app/certifications`
+  15. `https://vivekrathod-portfolio.vercel.app/contact`
+- **Proposed Minimal Implementation (No code modified or deployed yet):**
+  1. Create `public/bbd2e5675508f573b4fdc43046c5f2b2.txt` containing exact UTF-8 string `bbd2e5675508f573b4fdc43046c5f2b2`, served publicly at `https://vivekrathod-portfolio.vercel.app/bbd2e5675508f573b4fdc43046c5f2b2.txt`.
+  2. Add a manual on-demand script `scripts/submit-indexnow.mjs` (never run automatically on every build) that verifies HTTP `200` + matching body on the hosted key file, reads the live `sitemap.xml`, and sends one batch `POST https://api.indexnow.org/indexnow` (`host`, `key`, `keyLocation`, `urlList` of all 15 URLs).
+  3. After deployment, verify the hosted key file, run the single initial batch submission, record the exact API status (`200` / `202`), and avoid re-submitting unchanged URLs. (Submission notifies Bing/participating engines to crawl and does not guarantee indexing.)
+
+---
+
+### C. Task 2 — Homepage Performance Investigation (Field vs Lab & Root Causes)
+
+- **Real-User Field Data (Vercel Speed Insights, `Last 7 Days` through Dec 17):**
+  - **Desktop (`51` events):** Overall RES **`100`**, `/` RES **`92`** (`32` events — recovered from an earlier Dec 13–14 single-day dip `<50` which had temporarily pulled `/` 7-day rolling RES down to `65`), `/certifications` RES **`100`** (`10` events), `/about` RES **`100`** (`9` events).
+  - **Mobile (`18` events):** Overall RES **`99`**, `/` RES **`99`**.
+  - **Metric Granularity Limit:** Individual FCP, LCP, INP, CLS, and TTFB field breakdowns in Vercel Speed Insights show `–` (`Available in Plus / Upgrade`).
+- **Laboratory Lighthouse Measurements (`2026-12-17` against live production):**
+  - **`/` Desktop (`day8-lh-desktop.json`):** Performance **`89`**, Accessibility `100`, Best Practices `100`, SEO `100` | FCP `1.3 s`, **LCP `1.6 s`** (observed `1955 ms` on `<img src="/images/vivek-portrait-480.webp">`), TBT `0 ms`, CLS `0.002`, Speed Index `1.8 s`, TTFB `98 ms` (`492 ms` LCP trace subpart).
+  - **`/about` Desktop Baseline (`day8-lh-about-desktop.json`):** Performance **`99`**, FCP `0.8 s`, **LCP `0.8 s`**, CLS `0.007`, TBT `0 ms`, Speed Index `1.0 s`.
+  - **`/` Mobile (`day8-lh-mobile.json`):** Performance **`89`**, Accessibility `100`, Best Practices `100` | FCP `2.6 s`, **LCP `2.6 s`** (observed `2800 ms` on `<p class="text-sm">`), TBT `110 ms`, CLS `0`, Speed Index `5.1 s`, Main-thread work `2.6 s`. *(Note: mobile audit flagged a transient `robots.txt` fetch timeout under simulated throttling while direct `robots.txt` returned `200 OK`.)*
+- **Diagnosed Performance Bottlenecks (`/` vs `/about`):**
+  1. **No Image Preload for Hero LCP Portrait (`/images/vivek-portrait-480.webp`):** On desktop, `/` LCP is the portrait `<img>`, whereas `/about` has text-only LCP (`0.8 s`). Because the portrait is discovered only after fetching HTML and render-blocking CSS, Desktop LCP waits `304 ms` (`resourceLoadDelay`) + `721 ms` download + `438 ms` render delay.
+  2. **Eager Monolithic Route Bundle (`src/App.tsx`):** `App.tsx` eagerly imports all `15` pages (`AboutPage`, `ProjectsPage`, `CertificationsPage`, and all `7` project detail pages) into `assets/index-*.js` (`131.2 KiB` transferred / `473.5 kB` raw), leaving **`49%`–`51%` (`57–67 KiB`) unused JavaScript** on initial `/` load and driving `2.6 s` main-thread work / `2,504 ms` element render delay on throttled mobile.
+  3. **Render-Blocking Stylesheet (`assets/index-*.css`, `9.6 KiB` transferred / `52.0 kB` raw):** Delays initial paint by `199–227 ms` (`render-blocking-insight`). Meanwhile Google Fonts (`Plus Jakarta Sans` + `JetBrains Mono`) are already non-blocking (`media="print" onload`), and `_vercel/insights` (`2.3 KB`) / `_vercel/speed-insights` (`7.7 KB`) load asynchronously without main-thread blocking.
+  4. **Mobile `srcSet` Threshold:** In [HeroPortrait3D.tsx](file:///d:/projects/portfolio/src/components/hero/HeroPortrait3D.tsx#L130), `vivek-portrait-480.webp 400w` causes high-DPR mobile screens (`2x`) to request the 4x larger `vivek-portrait.webp` (`44.9 KB`) instead of `vivek-portrait-480.webp` (`11.1 KB`).
+- **Proposed Minimal Fixes (Preserves exact visual design; requires user approval):**
+  1. Convert non-home route imports in [App.tsx](file:///d:/projects/portfolio/src/App.tsx#L16-L30) to `React.lazy()` + `<Suspense>` (keeping static SSR fallback clean via `entry-server.tsx`).
+  2. Add a homepage-only responsive `<link rel="preload" as="image" ... fetchpriority="high">` in the prerender/head pipeline and align `HeroPortrait3D.tsx` width descriptors (`480w, 800w`).
+
+---
+
+### D. Task 3, 4, 5 & 6 — GSC, Bing, New Project SEO & Search Visibility Details (`2026-12-17`)
+
+- **15-Route GSC Inspection Breakdown (`2026-12-17`):**
+  - **Indexed (`3`):** `/` (`Dec 11, 10:26 PM` — old `dateModified: 2026-12-10` optional warning & `"19 credentials"` still cached until recrawl), `/about` (`Dec 12, 12:14 PM`, 0 warnings), `/education` (`Dec 14, 11:01 AM`, 0 warnings).
+  - **Discovered – currently not indexed (`4`):** `/expertise`, `/experience`, `/certifications`, `/contact` (hit `Quota Exceeded` on Request Indexing).
+  - **URL is unknown to Google (`8`):** `/projects` and all `7` `/projects/*` routes including `/projects/windows-login-log-analyzer` (even though `/sitemap.xml` just updated to `15` discovered pages today `Dec 17`).
+- **Task 6 — `Windows Login Log Analyzer` Live Production SEO Verification (`VERIFIED`):**
+  - Route `https://vivekrathod-portfolio.vercel.app/projects/windows-login-log-analyzer` returns `HTTP 200 OK` (`X-Robots-Tag: null`) to both `Googlebot` and `Bingbot`.
+  - `<title>`: `Vivek Rathod — Windows Login Log Analyzer | Project Case Study`; `<h1>`: `Windows Login Log Analyzer`; canonical matches exact URL; `robots`: `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1`; Open Graph + Twitter Card tags valid (`og-image.png`); JSON-LD `@graph` valid (`WebSite`, `Person`, `WebPage`, `SoftwareApplication` with `codeRepository`, `BreadcrumbList`).
+  - Included in live `sitemap.xml` (`15/15` routes verified `200 OK` with matching canonicals — up from `14`); linked cleanly from `/`, `/projects`, and footer; both `https://github.com/Vivekkk20/windows-login-log-analyzer` (`200`) and `https://windows-login-log-analyzer.pages.dev/` (`200`) verified live.
+- **Task 5 — Google & Bing Exact-Name Visibility & AI Citations:**
+  - **Bing Organic (`6` Queries, clean Chrome, no CAPTCHA):**
+    - `Vivek Rathod`, `Vivek Rathod Portfolio`, `Vivek Rathod GitHub`, `Vivek Rathod Nashik`, & Bing Images (`Vivek Rathod`): `0` results for your portfolio, LinkedIn, or portrait.
+    - `Vivek Rathod Cybersecurity`: LinkedIn holds **#1** (`in.linkedin.com/in/vivek-rathod-06871335a`) and **`https://github.com/Vivekkk20/vivekrathod-portfolio` debuted at #4**.
+    - `Vivek Rathod Ethical Hacker`: LinkedIn **#1** & post **#6**; Bing AI Summary conflates your profile (`vivek-rathod-06871335a`) with `vivek-rathod-696136367` without citing your portfolio.
+  - **Bing AI Mode (`copilotsearch`):** `Vivek Rathod` shows others; `Vivek Rathod Cybersecurity` cites both `linkedin.com/in/vivek-rathod-06871335a` (#1) and **`vivekrathod-portfolio.vercel.app`** via GitHub (#4) as two separate entries.
+  - **Google AI Mode (`udm=50`, signed in `vr6011172@gmail.com` with personalization active):** `Vivek Rathod` opens prominently with your Nashik / SPPU / Bits and Bytes Services profile citing LinkedIn & `bitsandbytesservices.com` (`0` direct `vivekrathod-portfolio.vercel.app` citations); `Vivek Rathod Cybersecurity` cites LinkedIn (`vivek-rathod-06871335a`) alongside the ADYPU Netlify portfolio. Signed-out bare-name Google web SERP requires manual clean browser verification (not re-tested automatically due to prior `/sorry/` rate limits).
+- **Analytics Noise Separation:** Vercel Analytics `23` Visitors (`+10`) includes a mix of genuine organic/referral traffic (`google.com` `8`, `github.com` `1`), live preview/verification visits (`/certifications` `3`, `/projects/windows-login-log-analyzer` `1` during Dec 17 production checks), and India (`65%`) / US (`35%`) automated/bot-adjacent fetches. GSC Search Console (`34` impressions, `8` clicks, avg pos `7.5`) remains the authoritative indicator of real Google Search demand.
+
+### E. Remaining Blockers & Next Actions Requiring Approval
+1. **Approve IndexNow Implementation (`Task 1`):** Approve adding `public/bbd2e5675508f573b4fdc43046c5f2b2.txt`, `scripts/submit-indexnow.mjs`, deploying, and submitting the initial `15`-URL batch to Bing IndexNow to break the `Dec 10` `"Discovered but not crawled"` bottleneck.
+2. **Approve Minimal Homepage Performance Fixes (`Task 2`):** Approve lazy-loading non-home routes in `src/App.tsx` and preloading the hero portrait (`vivek-portrait-480.webp` + `480w, 800w` fix) to bring `/` lab LCP (`1.6 s` desktop / `2.6 s` mobile) closer to `/about` (`0.8 s`).
+3. **External Entity Unification & Backlinks (`Pending User Action`):** Because Bing AI Mode currently treats `LinkedIn (vivek-rathod-06871335a)` and `GitHub/Portfolio (vivekrathod-portfolio.vercel.app)` as two separate people, publishing the drafted Dev.to / Hashnode / Gravatar / Peerlist profiles (and linking GitHub/LinkedIn clearly with consistent `Vivek Rathod` attribution) remains the #1 lever for ranking bare `"Vivek Rathod"`.
+4. **Manual Signed-Out Google Check & Next GSC Quota Window:** Manually check `"Vivek Rathod"` signed-out in incognito Chrome; retry GSC `Request Indexing` tomorrow when daily quota resets for `/projects`, `/certifications`, `/contact`, and `/projects/windows-login-log-analyzer`.
+- **Day 8 Evidence:** `day8-lh-desktop.json`, `day8-lh-mobile.json`, `day8-lh-about-desktop.json`, `day8-live-seo-audit.json` in conversation `scratch/`, and browser captures [dec17-gsc-overview.png](file:///C:/Users/vr601/.gemini/antigravity/brain/72c4c5c4-76c1-4ae6-86da-3759347bdd1f/.system_generated/steps/31/media_0.png), [dec17-vercel-speed-root.png](file:///C:/Users/vr601/.gemini/antigravity/brain/72c4c5c4-76c1-4ae6-86da-3759347bdd1f/.system_generated/steps/196/media_0.png), [dec17-bing-04-vivek-rathod-cybersecurity.png](file:///C:/Users/vr601/.gemini/antigravity/brain/72c4c5c4-76c1-4ae6-86da-3759347bdd1f/.system_generated/steps/248/media_0.png), [dec17-google-ai-vivek-rathod.png](file:///C:/Users/vr601/.gemini/antigravity/brain/72c4c5c4-76c1-4ae6-86da-3759347bdd1f/.system_generated/steps/293/media_0.png).
+
+---
+
+## 21. Approved Day 8 Implementation, IndexNow Submission & Personal Identity SEO Audit (`2026-12-17`)
+
+### A. Backup, Modified Files, Commit & Production Deployment (`VERIFIED`)
+- **Backup Branch Created:** `backup/pre-indexnow-perf-2026-12-17` at pre-change `main` (`b715294`).
+- **Committed Code Changes (`452020a`):**
+  1. [public/bbd2e5675508f573b4fdc43046c5f2b2.txt](file:///d:/projects/portfolio/public/bbd2e5675508f573b4fdc43046c5f2b2.txt) — IndexNow host verification key (`bbd2e5675508f573b4fdc43046c5f2b2`).
+  2. [scripts/submit-indexnow.mjs](file:///d:/projects/portfolio/scripts/submit-indexnow.mjs) — Manual CLI submission script reading live `sitemap.xml` (never run automatically during build).
+  3. [scripts/prerender.mjs](file:///d:/projects/portfolio/scripts/prerender.mjs#L28-L53) — Moved `/` hero portrait `<link rel="preload" as="image" ...>` to the top of `SEO_DYNAMIC_START` (ahead of `structured-data-jsonld`) and corrected `400w` -> `480w`.
+  4. [src/components/hero/HeroPortrait3D.tsx](file:///d:/projects/portfolio/src/components/hero/HeroPortrait3D.tsx#L129-L133) — Fixed `<source srcSet>` descriptor from `400w` to `480w` (`fetchPriority="high"` retained).
+- **Route Code Splitting Safety Revert (`src/App.tsx` & `src/entry-server.tsx`):**
+  - Tested `React.lazy()` on the 14 non-home routes with both React 19 `renderToReadableStream` (`allReady`) and `react-dom/static` `prerender()`. Both emitted `<main><!--$?--><template id="B:0"></template><!--/$--></main>` + `<div hidden id="S:0">...</div>` streaming markers in static HTML (`textLen: 0` inside `<main>` without JavaScript).
+  - Reverted route lazy-loading immediately per project SEO preservation policy so all `15` prerendered HTML pages keep full synchronous `<main>` HTML (`textLen` `634–12,239` chars) without JavaScript. Existing component-level lazy splits (`CommandPalette`, `CertificateModal`, `SmartPark3D`) remain intact.
+- **Production Deployment:** Deployed `452020a` to `nits15/vivekrathod-portfolio` -> `dpl_4af2LRDSsq9TYEGppzb5Rs5kyqCH` (`READY`, aliased to `https://vivekrathod-portfolio.vercel.app/`).
+- **Live Integrity Checks:**
+  - `/` verified `200 OK` with `hasGsc: true`, `hasBing: true`, `has480wPreload: true` (`before JSON-LD`), and both `/_vercel/insights/script.js` (`200`) and `/_vercel/speed-insights/script.js` (`200`) active in Chrome.
+  - All `15` canonical routes verified `200 OK` (`Googlebot/2.1` & `bingbot/2.0`), matching canonicals (`15/15`), valid JSON-LD, `X-Robots-Tag: null`, `sitemap.xml` (`15` URLs), and `robots.txt` (`200 OK`).
+  - Zero console/page errors and unchanged visual appearance ([perf-home-desktop.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/perf-home-desktop.png), [perf-home-mobile.png](file:///C:/Users/vr601/.gemini/antigravity/brain/542d9a70-1d43-4008-87b1-48b1e3e5f110/screenshots/perf-home-mobile.png)).
+
+### B. IndexNow Verification & Single Batch Submission (`VERIFIED`)
+- **Hosted Key Verification (`200 OK`):** `https://vivekrathod-portfolio.vercel.app/bbd2e5675508f573b4fdc43046c5f2b2.txt` returned exact key `bbd2e5675508f573b4fdc43046c5f2b2`.
+- **Single Initial Batch Submission (`node scripts/submit-indexnow.mjs`):**
+  - Endpoint: `POST https://api.indexnow.org/indexnow`
+  - Submitted URLs: **`15`** canonical URLs read directly from live `https://vivekrathod-portfolio.vercel.app/sitemap.xml`
+  - **Actual API Response:** **`HTTP 202 Accepted`** (response body empty — per IndexNow spec, URLs accepted for processing; submission notifies Bing/participating search engines and does **not** guarantee indexing).
+
+### C. Before vs After Performance Metrics & Bundle Comparison
+
+| Metric | Before (`b715294`, Lab) | After Cold Edge (`452020a`) | After Warm Edge (`452020a`) |
+| --- | --- | --- | --- |
+| **Desktop Performance** | `89` | `83` | **`92`** (`+3`) |
+| **Desktop FCP / LCP** | `1.3 s` / `1.6 s` | `1.4 s` / `2.0 s` | **`1.2 s` / `1.3 s`** (`-0.3 s` LCP) |
+| **Desktop Resource Load Delay (`LCP`)** | `304 ms` | `24 ms` (`-280 ms`) | Early preload active |
+| **Desktop TBT / CLS / SI** | `0 ms` / `0.002` / `1.8 s` | `0 ms` / `0.002` / `2.0 s` | **`0 ms` / `0.002` / `1.7 s`** |
+| **Desktop Accessibility / BP / SEO** | `100` / `100` / `100` | `100` / `100` / `100` | **`100` / `100` / `100`** |
+| **Mobile Performance** | `89` | `82` | **`100`** (`+11`) |
+| **Mobile FCP / LCP** | `2.6 s` / `2.6 s` | `2.2 s` / `3.4 s` | **`1.3 s` / `1.6 s`** (`-1.0 s` LCP) |
+| **Mobile TBT / CLS / SI** | `110 ms` / `0` / `5.1 s` | `30 ms` / `0` / `7.7 s` | **`20 ms` / `0` / `1.8 s`** |
+| **Mobile SEO** | `92` *(robots timeout flake)* | `100` | **`100`** |
+
+- **JavaScript Bundle Size Comparison:**
+  - `dist/assets/index-*.js` raw / gzip: **`473.49 kB` / `128.42 kB`** (unchanged after safely reverting route-level `React.lazy()` to preserve non-JS static HTML inside `<main>`).
+  - *Note:* An intermediate `React.lazy()` test had reduced main JS to `358.08 kB` (`107.13 kB` gzip), so future bundle reduction would require static-per-route Vite HTML generation or splitting large static data (`SKILL_CATEGORIES`/`CERTIFICATES_DATA`) out of the `/` bundle without `<Suspense>` hiding `<main>`.
+
+### D. Personal Identity SEO Audit & Proposed Improvements (`PENDING USER APPROVAL`)
+
+*(Audited read-only across `HomePage.tsx`, `AboutPage.tsx`, `EducationPage.tsx`, `ExperiencePage.tsx`, `ExpertisePage.tsx`, `HeroPortrait3D.tsx`, and `seoConfig.ts` to strengthen exact-name `"Vivek Rathod"` ranking and AI entity disambiguation — **no personal text modified yet**.)*
+
+| Section / File | Verified Weakness / Gap | Proposed Improvement (For Approval) |
+| --- | --- | --- |
+| **Homepage Intro ([HomePage.tsx](file:///d:/projects/portfolio/src/pages/HomePage.tsx#L78-L150))** | Hero shows `SPPU` and location, while `K. K. Wagh` college and active `Bits and Bytes Services` internship context are missing from the visible intro/about preview (`INTERNSHIP_DATA` is only on `/experience`). | Add natural factual mention in `HomePage` Hero metadata or About preview naming **K. K. Wagh Arts, Commerce, Science and Computer Science College, Nashik (SPPU)** and **Cybersecurity Intern at Bits and Bytes Services**. |
+| **About Me ([AboutPage.tsx](file:///d:/projects/portfolio/src/pages/AboutPage.tsx#L41-L131))** | `<h1>` (`"Building a career in security..."`), subtitle, and `Profile.summary` card (`Programme`, `Current role`) omit `"Vivek Rathod"` and omit `"Bits and Bytes Services"`. Also `/about` lacks the verified portrait thumbnail. | Include `"Vivek Rathod"` naturally in the About subtitle/Profile Summary header, name `"Bits and Bytes Services"` under `Current role`, and optionally display a small verified `vivek-portrait` identity card alongside `Profile.summary`. |
+| **Education ([EducationPage.tsx](file:///d:/projects/portfolio/src/pages/EducationPage.tsx#L28-L87))** | `<h1>`, `<h2>`, and the Degree Card never mention `"Vivek Rathod"` in visible page body prose (relying only on `<title>` and JSON-LD). | Add 1 concise factual sentence in the Degree/Header intro explicitly anchoring `"Vivek Rathod"` to `B.Sc. (Cyber and Digital Science)` at `K. K. Wagh ... College, Nashik` (`SPPU`, `2025–2028`) to eliminate confusion with Pune/ADYPU same-name peers. |
+| **Experience ([ExperiencePage.tsx](file:///d:/projects/portfolio/src/pages/ExperiencePage.tsx#L43-L95) & [portfolioData.ts](file:///d:/projects/portfolio/src/data/portfolioData.ts#L102-L117))** | Zero visible `"Vivek Rathod"` mention in `/experience` page copy, and `INTERNSHIP_DATA.duration` says `'May – Present'` without year (`May 2026 – Present` if factual — verify exact start month/year first). | Anchor `"Vivek Rathod"` cleanly in the Experience intro (`"Vivek Rathod's cybersecurity internship at Bits and Bytes Services..."`) and clarify exact factual start year with your confirmation. |
+| **Expertise ([ExpertisePage.tsx](file:///d:/projects/portfolio/src/pages/ExpertisePage.tsx#L1-L65))** | `<h1>` (`"A skill map across offense and defense."`) and intro do not associate `"Vivek Rathod"` in the visible page lead. | Include `"Vivek Rathod"` once naturally in the Expertise intro sentence (`"Core cybersecurity and systems engineering competencies practised by Vivek Rathod..."`). |
+| **Portrait & Structured Data ([seoConfig.ts](file:///d:/projects/portfolio/src/seo/seoConfig.ts#L22-L83))** | `ProfilePage` `dateModified` on `/` is still `'2026-12-10T20:28:09+05:30'` (now behind real Dec 17 portfolio additions); `/about` lacks an explicit portrait `ImageObject` connection in visible DOM; `Person.sameAs` only has `3` profiles (`GitHub`, `LinkedIn`, `TryHackMe`). | Refresh `ProfilePage.dateModified` to the genuine `2026-12-17` deployment timestamp when next updating portfolio content, refine `Person`/`ProfilePage` entity relationships (`alumniOf` vs `affiliation` / `knowsAbout` consistency), and expand `sameAs` once **Dev.to**, **Hashnode**, **Gravatar**, and **Peerlist** profiles are created. |
+
+### E. Remaining Blockers
+1. **Google Search Console Daily Quota & 11 Unindexed Routes:** Quota was exhausted on `/contact`; `/`, `/about`, `/education` remain `3` indexed, while `/projects`, `/certifications`, `/contact`, and all `7` project case studies await crawl / next quota window.
+2. **Bing Crawling Verification:** IndexNow `15`-URL batch succeeded (`HTTP 202 Accepted`); monitor Bing Webmaster Tools over the next 24–48h to confirm `/` advances beyond `"Discovered but not crawled"` (`Dec 10`).
+3. **Name-Only Entity Authority & Persona Fragmentation:** External profile creation (**Dev.to**, **Hashnode**, **Gravatar**, **Peerlist**) and approved Personal Identity prose improvements remain pending user authorization to break through Page 1 for bare `"Vivek Rathod"` and unify LinkedIn + Portfolio/GitHub in Bing AI Mode.
