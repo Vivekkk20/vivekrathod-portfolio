@@ -9,7 +9,7 @@ import {
 export const PERSONAL_INFO = {
   name: 'Vivek Rathod',
   title: 'Cybersecurity Student',
-  headline: 'Offensive Security & SOC Operations Learner',
+  headline: 'Cybersecurity & IT Operations Professional',
   tagline: 'Learning Cybersecurity through hands-on practice.',
   statusBadge: 'Learning · Building · Securing',
   email: 'vr6011171@gmail.com',
@@ -26,14 +26,14 @@ export const PERSONAL_INFO = {
   duration: '2025–2028',
   contactCTA: "Have an idea or opportunity? Let's connect.",
   heroDescription:
-    'Exploring vulnerabilities, analysing security threats and building practical cybersecurity solutions through hands-on learning, networking and development.',
+    'Cybersecurity & IT Operations Professional pursuing B.Sc. (Cyber and Digital Science) at K. K. Wagh College, Nashik (SPPU), with internship experience at Bits and Bytes Services across Cybersecurity, Digital Forensics, SOC Operations, and System Administration.',
   aboutIntroduction:
-    'A cybersecurity student who learns by doing — testing, breaking and defending systems in safe environments.',
+    'Vivek Rathod is a Cybersecurity & IT Operations Professional and B.Sc. (Cyber and Digital Science) student at K. K. Wagh Arts, Commerce, Science and Computer Science College, Nashik, affiliated with Savitribai Phule Pune University (SPPU).',
   aboutHeading: 'Building a career in security, one hands-on lab at a time.',
   aboutParagraphs: [
-    'I am Vivek Rathod, a B.Sc. (Cyber and Digital Science) student at Savitribai Phule Pune University (SPPU) with a strong interest in cybersecurity.',
-    'My learning journey focuses on Offensive Security, Vulnerability Assessment, Networking, Linux Administration and Defensive Security Operations.',
-    'I enjoy building practical security-related projects, understanding vulnerabilities, experimenting in cybersecurity labs and continuously improving my technical knowledge.',
+    'I am Vivek Rathod, a Cybersecurity & IT Operations Professional pursuing a B.Sc. (Cyber and Digital Science) at K. K. Wagh Arts, Commerce, Science and Computer Science College, Nashik, under Savitribai Phule Pune University (SPPU).',
+    'Alongside my academic coursework, I gain practical industry experience at Bits and Bytes Services, focusing on Cybersecurity, Digital Forensics, SOC Operations, Offensive Security, Linux Administration, and System Administration.',
+    'I enjoy building security tools and log-analysis utilities, studying vulnerabilities in legal lab environments, and documenting verified technical learning across offensive and defensive operations.',
   ],
   quickCards: [
     { label: 'FOCUS', value: 'Offensive Security', desc: 'VAPT & vulnerability testing' },

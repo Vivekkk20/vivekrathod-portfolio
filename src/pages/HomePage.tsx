@@ -196,12 +196,23 @@ export const HomePage: React.FC = () => {
               Learning cybersecurity by breaking, analyzing, and building.
             </h2>
             <p className="text-xs sm:text-sm text-text-muted mt-2 max-w-2xl leading-relaxed">
-              {PERSONAL_INFO.aboutParagraphs[0]} {PERSONAL_INFO.aboutParagraphs[1]}
+              {PERSONAL_INFO.aboutParagraphs[0]} {PERSONAL_INFO.aboutParagraphs[1]}{' '}
+              <Link to="/education" className="text-blue-electric font-medium hover:underline">
+                Academic background
+              </Link>
+              {' · '}
+              <Link to="/experience" className="text-blue-electric font-medium hover:underline">
+                Bits and Bytes Services internship
+              </Link>
+              {' · '}
+              <Link to="/expertise" className="text-blue-electric font-medium hover:underline">
+                Technical expertise
+              </Link>
             </p>
           </div>
 
           <Button3D variant="secondary" size="md" href="/about" icon={<ArrowRight className="w-4 h-4" />} iconPosition="right">
-            More About Me
+            About Vivek Rathod
           </Button3D>
         </div>
 

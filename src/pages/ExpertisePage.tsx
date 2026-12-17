@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import {
   Search,
   Filter,
@@ -90,7 +90,19 @@ export const ExpertisePage: React.FC = () => {
           <span className="text-blue-electric">offense and defense.</span>
         </h1>
         <p className="text-base text-text-muted leading-relaxed">
-          Concepts, techniques and tools I am learning and practising. No ratings or percentages — just the areas I work with.
+          Technical competencies and tools practised by Vivek Rathod across cybersecurity, digital forensics, SOC operations, networking, Linux, and system administration — supported by{' '}
+          <Link to="/education" className="text-blue-electric font-medium hover:underline">
+            academic coursework at SPPU
+          </Link>
+          ,{' '}
+          <Link to="/experience" className="text-blue-electric font-medium hover:underline">
+            internship practice at Bits and Bytes Services
+          </Link>
+          , and the{' '}
+          <Link to="/about" className="text-blue-electric font-medium hover:underline">
+            About Vivek Rathod
+          </Link>{' '}
+          profile.
         </p>
       </div>
 

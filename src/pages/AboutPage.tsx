@@ -43,11 +43,11 @@ export const AboutPage: React.FC = () => {
           About me
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-navy tracking-tight leading-tight">
-          Building a career in security,{' '}
-          <span className="text-blue-electric">one hands-on lab at a time.</span>
+          Vivek Rathod —{' '}
+          <span className="text-blue-electric">Cybersecurity &amp; IT Operations.</span>
         </h1>
         <p className="text-base sm:text-lg text-text-muted leading-relaxed">
-          A cybersecurity student who learns by doing — testing, breaking and defending systems in safe environments.
+          {PERSONAL_INFO.aboutIntroduction}
         </p>
       </div>
 
@@ -59,6 +59,21 @@ export const AboutPage: React.FC = () => {
             {PERSONAL_INFO.aboutParagraphs.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
+            <p className="text-sm text-text-muted">
+              Explore{' '}
+              <Link to="/education" className="text-blue-electric font-medium hover:underline">
+                education at K. K. Wagh College (SPPU)
+              </Link>
+              ,{' '}
+              <Link to="/experience" className="text-blue-electric font-medium hover:underline">
+                cybersecurity internship experience at Bits and Bytes Services
+              </Link>
+              , and{' '}
+              <Link to="/expertise" className="text-blue-electric font-medium hover:underline">
+                technical expertise across cybersecurity and system administration
+              </Link>
+              .
+            </p>
           </div>
 
           <div className="pt-4 flex flex-wrap gap-4">
@@ -104,6 +119,16 @@ export const AboutPage: React.FC = () => {
 
             <div className="grid grid-cols-2 gap-5 py-5 text-xs border-b border-border">
               <div>
+                <span className="text-[10px] font-mono uppercase text-text-muted block">Full Name</span>
+                <p className="font-bold text-navy mt-1 text-sm leading-snug">{PERSONAL_INFO.name}</p>
+              </div>
+              <div>
+                <span className="text-[10px] font-mono uppercase text-text-muted block">Profile</span>
+                <p className="font-semibold text-blue-electric mt-1 text-xs leading-snug">
+                  Cybersecurity &amp; IT Operations
+                </p>
+              </div>
+              <div>
                 <span className="text-[10px] font-mono uppercase text-text-muted block">Programme</span>
                 <p className="font-semibold text-navy mt-1 text-sm leading-snug">{PERSONAL_INFO.degree}</p>
               </div>
@@ -112,14 +137,16 @@ export const AboutPage: React.FC = () => {
                 <p className="font-semibold text-blue-electric mt-1 text-sm">{PERSONAL_INFO.duration}</p>
               </div>
               <div className="col-span-2">
-                <span className="text-[10px] font-mono uppercase text-text-muted block">University</span>
+                <span className="text-[10px] font-mono uppercase text-text-muted block">College &amp; University</span>
                 <p className="font-medium text-navy mt-1 text-xs leading-relaxed">
-                  {PERSONAL_INFO.university} ({PERSONAL_INFO.college})
+                  {PERSONAL_INFO.college} · {PERSONAL_INFO.university}
                 </p>
               </div>
               <div>
-                <span className="text-[10px] font-mono uppercase text-text-muted block">Current role</span>
-                <p className="font-semibold text-navy mt-1 text-xs">Cybersecurity Intern</p>
+                <span className="text-[10px] font-mono uppercase text-text-muted block">Experience</span>
+                <Link to="/experience" className="font-semibold text-navy hover:text-blue-electric mt-1 text-xs block">
+                  Bits and Bytes Services
+                </Link>
               </div>
               <div>
                 <span className="text-[10px] font-mono uppercase text-text-muted block">Location</span>

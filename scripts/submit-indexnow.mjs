@@ -1,6 +1,8 @@
 /**
  * Manual IndexNow submission helper (never invoked automatically during build).
- * Usage: node scripts/submit-indexnow.mjs
+ * Usage:
+ *   node scripts/submit-indexnow.mjs               # all URLs from sitemap.xml
+ *   node scripts/submit-indexnow.mjs / /about ...  # only specified changed paths/URLs
  */
 
 const HOST = 'vivekrathod-portfolio.vercel.app';
@@ -20,17 +22,28 @@ async function main() {
   }
   console.log(`[indexnow] Verified key file (${keyRes.status} OK): ${KEY_LOCATION}`);
 
-  // 2. Read canonical URLs from the live sitemap
-  const sitemapRes = await fetch(SITEMAP_URL);
-  if (!sitemapRes.ok) {
-    throw new Error(`Failed to fetch sitemap ${SITEMAP_URL}: HTTP ${sitemapRes.status}`);
+  // 2. Resolve target canonical URLs (CLI args if provided, otherwise live sitemap.xml)
+  const cliArgs = process.argv.slice(2).filter(Boolean);
+  let urlList;
+  if (cliArgs.length > 0) {
+    urlList = cliArgs.map((arg) =>
+      arg.startsWith('https://')
+        ? arg.trim()
+        : `https://${HOST}${arg.startsWith('/') ? arg : `/${arg}`}`
+    );
+    console.log(`[indexnow] Using ${urlList.length} specified changed URLs`);
+  } else {
+    const sitemapRes = await fetch(SITEMAP_URL);
+    if (!sitemapRes.ok) {
+      throw new Error(`Failed to fetch sitemap ${SITEMAP_URL}: HTTP ${sitemapRes.status}`);
+    }
+    const sitemapXml = await sitemapRes.text();
+    urlList = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+    if (urlList.length === 0) {
+      throw new Error(`No <loc> entries found in ${SITEMAP_URL}`);
+    }
+    console.log(`[indexnow] Loaded ${urlList.length} canonical URLs from ${SITEMAP_URL}`);
   }
-  const sitemapXml = await sitemapRes.text();
-  const urlList = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
-  if (urlList.length === 0) {
-    throw new Error(`No <loc> entries found in ${SITEMAP_URL}`);
-  }
-  console.log(`[indexnow] Loaded ${urlList.length} canonical URLs from ${SITEMAP_URL}`);
 
   // 3. Submit a single batch payload
   const payload = {

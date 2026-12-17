@@ -49,7 +49,18 @@ export const ExperiencePage: React.FC = () => {
           <span className="text-blue-electric">in a professional setting.</span>
         </h1>
         <p className="text-base text-text-muted leading-relaxed">
-          Industry cybersecurity internship engagement focused on foundational systems security, network traffic analysis, and defensive monitoring best practices.
+          Verified professional cybersecurity internship experience for Vivek Rathod at Bits and Bytes Services, focused on foundational systems security, network traffic analysis, and defensive monitoring alongside{' '}
+          <Link to="/education" className="text-blue-electric font-medium hover:underline">
+            B.Sc. (Cyber and Digital Science) studies at SPPU
+          </Link>
+          .{' '}
+          <Link to="/about" className="text-blue-electric font-medium hover:underline">
+            Read biography
+          </Link>
+          {' · '}
+          <Link to="/expertise" className="text-blue-electric font-medium hover:underline">
+            View technical expertise
+          </Link>
         </p>
       </div>
 

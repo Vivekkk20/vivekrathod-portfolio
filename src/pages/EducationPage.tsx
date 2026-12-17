@@ -33,7 +33,18 @@ export const EducationPage: React.FC = () => {
           <span className="text-blue-electric">hands-on learning.</span>
         </h1>
         <p className="text-base text-text-muted leading-relaxed">
-          A degree in Cyber and Digital Science, paired with a self-driven path through networking, systems, offensive and defensive security.
+          Vivek Rathod is pursuing a {PERSONAL_INFO.degree} at {PERSONAL_INFO.college}, affiliated with {PERSONAL_INFO.university}, paired with practical study across networking, system administration, and security operations.{' '}
+          <Link to="/about" className="text-blue-electric font-medium hover:underline">
+            About Vivek Rathod
+          </Link>
+          {' · '}
+          <Link to="/experience" className="text-blue-electric font-medium hover:underline">
+            Industry Experience
+          </Link>
+          {' · '}
+          <Link to="/expertise" className="text-blue-electric font-medium hover:underline">
+            Technical Expertise
+          </Link>
         </p>
       </div>
 

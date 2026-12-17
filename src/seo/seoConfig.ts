@@ -35,9 +35,9 @@ const BASE_PERSON_SCHEMA = {
     height: 800,
     caption: `${PERSONAL_INFO.name} — ${PERSONAL_INFO.title}`,
   },
-  jobTitle: `${PERSONAL_INFO.title} — ${PERSONAL_INFO.headline}`,
+  jobTitle: PERSONAL_INFO.headline,
   description:
-    `${PERSONAL_INFO.name} is a ${PERSONAL_INFO.degree} student at ${PERSONAL_INFO.university} in ${PERSONAL_INFO.location}, focused on Offensive Security, SOC Operations, vulnerability assessment, and practical security engineering.`,
+    `${PERSONAL_INFO.name} is a ${PERSONAL_INFO.headline} pursuing a ${PERSONAL_INFO.degree} at ${PERSONAL_INFO.college} (${PERSONAL_INFO.university}) in ${PERSONAL_INFO.location}, with internship experience at ${INTERNSHIP_DATA.company} and focus areas in Cybersecurity, Digital Forensics, SOC Operations, and System Administration.`,
   email: `mailto:${PERSONAL_INFO.email}`,
   nationality: {
     '@type': 'Country',
@@ -53,22 +53,27 @@ const BASE_PERSON_SCHEMA = {
     '@type': 'Place',
     name: PERSONAL_INFO.location,
   },
-  affiliation: {
-    '@type': 'CollegeOrUniversity',
-    name: PERSONAL_INFO.university,
-  },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: PERSONAL_INFO.college,
-  },
+  affiliation: [
+    {
+      '@type': 'CollegeOrUniversity',
+      name: PERSONAL_INFO.university,
+    },
+    {
+      '@type': 'CollegeOrUniversity',
+      name: PERSONAL_INFO.college,
+    },
+  ],
   worksFor: {
     '@type': 'Organization',
     name: INTERNSHIP_DATA.company,
   },
   knowsAbout: [
     'Cybersecurity',
-    'Offensive Security',
+    'Digital Forensics',
     'SOC Operations',
+    'System Administration',
+    'IT Operations',
+    'Offensive Security',
     'Vulnerability Assessment and Penetration Testing',
     'Network Security',
     'Linux Administration',
@@ -99,9 +104,9 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
     path: '/',
     title: 'Vivek Rathod — Cybersecurity Student | Offensive Security & SOC',
     description:
-      `Official portfolio of Vivek Rathod, B.Sc. (Cyber and Digital Science) student at SPPU, Nashik. Explore security projects, SOC labs, and ${CERTIFICATES_DATA.length} credentials.`,
+      `Official portfolio of Vivek Rathod — Cybersecurity & IT Operations Professional pursuing B.Sc. (Cyber and Digital Science) at K. K. Wagh College, Nashik (SPPU), with experience at Bits and Bytes Services.`,
     keywords:
-      'Vivek Rathod, Vivek Rathod Nashik, Vivek Rathod SPPU, Vivek Rathod cybersecurity, Offensive Security, SOC Operations, StegoVault, SecureVault, NetGuard',
+      'Vivek Rathod, Vivek Rathod Nashik, Vivek Rathod SPPU, Vivek Rathod K. K. Wagh, Vivek Rathod cybersecurity, Cybersecurity and IT Operations, Digital Forensics, SOC Operations, System Administration',
     canonicalUrl: `${SITE_URL}/`,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     ogType: 'profile',
@@ -111,9 +116,9 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
     path: '/about',
     title: 'Vivek Rathod — About | Cybersecurity Student & Lab Practitioner',
     description:
-      'About Vivek Rathod (vivekkk20): B.Sc. (Cyber and Digital Science) student at SPPU focused on offensive security, VAPT, Linux, and SOC operations.',
+      'About Vivek Rathod: Cybersecurity & IT Operations Professional pursuing B.Sc. (Cyber and Digital Science) at K. K. Wagh College, Nashik (SPPU), with experience at Bits and Bytes Services.',
     keywords:
-      'About Vivek Rathod, vivekkk20, Vivek Rathod TryHackMe, Vivek Rathod Hack The Box, Cybersecurity Student Nashik',
+      'About Vivek Rathod, vivekkk20, Vivek Rathod TryHackMe, Vivek Rathod Hack The Box, Vivek Rathod Nashik, Vivek Rathod K. K. Wagh, Bits and Bytes Services',
     canonicalUrl: `${SITE_URL}/about`,
     robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     ogType: 'profile',
@@ -301,7 +306,7 @@ export function getStructuredDataForRoute(pathname: string): Record<string, unkn
       name: meta.title,
       description: meta.description,
       inLanguage: 'en-IN',
-      dateModified: '2026-12-10T20:28:09+05:30',
+      dateModified: '2026-12-17T21:15:00+05:30',
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': PERSON_ID },
     });
@@ -321,10 +326,12 @@ export function getStructuredDataForRoute(pathname: string): Record<string, unkn
   } else if (path === '/about') {
     graph.push({
       '@type': 'ProfilePage',
+      '@id': `${SITE_URL}/about#profilepage`,
       url: meta.canonicalUrl,
       name: meta.title,
       description: meta.description,
       inLanguage: 'en-IN',
+      dateModified: '2026-12-17T21:15:00+05:30',
       isPartOf: { '@id': WEBSITE_ID },
       mainEntity: { '@id': PERSON_ID },
     });
