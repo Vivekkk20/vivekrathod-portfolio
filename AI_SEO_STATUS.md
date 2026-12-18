@@ -362,3 +362,25 @@ Reviewed live [public/llms.txt](file:///d:/projects/portfolio/public/llms.txt) (
   3. Manual `workflow_dispatch` (`dry_run: false`): `https://github.com/Vivekkk20/vivekrathod-portfolio/actions/runs/50104423261` — **`success`** (`17s`, `changed: false`, commit/push skipped cleanly, target `Vivekkk20/Vivekkk20` stayed at `fca1e5c`).
 - **Image Asset Decision (`05-projects-certifications.png`):** Audited all `6` `1024x341` raster banners; `05-projects-certifications.png` cannot be identically pixel-regenerated in pure code without altering its raster artwork, so per user approval all `6` PNG banners are preserved untouched above the managed dynamic Markdown blocks.
 - **Live Profile Verification (`VERIFIED`):** Confirmed `https://github.com/Vivekkk20` displays `Portfolio Projects (7 Total)` (including `Windows Login Log Analyzer`) and `Certifications & Training (24)` cleanly across desktop (`1366x900`) and mobile (`390x844`, zero horizontal overflow). Future changes to `PROJECTS_DATA` or `CERTIFICATES_DATA` on `main` synchronize automatically.
+
+
+---
+
+## 14. Day 9 GEO & AI Search Follow-Up Audit (`2026-12-18`)
+
+*(Run cleanly against production commit `042d234` and automated sync setup `930a96a` — zero source code or deployment changes.)*
+
+### A. Platform Comparison Matrix (Day 8 vs Day 9)
+
+| Platform | Dec 17 (`Day 8`) Portfolio Citations | Dec 18 (`Day 9`) Subject Identified | Dec 18 (`Day 9`) Portfolio Citations | Notes & Citations Observed |
+| --- | --- | --- | --- | --- |
+| **Google Gemini** (`gemini.google.com/app`, signed-out) | `4 / 6` (`Q3–Q6`) | **`5 / 6`** (`Q2–Q6`) | **`5 / 6`** (`+1`) | **NEW** on `Q2 Tell me about Vivek Rathod.` (`/about`), **#1** on `Q4 Cybersecurity` (`vivekrathod-portfolio.vercel.app`), **upgraded `#2` -> `#1` on `Q6 Official Portfolio`** (`https://vivekrathod-portfolio.vercel.app/` + `@Vivekkk20`), plus `Q3 Nashik` & `Q5 Education`. `Q1` returned homonyms only. |
+| **ChatGPT Search** (`chatgpt.com/?hints=search`, guest) | `1 / 6` (`Q4`) | **`3 / 6`** (`Q3`, `Q4`, `Q6`) | **`1 / 6`** (`Q6`) | `Q6` cited `https://vivekrathod-portfolio.vercel.app/` via GitHub (`github.itlym.cn/Vivekkk20`); `Q3 Nashik` & `Q4 Cybersecurity` ranked Vivek `#1` using LinkedIn + SignalHire (`Bits and Bytes Services`) + mirror `github.itlym.cn/Vivekkk20`, though `Q4` mislabeled Intern as "Analyst" and pulled a wrong business image. `Q1`, `Q2`, `Q5` returned homonyms. |
+| **Claude Web Search** (`claude.ai`, `vivek · Free`, Sonnet 5.5 High, incognito + web search) | *Not tested (`login`)* | **`0 / 6`** | **`0 / 6`** | Searched `18–24` results on `Q1/Q2/Q4/Q5/Q6` with zero hits for `vivekrathod-portfolio.vercel.app`, `Vivekkk20`, or LinkedIn; declined web search on `Q3 Nashik` due to privacy policy on private individuals. |
+| **Microsoft Copilot** (`bing.com/copilotsearch`) | `0 / 6` | `0 / 2` (`Q1–Q2`) | `0 / 2` (`Q1–Q2`) | `Vivek Rathod` and `Who is Vivek Rathod?` returned zero results for portfolio/GitHub/LinkedIn (`0` Bing-indexed pages persisted). |
+| **Google AI Mode** (`google.com/search?udm=50`) | `0 / 6` | **BLOCKED** | **BLOCKED** | Google `/sorry/` HTTP 429 triggered on Google Organic Q1 Page 3 (`start=20`); stopped without bypassing CAPTCHA. |
+
+### B. Day 9 Task 7 (GitHub Automation) & Task 9 (Production Identity Health)
+
+- **GitHub Actions Scheduled Sync Verified Live:** Daily `schedule` workflow (`cron: "30 2 * * *"` = `8:00 AM IST`) fired automatically on Dec 18 (`Run 50258889019`, `2026-12-18T08:40:19Z` / `2:10 PM IST`, **`success`**), ran `9/9` suite tests cleanly, authenticated with single-repo Deploy Key secret `PROFILE_README_SYNC_KEY` (`173585769`), detected `changed=false`, and skipped committing — keeping `Vivekkk20/Vivekkk20` at `fca1e5c` (`7` projects, `24` certifications).
+- **Live Production Checks (`Task 9`):** Confirmed `HTTP 200 OK` on `/` (`122,464` bytes), `robots.txt`, `sitemap.xml` (`15` URLs), `llms.txt`, `/images/vivek-portrait.jpg`, `google-site-verification`, `msvalidate.01`, `Person` & `ProfilePage` JSON-LD, plus simulated crawler `200 OK` across all `8` bots. Confirmed `npx vercel logs` returns `0` static request records on Hobby plan (direct server-side crawler logs unavailable; live Gemini usage confirmed via `gemini.google.com` referrer in Vercel Analytics).
