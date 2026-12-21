@@ -723,3 +723,52 @@ Updated README author attribution cleanly (preserving all existing docs, license
 1. **Priority 1 — Wait & Re-inspect GSC / Bing Crawls (Zero Code Change):** Monitor whether GSC recrawls `/` (`dateModified` warning clearing) and indexes `/experience`, `/expertise`, and `/projects/windows-login-log-analyzer` after `12/14–12/16` aggregate windows catch up, and monitor Bing Site Explorer after IndexNow (`Dec 17`).
 2. **Priority 2 — High-Authority External Profiles & Technical Articles *(Separate Approval Required)*:** When ready, approve publishing the prepared **Dev.to**, **Hashnode**, **Gravatar**, and **Peerlist** profiles + technical articles (and updating the **GitHub README Section 02 / `05-projects-certifications.png` highlight** separately if desired) to build corroborating links beyond GitHub/LinkedIn and elevate canonical `github.com/Vivekkk20` over `github.itlym.cn` in ChatGPT/Claude.
 3. **Priority 3 — Manual Clean-Browser Checks:** Check `"Vivek Rathod"` on Google Organic (`Q2–Q6`), Google Images, and Google AI Mode directly from your normal personal browser session while `/sorry/` cooldown clears.
+
+
+---
+
+## 25. Day 12 Progress & Audit (`2026-12-21`)
+
+*(Read-only monitoring and root-cause audit against production commit `042d234` / automated sync workflow `930a96a` — zero source code edits, zero deployments, zero IndexNow resubmissions, zero LinkedIn/external account changes.)*
+
+### A. December 18 (`Day 9`) vs December 21 (`Day 12`) Comparison
+
+| Metric / Area | Dec 18 (`Day 9`) | Dec 21 (`Day 12`) | Classification |
+| :--- | :--- | :--- | :--- |
+| **GSC Confirmed Indexed / Not Indexed** | `3` indexed / `11` not indexed (`12/14/26`) | **`3`** indexed (`/`, `/about`, `/education`) / **`11`** `Discovered - currently not indexed` (`Validation: Started 12/18/26`); **`15`-vs-`14` gap reconciled** (missing URL: `/projects/windows-login-log-analyzer`, known via URL Inspection) | **VERIFIED** |
+| **GSC Dec 17 Update Recrawl (`042d234`)** | Not yet crawled (`Dec 11/12/14`) | **Still not yet crawled** (`/` Dec 11 `dateModified` warning cached; `/about` Dec 12; `/education` Dec 14; `/expertise` discrepancy: `Discovered` in aggregate vs `URL is unknown to Google` in live inspection) | **PENDING** |
+| **GSC Sitemap & Crawl Stats** | `15` URLs (`Dec 17`); `74` reqs (`98 ms`, `12/16/26`) | `15` URLs (`Dec 17`, `Success`); `74` reqs (`2.24M`, `98 ms`, `OK 200: 97%`, **`404: 3%` = `favicon.ico`**, updated **`12/19/26`**) | **VERIFIED** |
+| **GSC Links** | `1` Ext (`github.com` -> `/education`) / `3` Int | **`1` Ext (`github.com` -> `/education`) / `3` Int** (`/education` `2`, `/about` `1`) — unchanged | **VERIFIED** |
+| **GSC Search Performance** | 3-mo (`Dec 9–16`): `8` clicks, `34` imp, `23.5%` CTR, pos `7.5`; `"vivek rathod"` absent | 3-mo (`Dec 9–19`): **`9` clicks (`+1`), `46` imp (`+12`), `19.6%` CTR, pos `8.0`**; **NEW: `"vivek rathod"` recorded `1` impression at avg pos `14.0`** (`0` clicks); 24h (`Dec 20–21`): `0` clicks, `4` imp, pos `7.8` | **VERIFIED** |
+| **Google Organic / Images / AI Mode** | Top 17 inspected (absent); Page 3 hit `/sorry/` 429 | **BLOCKED at Q1 (`HTTP 429 /sorry/index` reCAPTCHA)**; stopped immediately without bypassing CAPTCHA | **BLOCKED** |
+| **Google Gemini (Signed-Out, `6` Qs)** | `5 / 6` direct citations (`Q2–Q6`; `#1` Q4/Q6) | **`4 / 6` direct citations — all `#1`** (`Q3`, `Q4`, `Q5`, `Q6`; **`Q4` also cites `https://github.com/Vivekkk20`** directly); `Q1`/`Q2` grouped Maharashtra students | **VERIFIED** |
+| **ChatGPT Search (Guest, `6` Qs)** | `3 / 6` identified; `1 / 6` portfolio (`Q6`, mirror) | **`3 / 6` identified** (`Q3 #3`, `Q4 #1`, `Q6 #1`); **`1 / 6` direct portfolio citation (`Q6`, inline `#1`)**; **`3/3` GitHub citations use mirror `github.itlym.cn/Vivekkk20`**; `Q4` wrong image (`"Wretched New IITs"`) & SignalHire `"Analyst"` | **VERIFIED** |
+| **Claude Web Search (`6` Qs, Sonnet 5.5 High)** | `0 / 6` identified; `0` raw hits | `0 / 6` identified in answer; **NEW: `Q4` (`"Vivek Rathod" security researcher`) retrieved canonical `github.com/Vivekkk20/Vivekkk20` (`#3`) & `vivekrathod-portfolio` (`#5`) in raw search results** (`vivekrathod-portfolio.vercel.app` absent; `Q3` ran search with soft privacy note) | **VERIFIED** |
+| **Bing Webmaster Tools** | `0` indexed; `5` identity URLs `Discovered not crawled`; `14` sitemap URLs | Still **`0` indexed** (`No data available` in Site Explorer & Search Performance); `0` clicks/imp; `5` identity URLs `Discovered but not crawled` (`10 Dec 2026`); Sitemap `14` (`12/11/26`); `6` unique IndexNow URLs (`9` submissions Dec 17); **zero technical errors** (`Crawl Control: Default`) | **PENDING** |
+| **Bing Organic & Copilot** | `LinkedIn #1` (`Cybersecurity`), GitHub `#4`; bare absent | Bare `Vivek Rathod` absent; **`Cybersecurity`: LinkedIn `#1`, GitHub repo `#5`**; **`Portfolio`: LinkedIn `#9` (NEW)**; **Copilot `Cybersecurity`: Nashik/SPPU `#1` (via LinkedIn only)** | **VERIFIED** |
+| **GitHub Automation (`sync-profile-readme`)** | `Dec 18` cron `success` (`50258889019`) | **`Dec 18` (`50258889019`), `Dec 19` (`50465127065`), `Dec 20` (`50602982019`) daily `schedule` runs ALL `success`** (`0` failures since Dec 17 setup); `changed: false` (`7` projects, `24` certs); target stayed at `fca1e5c` | **VERIFIED** |
+| **Vercel Analytics (`nits15`)** | `7d` (`Dec 11–18`): `25` V, `45` PV, `64%` Bounce, `google: 8`, `gemini: 1`, `github: 1` | **`7d` (`Dec 14–21`): `21` V, `36` PV, `67%` Bounce** (`google: 4`, **`gemini: 1` / `2` PV**, `github: 1`); **`30d` (`Nov 21–Dec 21`): `27` V, `47` PV, `67%` Bounce** (`google: 8`, **`gemini: 1`**, `github: 1`) | **VERIFIED** |
+| **Vercel Speed Insights (`7d`)** | Desktop RES `100` (`60` ev, `/` `92`); Mobile `99` (`18`) | Desktop RES **`100`** (`40` ev; **`/` `74`** pulled by `Dec 15` pre-preload event; `Dec 16–21` all `>90`); Mobile RES **`99`** (`18` ev, `/` `99`); CWV `–` (`Plus`) | **VERIFIED** |
+
+---
+
+### B. Root-Cause Findings (`Task 1` Reconciliation & `Task 4` Mirror Investigation)
+
+1. **`15` vs `14` Sitemap Reconciliation:** `3` indexed + `11` `Discovered - currently not indexed` (`= 14`) omitted **`/projects/windows-login-log-analyzer`**, which live URL Inspection confirms Google already discovered via `sitemap.xml` (`Discovered - currently not indexed`).
+2. **Confirmed Minor Technical Gap (`favicon.ico` 404):** GSC Crawl Stats (`12/19/26`) logged **`2` HTTP `404` responses (`3%`)** citing `/favicon.ico` (`12/11/26`).
+3. **GitHub Mirror Investigation (`github.itlym.cn/Vivekkk20`):**
+   - `Resolve-DnsName github.itlym.cn` returned **`DNS_ERROR_RCODE_NAME_ERROR`** (the subdomain no longer resolves live; `itlym.cn` belongs to an unrelated Chinese Java developer `ChinaLym`).
+   - ChatGPT Search still pulls a **stale cached index entry** of `github.itlym.cn/Vivekkk20` on `Q3/Q4/Q6`, whereas canonical **`https://github.com/Vivekkk20`** returns `HTTP 200 OK` (`canonical: https://github.com/Vivekkk20`, bio updated, `24` certs, `Windows Login Log Analyzer` live) and is now indexed directly in **Gemini `Q4`** and **Claude `Q4` raw results**.
+   - **Incorrect `"Analyst"` Label Source:** **SignalHire** (`signalhire.com/profiles/vivek-rathod-email/286040036`, blocks direct automated fetch with `HTTP 403`) supplies the snippet `"Cyber Security Analyst at Bits and Bytes Services"` seen in ChatGPT `Q4`.
+4. **Live Production SEO/GEO Health (`Task 11`):** `HTTP 200 OK` across all `15` sitemap URLs, `/` (`122,464` bytes), `robots.txt`, `llms.txt`, `/images/vivek-portrait.jpg`, `google-site-verification`, `msvalidate.01`, `Person`/`ProfilePage` JSON-LD (`dateModified: 2026-12-17T21:50:00+05:30`), and simulated probes for all `8` AI/search crawlers. `npx vercel logs` returns `0` static records on Hobby plan (edge crawler logs unavailable).
+
+---
+
+### C. Pending Work Classification (`Task 12`)
+
+- **A. Confirmed Technical Issues:** Root `/favicon.ico` returns `404` in GSC Crawl Stats (`2` requests); GSC `/expertise` mismatch (`Discovered` aggregate vs `unknown` live inspection) warrants monitoring; `0` other crawl errors found.
+- **B. Identity Consistency Improvements:** Optional refresh of `Vivekkk20/Vivekkk20` `Section 02` (`currently working as a Cybersecurity Intern`) and `assets/05-projects-certifications.png` static highlight (left untouched per prior boundary).
+- **C. Recrawling & Processing Delays (Not Technical Faults):** GSC has not yet recrawled `/` (`Dec 11` cache), `/about` (`Dec 12`), or `/education` (`Dec 14`) for `042d234`, and `11`–`12` URLs remain `Discovered - currently not indexed`; Bing still holds `0` indexed pages (`10 Dec 2026` discovered) with zero technical blockers.
+- **D. External Authority & Backlink Opportunities:** **Dev.to**, **Hashnode**, **Gravatar**, and **Peerlist** profile plans + 3 original technical articles remain postponed — highest-leverage fix for moving `"vivek rathod"` from pos `14.0` to Top 10, building third-party authority beyond `github.com` (`1` GSC link), and displacing SignalHire / `github.itlym.cn` in ChatGPT & Claude.
+- **E. Requires Manual User Approval / Action:** (1) Approving `/favicon.ico` addition if desired, (2) approving external profile/article publishing, (3) optional manual Google Web/Images/AI Mode check from your regular browser while `/sorry/` cooldown clears.
+- **Are further portfolio SEO/GEO code changes necessary today?** **No** (aside from the minor optional `favicon.ico` fix) — technical SEO/GEO and automated GitHub sync are healthy; the primary bottleneck is crawl freshness and external domain authority.

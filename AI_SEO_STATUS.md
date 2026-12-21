@@ -384,3 +384,29 @@ Reviewed live [public/llms.txt](file:///d:/projects/portfolio/public/llms.txt) (
 
 - **GitHub Actions Scheduled Sync Verified Live:** Daily `schedule` workflow (`cron: "30 2 * * *"` = `8:00 AM IST`) fired automatically on Dec 18 (`Run 50258889019`, `2026-12-18T08:40:19Z` / `2:10 PM IST`, **`success`**), ran `9/9` suite tests cleanly, authenticated with single-repo Deploy Key secret `PROFILE_README_SYNC_KEY` (`173585769`), detected `changed=false`, and skipped committing — keeping `Vivekkk20/Vivekkk20` at `fca1e5c` (`7` projects, `24` certifications).
 - **Live Production Checks (`Task 9`):** Confirmed `HTTP 200 OK` on `/` (`122,464` bytes), `robots.txt`, `sitemap.xml` (`15` URLs), `llms.txt`, `/images/vivek-portrait.jpg`, `google-site-verification`, `msvalidate.01`, `Person` & `ProfilePage` JSON-LD, plus simulated crawler `200 OK` across all `8` bots. Confirmed `npx vercel logs` returns `0` static request records on Hobby plan (direct server-side crawler logs unavailable; live Gemini usage confirmed via `gemini.google.com` referrer in Vercel Analytics).
+
+
+---
+
+## 15. Day 12 GEO, Mirror & Identity Follow-Up Audit (`2026-12-21`)
+
+*(Read-only verification against production commit `042d234` and automated sync `930a96a` — zero source code or deployment changes.)*
+
+### A. Day 9 (`Dec 18`) vs Day 12 (`Dec 21`) AI Platform Matrix
+
+| Platform | Dec 18 (`Day 9`) Portfolio Citations | Dec 21 (`Day 12`) Subject Identified | Dec 21 (`Day 12`) Direct Portfolio Citations | Key Observed Changes |
+| --- | --- | --- | --- | --- |
+| **Google Gemini** (`gemini.google.com/app`, signed-out) | `5 / 6` (`Q2–Q6`) | **`4 / 6` #1** (`Q3–Q6`); `Q1/Q2` grouped | **`4 / 6`** (`Q3–Q6`, all **#1**) | **`Q4` now directly links canonical `https://github.com/Vivekkk20` AND `/about`**. `Q1`/`Q2` grouped Maharashtra cybersecurity students together (`Q1` linked Netlify competitor). |
+| **ChatGPT Search** (`chatgpt.com/?hints=search`, guest) | `3 / 6` id / `1 / 6` (`Q6`) | **`3 / 6`** (`Q3 #3`, `Q4 #1`, `Q6 #1`) | **`1 / 6`** (`Q6` inline `#1`, backed by mirror) | `Q3`/`Q4`/`Q6` still rely on cached mirror **`github.itlym.cn/Vivekkk20`** (`0/6` canonical `github.com/Vivekkk20`); `Q4` displayed wrong inline image `"Wretched New IITs"` and SignalHire `"Cyber Security Analyst"` snippet. |
+| **Claude Web Search** (`claude.ai`, Sonnet 5.5 High, incognito) | `0 / 6` id / `0` raw hits | `0 / 6` in answer (**raw index hit on `Q4`**) | `0 / 6` | **Progress:** `Q4` (`"Vivek Rathod" security researcher`) returned canonical **`github.com/Vivekkk20/Vivekkk20` (`#3`)** & **`github.com/Vivekkk20/vivekrathod-portfolio` (`#5`)** in raw results (not yet cited in prose). `Q3` ran search with a soft privacy note. |
+| **Microsoft Copilot** (`bing.com/copilotsearch`) | `0 / 2` (`Q1–Q2`) | **`1 / 2`** (`Q4` `#1` via LinkedIn) | `0 / 2` | Bare `Who is Vivek Rathod?` absent; `Who is Vivek Rathod in cybersecurity?` ranks Nashik/SPPU **#1** citing LinkedIn (`vivekrathod-portfolio.vercel.app` still `0` Bing-indexed pages). |
+| **Google AI Mode** (`udm=50`) | **BLOCKED** (`/sorry/` 429) | **BLOCKED** | **BLOCKED** | Triggered `HTTP 429 /sorry/index` reCAPTCHA on Q1 (`Vivek Rathod`); stopped cleanly without bypassing. |
+
+### B. `github.itlym.cn/Vivekkk20` Root-Cause Verification (`Task 4`)
+- **DNS Status:** `github.itlym.cn` returns **`DNS_ERROR_RCODE_NAME_ERROR`** (`itlym.cn` is an unrelated Chinese developer domain `ChinaLym`). ChatGPT is referencing a stale cached index entry.
+- **Canonical Accessibility:** `https://github.com/Vivekkk20` returns `HTTP 200 OK`, `canonical: https://github.com/Vivekkk20`, updated bio, `24` certifications, and `Windows Login Log Analyzer`.
+- **Incorrect Role Source:** SignalHire (`HTTP 403` to direct automated fetch) provides `"Cyber Security Analyst at Bits and Bytes Services"` in ChatGPT `Q4` search snippets.
+- **No Manipulation / No Removal Abuse:** Resolve organically through canonical authority growth (external profiles + technical articles linking `github.com/Vivekkk20` and `https://vivekrathod-portfolio.vercel.app/`).
+
+### C. Scheduled GitHub Automation (`Task 9`)
+- Verified `3` consecutive unattended daily `schedule` runs (`50258889019` Dec 18, `50465127065` Dec 19, `50602982019` Dec 20 — **all `success`**, `changed=false`, `7` projects / `24` certifications, zero unnecessary commits on `Vivekkk20/Vivekkk20@fca1e5c`).
