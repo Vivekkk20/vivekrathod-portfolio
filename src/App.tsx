@@ -7,6 +7,7 @@ import { ScrollProgress } from './components/common/ScrollProgress';
 import { CustomCursor } from './components/common/CustomCursor';
 import { SeoHead } from './components/seo/SeoHead';
 import { VercelTelemetry } from './components/analytics/VercelTelemetry';
+import { LetsConnectPopup } from './components/common/LetsConnectPopup';
 
 const CommandPalette = React.lazy(() =>
   import('./components/common/CommandPalette').then((m) => ({ default: m.CommandPalette }))
@@ -142,6 +143,9 @@ export const App: React.FC = () => {
           />
         </Suspense>
       )}
+
+      {/* Session-gated "Let's Connect!" Popup */}
+      <LetsConnectPopup blocked={commandPaletteOpen} />
 
       {/* Back to top floating button */}
       {showBackToTop && (
