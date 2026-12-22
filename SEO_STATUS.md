@@ -791,3 +791,38 @@ Updated README author attribution cleanly (preserving all existing docs, license
   - **SEO, Verification & Telemetry:** All `15/15` routes `HTTP 200 OK` (`Googlebot`/`Bingbot`), canonicals valid, `popupLeaked: false`, `gsc=True`, `bing=True`, `person=True`, `profilePage=True`, `dateMod=True`, `robots.txt`/`sitemap.xml`/`llms.txt`/IndexNow key `200 OK`, and `/_vercel/insights/script.js` + `/_vercel/speed-insights/script.js` loaded (`200 OK`).
   - **No Unnecessary Side Effects:** Did not submit IndexNow URLs, did not trigger GitHub README sync, and did not begin today's SEO/GEO audit.
 - **Screenshots:** `live-lets-connect-desktop.png`, `live-lets-connect-mobile.png` in conversation artifacts `screenshots/`.
+
+
+---
+
+## 27. Day 13 Progress, Favicon Fix & Audit (`2026-12-22`)
+
+*(Production state after minimal favicon fix: commit `9c70d645047df953e87d587b24175c8226ed8278` / deployment `dpl_7cPWiKTr9dQHsQDW7mGiFSoryuq1` — white-theme Let's Connect popup from `ac5522b` preserved intact; zero IndexNow resubmissions, zero external account creations.)*
+
+### A. December 21 (`Day 12`) vs December 22 (`Day 13`) Comparison
+
+| Metric / Area | Dec 21 (`Day 12`) | Dec 22 (`Day 13`) | Classification |
+| :--- | :--- | :--- | :--- |
+| **GSC Indexed / Not Indexed** | `3` / `11` (`12/18/26`) | **`3`** indexed / **`11`** `Discovered - currently not indexed` (`Validation: Started 12/18/26`); `/windows-login-log-analyzer` still inspection-only; `/expertise` & `/experience` mismatch persists | **VERIFIED** |
+| **GSC Sitemap (`/sitemap.xml`)** | `Success`, `15` URLs (`Dec 17`) | `Success`, `15` URLs, **Last read: `Dec 22, 2026`** | **VERIFIED** |
+| **GSC Search Performance (3-mo)** | `9` clicks, `46` imp, `19.6%` CTR, pos `8.0` | **`9` clicks, `50` imp (`+4`), `18%` CTR, pos `8.0`** (`Dec 9–20`); `vivek rathod`: `1` imp, pos `14.0` | **VERIFIED** |
+| **GSC 24h Exact-Name `"vivek rathod"`** | `No data` (`4` total imp) | **BREAKTHROUGH: `3` impressions (`+2`), `0` clicks, avg pos `7.0` (Top 10!)** | **VERIFIED** |
+| **GSC Crawl Stats & Links** | `74` reqs (`404: 3%` = `/favicon.ico`); `1` Ext / `3` Int | `74` reqs (`12/20/26`, historical `12/11/26` `/favicon.ico` `404`); `1` Ext / `3` Int | **VERIFIED** |
+| **`/favicon.ico` Production Status** | **`404 Not Found`** | **FIXED: `HTTP 200 OK` (`image/vnd.microsoft.icon`, `3,174` bytes; `16/32/48` ICO)** | **VERIFIED** |
+| **Google Organic / Images / AI Mode** | Blocked (`HTTP 429 /sorry/index`) | **Blocked at Q1 (`HTTP 429 /sorry/index` reCAPTCHA)** — stopped cleanly | **BLOCKED** |
+| **Google Gemini (Signed-Out, `6` Qs)** | `4 / 6` (`Q3–Q6`; `Q1/Q2` grouped) | **`5 / 6` (`+1`) — FIRST-EVER `Q1` exact-name recognition + direct portfolio link**; `#1` on `Q3/Q4/Q5`, `#2` on `Q6` | **VERIFIED** |
+| **ChatGPT Search (Guest, `6` Qs)** | `3 / 6` id / `1 / 6` (`Q6`, mirror) | **`3 / 6` id** (`Q3 #3`, `Q4 #2`, `Q6 #1`) / **`1 / 6` (`Q6` inline via mirror)**; `github.itlym.cn` & SignalHire `"Analyst"` persist | **VERIFIED** |
+| **Claude Web Search (`6` Qs)** | `0 / 6` id (`Q4` raw hit `#3/#5`) | **NOT RUN** (`execute_url "claude.ai"` permission prompt timed out after 60s) | **BLOCKED (TIMEOUT)** |
+| **Bing Webmaster Tools** | `0` indexed, `5` `Discovered not crawled` | `0` indexed, `5` `Discovered not crawled`; **Live URL Test (`15:01`): `URL can be indexed by Bing`** (`JSON-LD` + `OpenGraph`), **flags `Meta Description too long or too short`** (`1` instance) | **VERIFIED** |
+| **Bing Organic & Copilot** | `Cybersecurity`: LinkedIn `#1`, GitHub `#5`; Copilot `#1` | Bare absent; `Cybersecurity`: LinkedIn `#1`, GitHub `#5`, Copilot `#1` (LinkedIn only) | **VERIFIED** |
+| **GitHub Automation (`sync-profile-readme`)** | `3` daily runs `success` (`Dec 18–20`) | **`4` consecutive daily `schedule` runs `success` (added `Dec 21`: `50770350508`)**; `7` projects / `24` certs; target at `fca1e5c` | **VERIFIED** |
+| **Vercel Analytics (`nits15`)** | `30d`: `27` V, `47` PV, `google: 8`, `gemini: 1`, `github: 1` | **`30d` (`Nov 22–Dec 22`): `30` V (`+3`), `52` PV (`+5`), `67%` B** (`google: 8`, **`gemini: 3` (`+2`)**, `github: 1`); `7d`: `20` V, `35` PV (`gemini: 3`, `google: 2`, `github: 1`) | **VERIFIED** |
+| **Vercel Speed Insights (`7d`)** | Desktop RES `100` (`/` `74`); Mobile `99` | **Desktop RES `99` (`43` ev; `/` RECOVERED `74 → 96` `Great`!)**; **Mobile RES `99` (`18` ev, `/` `99`)** | **VERIFIED** |
+
+---
+
+### B. Favicon Fix Deployment (`Task 2` & `Task 13`)
+- **Backup Branch:** `backup/pre-favicon-fix-2026-12-22` (`4f83e6e`).
+- **Change (`9c70d645047df953e87d587b24175c8226ed8278`):** Added [public/favicon.ico](file:///d:/projects/portfolio/public/favicon.ico) (`3,174` bytes, valid multi-res ICO header `00 00 01 00 03 00`, `16x16` / `32x32` / `48x48` PNG-in-ICO rendered directly from `public/favicon.svg`). Existing logo and `index.html` links untouched.
+- **Deployment:** **`dpl_7cPWiKTr9dQHsQDW7mGiFSoryuq1`** (`READY`, aliased to `https://vivekrathod-portfolio.vercel.app/`).
+- **Live Verification:** `/favicon.ico` returns **`HTTP 200 OK`** (`image/vnd.microsoft.icon`, `3,174` bytes); `/favicon.svg` (`200`), `15/15` routes (`200`, `Googlebot`/`Bingbot`, canonicals valid), `gsc=True`, `bing=True`, `person=True`, `profilePage=True`, `popupLeaked=False`, `robots.txt`/`sitemap.xml`/`llms.txt`/IndexNow key (`200`). No IndexNow URLs resubmitted for this favicon-only fix.

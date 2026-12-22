@@ -410,3 +410,24 @@ Reviewed live [public/llms.txt](file:///d:/projects/portfolio/public/llms.txt) (
 
 ### C. Scheduled GitHub Automation (`Task 9`)
 - Verified `3` consecutive unattended daily `schedule` runs (`50258889019` Dec 18, `50465127065` Dec 19, `50602982019` Dec 20 — **all `success`**, `changed=false`, `7` projects / `24` certifications, zero unnecessary commits on `Vivekkk20/Vivekkk20@fca1e5c`).
+
+
+---
+
+## 16. Day 13 GEO & AI Search Audit (`2026-12-22`)
+
+*(Baseline commit `9c70d64` / `dpl_7cPWiKTr9dQHsQDW7mGiFSoryuq1` — includes white-theme Let's Connect popup and `public/favicon.ico` fix.)*
+
+### A. Day 12 vs Day 13 AI Platform Matrix
+
+| Platform | Dec 21 (`Day 12`) | Dec 22 (`Day 13`) | Change & Key Observations |
+| --- | --- | --- | --- |
+| **Google Gemini** (`gemini.google.com/app`, signed-out) | `4 / 6` (`Q3–Q6`) | **`5 / 6` (`Q1`, `Q3–Q6`)** | **FIRST-EVER `Q1 ("Who is Vivek Rathod?")` recognition + direct `https://vivekrathod-portfolio.vercel.app/` citation!** `#1` on `Q3/Q4/Q5` (accurate `Cybersecurity Intern at Bits and Bytes Services` & `K. K. Wagh / SPPU`), `#2` on `Q6`. |
+| **ChatGPT Search** (`chatgpt.com/?hints=search`, guest) | `3 / 6` id / `1 / 6` (`Q6`, mirror) | **`3 / 6` id / `1 / 6` (`Q6`, mirror)** | `github.itlym.cn` still returns `DNS_ERROR_RCODE_NAME_ERROR` live, yet ChatGPT still serves stale cached `github.itlym.cn/Vivekkk20` (`Q4`, `Q6`) and SignalHire `"Cyber Security Analyst"` (`Q4`, plus ADYPU Netlify `#1` with unrelated `"Cyber Intelligence Agency"` image). |
+| **Claude Web Search** (`claude.ai`) | `0 / 6` id (`Q4` raw `#3/#5`) | **NOT RUN** | `execute_url "claude.ai"` permission prompt timed out after 60s. |
+| **Microsoft Copilot** (`bing.com/copilotsearch`) | `1 / 2` (`Q4` `#1`, LinkedIn) | `1 / 2` (`Q4` `#1`, LinkedIn) | `Who is Vivek Rathod in cybersecurity?` ranks Nashik/SPPU `#1` citing LinkedIn only (`vivekrathod-portfolio.vercel.app` still `0` Bing-indexed pages). |
+| **Google AI Mode** (`udm=50`) | **BLOCKED** | **BLOCKED** | `HTTP 429 /sorry/index` reCAPTCHA on Q1 (`Vivek Rathod`). |
+
+### B. External Authority & GitHub Section 02 Readiness (`Tasks 10 & 11`)
+- **Reviewed Drafts (No Accounts Created / Nothing Published):** `external-identity-plan.md` & `technical-articles-drafts.md` verified grounded in real repo implementations (`StegoVault`, `NetGuard`, `File Integrity Checker`). Recommended starting pair: **Dev.to (`vivek-rathod`) + Article 1 (`StegoVault`)**.
+- **GitHub Automation:** `4` consecutive daily `schedule` runs succeeded (`Dec 18`–`21`, latest `50770350508`), `7` projects / `24` certs intact at `fca1e5c`. Section 02 still contains `"currently working as a Cybersecurity Intern"` (flagged for optional update upon approval).
