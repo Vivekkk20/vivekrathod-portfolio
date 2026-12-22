@@ -238,22 +238,22 @@ export const LetsConnectPopup: React.FC<LetsConnectPopupProps> = ({ blocked = fa
       {...({ closedby: 'any' } as Record<string, string>)}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
-      className="connect-dialog m-auto p-0 bg-transparent text-slate-100 border-0 rounded-3xl overflow-visible focus:outline-none"
+      className="connect-dialog m-auto p-0 bg-transparent text-navy border-0 rounded-3xl overflow-visible focus:outline-none"
     >
-      <div className="relative rounded-3xl overflow-hidden border border-emerald-400/35 bg-[#07131e] shadow-[0_0_0_1px_rgba(0,210,255,0.16),0_28px_70px_rgba(2,6,18,0.78),0_0_42px_rgba(16,185,129,0.16)]">
-        {/* Top emerald-to-cyan gradient accent */}
+      <div className="relative rounded-3xl overflow-hidden border border-border bg-white shadow-[0_0_0_1px_rgba(0,92,230,0.08),0_28px_70px_rgba(11,25,44,0.18),0_0_36px_rgba(0,210,255,0.12)]">
+        {/* Top blue-cyan-emerald gradient accent matching the portfolio */}
         <div
-          className="h-1 w-full bg-gradient-to-r from-emerald-400 via-cyan-accent to-emerald-500"
+          className="h-1.5 w-full bg-gradient-to-r from-blue-electric via-cyan-accent to-emerald-500"
           aria-hidden="true"
         />
 
-        {/* Subtle ambient cyber glow */}
+        {/* Subtle ambient corner glow */}
         <div
           className="pointer-events-none absolute -top-20 -right-16 w-44 h-44 rounded-full bg-cyan-accent/15 blur-3xl"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute -bottom-24 -left-16 w-48 h-48 rounded-full bg-emerald-500/15 blur-3xl"
+          className="pointer-events-none absolute -bottom-24 -left-16 w-48 h-48 rounded-full bg-emerald-400/12 blur-3xl"
           aria-hidden="true"
         />
 
@@ -263,21 +263,21 @@ export const LetsConnectPopup: React.FC<LetsConnectPopupProps> = ({ blocked = fa
             type="button"
             onClick={handleClose}
             aria-label="Close Let's Connect dialog"
-            className="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/70 text-slate-300 transition-colors hover:border-cyan-accent/50 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent"
+            className="absolute top-4 right-4 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-50 text-text-muted transition-colors hover:border-blue-electric/40 hover:bg-surface-200 hover:text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-electric"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
 
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-300">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-700">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_6px_rgba(16,185,129,0.65)]" aria-hidden="true" />
             <span>Open to Connect</span>
           </div>
 
           {/* Heading */}
           <h2
             id={titleId}
-            className="mt-4 flex items-center gap-2.5 pr-10 text-2xl font-extrabold tracking-tight text-white"
+            className="mt-4 flex items-center gap-2.5 pr-10 text-2xl font-extrabold tracking-tight text-navy"
           >
             <span aria-hidden="true" className="text-2xl leading-none">
               👋
@@ -286,12 +286,12 @@ export const LetsConnectPopup: React.FC<LetsConnectPopupProps> = ({ blocked = fa
           </h2>
 
           {/* Description */}
-          <div id={descriptionId} className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-300">
+          <div id={descriptionId} className="mt-3 space-y-2.5 text-sm leading-relaxed text-text-muted">
             <p>
               Interested in discussing cybersecurity, internships, freelance work, technical
               projects, or professional collaborations?
             </p>
-            <p className="text-slate-200 font-medium">
+            <p className="text-navy font-semibold">
               Let&apos;s connect and explore opportunities together.
             </p>
           </div>
@@ -304,7 +304,7 @@ export const LetsConnectPopup: React.FC<LetsConnectPopupProps> = ({ blocked = fa
               rel="noopener noreferrer"
               autoFocus
               onClick={handleActionClick}
-              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 px-4 py-3 text-sm font-bold text-[#041418] shadow-[0_8px_24px_rgba(16,185,129,0.28)] transition-all hover:from-emerald-400 hover:to-cyan-accent hover:shadow-[0_10px_28px_rgba(0,210,255,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#07131e]"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-blue-electric to-[#0070f3] px-4 py-3 text-sm font-bold text-white shadow-[0_8px_22px_rgba(0,92,230,0.28)] transition-all hover:from-[#0052cc] hover:to-cyan-600 hover:shadow-[0_10px_26px_rgba(0,92,230,0.34)] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-electric focus-visible:ring-offset-2 focus-visible:ring-offset-white"
             >
               <LinkedinIcon className="h-4 w-4 shrink-0" />
               <span>Connect on LinkedIn</span>
@@ -313,16 +313,16 @@ export const LetsConnectPopup: React.FC<LetsConnectPopupProps> = ({ blocked = fa
             <a
               href={mailtoHref}
               onClick={handleActionClick}
-              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-cyan-accent/35 bg-cyan-accent/10 px-4 py-3 text-sm font-semibold text-cyan-100 transition-colors hover:border-cyan-accent/70 hover:bg-cyan-accent/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-accent focus-visible:ring-offset-2 focus-visible:ring-offset-[#07131e]"
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-blue-200/90 bg-surface-100 px-4 py-3 text-sm font-semibold text-navy transition-colors hover:border-blue-electric/45 hover:bg-blue-50 hover:text-blue-electric focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-electric focus-visible:ring-offset-2 focus-visible:ring-offset-white"
             >
-              <Mail className="h-4 w-4 shrink-0 text-cyan-accent" aria-hidden="true" />
+              <Mail className="h-4 w-4 shrink-0 text-blue-electric" aria-hidden="true" />
               <span>Contact via Email</span>
             </a>
 
             <button
               type="button"
               onClick={handleClose}
-              className="mt-0.5 inline-flex w-full items-center justify-center rounded-xl px-4 py-2 text-xs font-medium text-slate-400 transition-colors hover:bg-white/5 hover:text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+              className="mt-0.5 inline-flex w-full items-center justify-center rounded-xl px-4 py-2 text-xs font-medium text-text-light transition-colors hover:bg-surface-200/80 hover:text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-border-hover"
             >
               Maybe Later
             </button>
