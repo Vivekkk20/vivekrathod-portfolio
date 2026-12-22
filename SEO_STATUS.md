@@ -772,3 +772,22 @@ Updated README author attribution cleanly (preserving all existing docs, license
 - **D. External Authority & Backlink Opportunities:** **Dev.to**, **Hashnode**, **Gravatar**, and **Peerlist** profile plans + 3 original technical articles remain postponed — highest-leverage fix for moving `"vivek rathod"` from pos `14.0` to Top 10, building third-party authority beyond `github.com` (`1` GSC link), and displacing SignalHire / `github.itlym.cn` in ChatGPT & Claude.
 - **E. Requires Manual User Approval / Action:** (1) Approving `/favicon.ico` addition if desired, (2) approving external profile/article publishing, (3) optional manual Google Web/Images/AI Mode check from your regular browser while `/sorry/` cooldown clears.
 - **Are further portfolio SEO/GEO code changes necessary today?** **No** (aside from the minor optional `favicon.ico` fix) — technical SEO/GEO and automated GitHub sync are healthy; the primary bottleneck is crawl freshness and external domain authority.
+
+
+---
+
+## 26. White-Theme "Let's Connect!" Popup Production Deployment (`2026-12-22`)
+
+- **Backup Branch:** `backup/pre-connect-popup-2026-12-22` (`beaeb186b8b70c42213480c4e2fafcd1afe83981`)
+- **Feature Branch (merged fast-forward into `main`):** `feat/lets-connect-popup` (`ac5522b227b325c9c00e037dd891a5c9843d225d`)
+- **Production Commit SHA (`main`):** `ac5522b227b325c9c00e037dd891a5c9843d225d`
+- **Vercel Production Deployment (`nits15/vivekrathod-portfolio`):** `READY` — **`dpl_2ygbBQN45rbPQBS8V9QVioXd1kXk`** (`https://vivekrathod-portfolio-5oj1pk1gr-nits15.vercel.app`, aliased to `https://vivekrathod-portfolio.vercel.app/`)
+- **Modified Files (`3` only):** [src/App.tsx](file:///d:/projects/portfolio/src/App.tsx), [src/components/common/LetsConnectPopup.tsx](file:///d:/projects/portfolio/src/components/common/LetsConnectPopup.tsx), [src/styles/index.css](file:///d:/projects/portfolio/src/styles/index.css)
+- **Live Production Verification (`VERIFIED`):**
+  - **Actual 60s Trigger (`verify-prod-popup-live.mjs`):** Not open at load or `28s`; opened naturally after **`~60s` active browsing + scroll** (`59,722 ms` after initial `2s` load settle).
+  - **Links & Dismissal:** LinkedIn (`https://www.linkedin.com/in/vivek-rathod-06871335a`, `target="_blank"`, `rel="noopener noreferrer"`), Email (`mailto:vr6011171@gmail.com?subject=Let's%20Connect%20%E2%80%94%20Vivek%20Rathod%20Portfolio`), dismissal via `Maybe Later`, `X`, `Escape`, and backdrop click; `sessionStorage` persisted across reload.
+  - **Scroll Containment:** `dialog:modal { overscroll-behavior: contain }`, `dialog::backdrop { overflow: hidden; overscroll-behavior: contain }`; wheel over backdrop held `scrollY` at `320`, and immediately after closing normal page scrolling resumed (`scrollY: 320 -> 677`).
+  - **Responsive & Error-Free:** `overflowX: false` on desktop (`1366x900`) and mobile (`390x844`); `consoleErrors: []`, `pageErrors: []`.
+  - **SEO, Verification & Telemetry:** All `15/15` routes `HTTP 200 OK` (`Googlebot`/`Bingbot`), canonicals valid, `popupLeaked: false`, `gsc=True`, `bing=True`, `person=True`, `profilePage=True`, `dateMod=True`, `robots.txt`/`sitemap.xml`/`llms.txt`/IndexNow key `200 OK`, and `/_vercel/insights/script.js` + `/_vercel/speed-insights/script.js` loaded (`200 OK`).
+  - **No Unnecessary Side Effects:** Did not submit IndexNow URLs, did not trigger GitHub README sync, and did not begin today's SEO/GEO audit.
+- **Screenshots:** `live-lets-connect-desktop.png`, `live-lets-connect-mobile.png` in conversation artifacts `screenshots/`.
