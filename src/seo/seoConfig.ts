@@ -100,7 +100,7 @@ export const STATIC_ROUTES_META: Record<string, RouteSeoMeta> = {
     path: '/',
     title: 'Vivek Rathod — Cybersecurity Student | Offensive Security & SOC',
     description:
-      `Official portfolio of Vivek Rathod — Cybersecurity & IT Operations Professional pursuing B.Sc. (Cyber and Digital Science) at K. K. Wagh College, Nashik (SPPU), with experience at Bits and Bytes Services.`,
+      'Official portfolio of Vivek Rathod, Cybersecurity & IT Operations Professional pursuing B.Sc. (Cyber and Digital Science) at K. K. Wagh College, Nashik (SPPU).',
     keywords:
       'Vivek Rathod, Vivek Rathod Nashik, Vivek Rathod SPPU, Vivek Rathod K. K. Wagh, Vivek Rathod cybersecurity, Cybersecurity and IT Operations, Digital Forensics, SOC Operations, System Administration',
     canonicalUrl: `${SITE_URL}/`,
