@@ -27,7 +27,7 @@ function injectHeadTags(templateHtml, meta, jsonLd) {
   // Replace route-specific SEO tags marked between <!-- SEO_DYNAMIC_START --> and <!-- SEO_DYNAMIC_END -->
   const preloadHero =
     meta.path === '/'
-      ? '\n    <link rel="preload" as="image" type="image/webp" imagesrcset="/images/vivek-portrait-480.webp 480w, /images/vivek-portrait.webp 800w" imagesizes="(max-width: 640px) 290px, (max-width: 1024px) 340px, 385px" fetchpriority="high" />'
+      ? '\n    <link rel="preload" as="image" type="image/webp" imagesrcset="/images/vivek-portrait-480.webp 480w, /images/vivek-portrait.webp 800w" imagesizes="(max-width: 760px) 340px, 385px" fetchpriority="high" />'
       : '';
 
   const dynamicBlock = `<!-- SEO_DYNAMIC_START -->${preloadHero}

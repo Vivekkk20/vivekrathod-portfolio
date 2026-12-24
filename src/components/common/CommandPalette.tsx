@@ -155,6 +155,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
         </div>
 
         <input
+          id="portfolio-search-input"
+          name="portfolio-search"
           ref={inputRef}
           type="search"
           value={query}
