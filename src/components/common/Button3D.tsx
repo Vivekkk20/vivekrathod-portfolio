@@ -27,24 +27,24 @@ export const Button3D: React.FC<Button3DProps> = ({
   ...props
 }) => {
   const sizeClasses = {
-    sm: 'text-xs px-3.5 py-1.5 rounded-lg gap-1.5',
-    md: 'text-sm px-5 py-2.5 rounded-xl gap-2 font-medium',
-    lg: 'text-base px-6 py-3 rounded-xl gap-2.5 font-semibold',
+    sm: 'text-xs px-3.5 py-2 rounded-[7px] gap-1.5 font-semibold',
+    md: 'text-sm px-5 py-2.5 rounded-[7px] gap-2 font-semibold',
+    lg: 'text-sm sm:text-base px-6 py-3 rounded-[7px] gap-2.5 font-bold',
   };
 
   const variantClasses = {
     primary:
-      'bg-gradient-to-b from-[#0066FF] to-[#0052cc] text-white border-b-[4px] border-[#003d99] shadow-[0_6px_20px_rgba(0,102,255,0.25)] hover:shadow-[0_10px_25px_rgba(0,102,255,0.38)] hover:-translate-y-0.5 active:translate-y-1 active:border-b-[2px] active:shadow-[0_2px_8px_rgba(0,102,255,0.2)]',
+      'bg-[var(--ink)] text-[var(--paper)] border border-[var(--ink)] shadow-none hover:-translate-y-0.5 hover:shadow-[0_8px_16px_rgba(6,30,36,0.16)] active:translate-y-0',
     secondary:
-      'bg-white text-navy border border-border border-b-[4px] border-b-[#CBD5E1] shadow-[0_4px_14px_rgba(15,23,42,0.04)] hover:bg-surface-50 hover:border-b-[#94A3B8] hover:-translate-y-0.5 active:translate-y-1 active:border-b-[2px] active:shadow-sm',
+      'bg-transparent text-[var(--ink)] border border-[var(--rule)] shadow-none hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] hover:shadow-[0_6px_14px_rgba(6,30,36,0.08)] active:translate-y-0',
     outline:
-      'bg-transparent text-navy hover:text-blue-electric border-2 border-border hover:border-blue-electric/40 hover:bg-blue-50/40 hover:-translate-y-0.5 active:translate-y-0.5 shadow-sm',
+      'bg-transparent text-[var(--ink)] border border-[var(--rule)] hover:text-[var(--accent)] hover:border-[var(--accent)] hover:-translate-y-0.5 active:translate-y-0',
     icon:
-      'p-2.5 rounded-xl bg-white border border-border border-b-[3px] border-b-[#CBD5E1] text-navy hover:text-blue-electric hover:border-b-blue-electric/40 hover:-translate-y-0.5 active:translate-y-0.5 active:border-b-[1px] shadow-sm flex items-center justify-center',
+      'p-2.5 rounded-full bg-transparent border border-[var(--rule)] text-[var(--ink)] hover:text-[var(--accent)] hover:border-[var(--accent)] hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center',
     floating:
-      'fixed z-40 bg-white/95 backdrop-blur-md text-navy border border-border shadow-[0_12px_30px_rgba(15,23,42,0.12)] hover:shadow-[0_16px_36px_rgba(0,102,255,0.2)] hover:text-blue-electric hover:-translate-y-1 active:translate-y-0 rounded-full p-3.5 transition-all',
+      'fixed z-40 bg-[var(--paper)] text-[var(--ink)] border border-[var(--rule)] shadow-[0_5px_22px_rgba(0,0,0,0.12)] hover:text-[var(--accent)] hover:-translate-y-1 active:translate-y-0 rounded-full p-3.5 transition-all',
     project:
-      'bg-surface-100 text-navy hover:text-white hover:bg-blue-electric border border-border border-b-[3px] border-b-[#CBD5E1] hover:border-b-[#0047b3] hover:-translate-y-0.5 active:translate-y-0.5 shadow-sm font-medium',
+      'bg-[var(--surface-soft)] text-[var(--ink)] hover:text-[var(--paper)] hover:bg-[var(--ink)] border border-[var(--rule)] hover:border-[var(--ink)] hover:-translate-y-0.5 active:translate-y-0 font-semibold',
   };
 
   const baseClasses =
