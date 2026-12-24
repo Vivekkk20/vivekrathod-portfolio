@@ -193,14 +193,7 @@ export const IntroBoot: React.FC = () => {
   const meterBarRef = useRef<HTMLSpanElement>(null);
   const meterOutRef = useRef<HTMLOutputElement>(null);
   const msgRefs = useRef<(HTMLDivElement | null)[]>([]);
-
-  const frameRef = useRef(0);
-  const guardRef = useRef<number | null>(null);
-  const doneTimerRef = useRef<number | null>(null);
-  const fadeAnimRef = useRef<Animation | null>(null);
-  const flyElRef = useRef<Element | null>(null);
-  const startedOnceRef = useRef(false);
-  const openRef = useRef(false);
+  const checkedRef = useRef(false);
 
   const setInert = useCallback((inert: boolean) => {
     const header = document.querySelector('header.st-bar') as (HTMLElement & { inert?: boolean }) | null;
@@ -211,218 +204,21 @@ export const IntroBoot: React.FC = () => {
     if (footer) footer.inert = inert;
   }, []);
 
-  const closeBoot = useCallback(() => {
-    cancelAnimationFrame(frameRef.current);
-    if (guardRef.current !== null) window.clearTimeout(guardRef.current);
-    if (doneTimerRef.current !== null) window.clearTimeout(doneTimerRef.current);
-    guardRef.current = null;
-    doneTimerRef.current = null;
-    fadeAnimRef.current?.cancel();
-    fadeAnimRef.current = null;
-    flyElRef.current?.remove();
-    flyElRef.current = null;
-
-    if (canvasRef.current) canvasRef.current.style.visibility = '';
-    const mark = document.querySelector('[data-vr-logo]') as HTMLElement | null;
-    if (mark) mark.style.visibility = '';
-
-    document.documentElement.style.overflow = '';
-    setInert(false);
-    openRef.current = false;
+  const dismiss = useCallback(() => {
     setVisible(false);
-    setIntroOpen(false);
-  }, [setInert, setIntroOpen]);
+  }, []);
 
-  const startIntro = useCallback(() => {
-    closeBoot();
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    openRef.current = true;
-    setVisible(true);
-    setIntroOpen(true);
-    document.documentElement.style.overflow = 'hidden';
-    setInert(true);
-
-    // Wait one tick so refs mount cleanly
-    window.requestAnimationFrame(() => {
-      const badge = canvasRef.current;
-      const bootEl = bootRef.current;
-      if (!badge || !bootEl) {
-        closeBoot();
-        return;
-      }
-
-      let pen: CanvasRenderingContext2D | null = null;
-      let logoPath: Path2D | null = null;
-      try {
-        pen = badge.getContext('2d');
-        logoPath = new Path2D(LOGO_SVG_PATH);
-      } catch {
-        closeBoot();
-        return;
-      }
-      if (!pen || !logoPath) {
-        closeBoot();
-        return;
-      }
-
-      const startTime = performance.now();
-
-      const land = () => {
-        if (reduced) {
-          closeBoot();
-          return;
-        }
-        const mark = document.querySelector('[data-vr-logo]') as SVGElement | null;
-        if (!mark) {
-          closeBoot();
-          return;
-        }
-        const a = badge.getBoundingClientRect();
-        const b = mark.getBoundingClientRect();
-        const w = a.height;
-        if (!w || !b.width) {
-          closeBoot();
-          return;
-        }
-
-        const fly = mark.cloneNode(true) as SVGElement;
-        fly.setAttribute('class', 'st-flight');
-        Object.assign(fly.style, {
-          left: `${a.left + (a.width - w) / 2}px`,
-          top: `${a.top}px`,
-          width: `${w}px`,
-          height: `${w}px`,
-        });
-        document.body.appendChild(fly);
-        flyElRef.current = fly;
-
-        badge.style.visibility = 'hidden';
-        mark.style.visibility = 'hidden';
-
-        const end = `translate(${b.left - a.left - (a.width - w) / 2}px,${b.top - a.top}px) scale(${
-          b.width / w
-        })`;
-        fly.animate(
-          [
-            { transform: 'none', color: MINT },
-            { transform: end, color: getComputedStyle(mark).color },
-          ],
-          { duration: FLIGHT_MS, easing: 'cubic-bezier(.62,0,.22,1)', fill: 'forwards' }
-        );
-        fadeAnimRef.current = bootEl.animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: 710,
-          delay: 96,
-          fill: 'forwards',
-        });
-        doneTimerRef.current = window.setTimeout(closeBoot, FLIGHT_MS);
-      };
-
-      const tick = (now: number) => {
-        if (!openRef.current) return;
-        const t = reduced ? TOTAL_INTRO_MS : Math.max(0, Math.min(TOTAL_INTRO_MS, now - startTime));
-        const v = t / TOTAL_INTRO_MS;
-
-        paint(pen!, t * 0.665, logoPath!);
-
-        if (titleRef.current) {
-          if (t < 1800) {
-            const word = 'Vivek Rathod';
-            const coded = Array.from(word, (ch, i) =>
-              i < (t - 200) / 80 || ch === ' '
-                ? ch
-                : '0123456789ABCDEF'[(i * 13 + Math.floor(t / 65)) % 16]
-            ).join('');
-            titleRef.current.innerHTML = `${coded.slice(0, 5)} <i>${coded.slice(6)}</i>`;
-          } else if (titleRef.current.textContent !== 'Vivek Rathod') {
-            titleRef.current.innerHTML = 'Vivek <i>Rathod</i>';
-          }
-        }
-
-        if (t < 2700) {
-          pen!.save();
-          const phi = t * 0.000765;
-          const spots: [number, number][] = [];
-          for (let j = 0; j < 9; j++) {
-            const angle = phi + j * 1.65;
-            const h = 0.63 * Math.sin(j * 2.75);
-            const x = Math.cos(angle) * Math.sqrt(1 - h * h);
-            const z = Math.sin(angle);
-            if (z < 0) continue;
-            spots.push([(x * 0.94 - h * 0.342) * 131, (x * 0.342 + h * 0.94) * 131]);
-          }
-          pen!.globalAlpha = smooth(t / 890) * (1 - smooth((t - 1940) / 680));
-          pen!.lineWidth = 1;
-          pen!.fillStyle = '#ebffd0';
-          pen!.strokeStyle = '#c1ffcf99';
-          for (const [x, y] of spots) {
-            pen!.beginPath();
-            pen!.arc(x, y, 2.6, 0, tau);
-            pen!.fill();
-            for (const [u, w] of spots) {
-              if (u > x && Math.hypot(x - u, y - w) < 140) {
-                pen!.beginPath();
-                pen!.moveTo(x, y);
-                pen!.quadraticCurveTo((x + u) * 0.56, (y + w) * 0.56, u, w);
-                pen!.stroke();
-              }
-            }
-          }
-          pen!.restore();
-        }
-
-        if (t > 4970 && t < 6150) {
-          const h = -174 + (348 * (t - 4970)) / 1180;
-          pen!.save();
-          pen!.beginPath();
-          pen!.rect(-116, h, 232, 1);
-          pen!.shadowBlur = 17;
-          pen!.shadowColor = MINT;
-          pen!.globalAlpha = 0.63;
-          pen!.fillStyle = MINT;
-          pen!.fill();
-          pen!.restore();
-        }
-
-        if (meterBarRef.current) {
-          meterBarRef.current.style.transform = `scaleX(${v})`;
-        }
-        if (meterOutRef.current) {
-          meterOutRef.current.textContent = `${Math.floor(100 * v)}%`;
-        }
-
-        INTRO_LABELS.forEach((label, i) => {
-          const row = msgRefs.current[i];
-          if (!row) return;
-          const n = Math.max(0, Math.floor((t - INTRO_STARTS[i]) / 37) + 1);
-          row.textContent = label.slice(0, n);
-          row.className = n > 0 && n < label.length ? 'st-typing' : '';
-        });
-
-        if (t < TOTAL_INTRO_MS) {
-          frameRef.current = requestAnimationFrame(tick);
-        } else if (reduced) {
-          doneTimerRef.current = window.setTimeout(closeBoot, 1650);
-        } else {
-          land();
-        }
-      };
-
-      guardRef.current = window.setTimeout(closeBoot, GUARD_MS);
-      tick(startTime);
-    });
-  }, [closeBoot, setInert, setIntroOpen]);
-
-  // Auto-play ONLY on first homepage entry per session (no hash, no reduced motion, not back nav)
+  // Effect 1: Decide once on initial mount whether to show the intro this session
   useEffect(() => {
-    if (startedOnceRef.current) return;
-    startedOnceRef.current = true;
+    if (checkedRef.current) return;
+    checkedRef.current = true;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const navEntry = performance.getEntriesByType?.('navigation')?.[0] as
       | PerformanceNavigationTiming
       | undefined;
     const isBackForward = navEntry?.type === 'back_forward';
+
     if (reduced || location.pathname !== '/' || location.hash || isBackForward) {
       return;
     }
@@ -430,29 +226,230 @@ export const IntroBoot: React.FC = () => {
     let seen = false;
     try {
       seen = sessionStorage.getItem('vr-seen') === '1';
-      sessionStorage.setItem('vr-seen', '1');
+      if (!seen) {
+        sessionStorage.setItem('vr-seen', '1');
+      }
     } catch {
-      // Storage unavailable; avoid looping
       seen = true;
     }
-    if (!seen) {
-      startIntro();
-    }
-  }, [location.pathname, location.hash, startIntro]);
 
-  // Escape key closes intro
+    if (!seen) {
+      setVisible(true);
+    }
+  }, [location.pathname, location.hash]);
+
+  // Effect 2: Run animation ONLY AFTER <div className="st-boot"> & <canvas> are committed in DOM
   useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && openRef.current) {
-        closeBoot();
+    if (!visible) return;
+
+    const bootEl = bootRef.current;
+    const badge = canvasRef.current;
+    if (!bootEl || !badge) {
+      setVisible(false);
+      return;
+    }
+
+    let pen: CanvasRenderingContext2D | null = null;
+    let logoPath: Path2D | null = null;
+    try {
+      pen = badge.getContext('2d');
+      logoPath = new Path2D(LOGO_SVG_PATH);
+    } catch {
+      setVisible(false);
+      return;
+    }
+    if (!pen || !logoPath) {
+      setVisible(false);
+      return;
+    }
+
+    let active = true;
+    let frame = 0;
+    let doneTimer: number | null = null;
+    let fadeAnim: Animation | null = null;
+    let flyEl: Element | null = null;
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.documentElement.style.overflow = 'hidden';
+    setInert(true);
+    setIntroOpen(true);
+
+    const finish = () => {
+      if (!active) return;
+      active = false;
+      setVisible(false);
+    };
+
+    const land = () => {
+      if (!active) return;
+      if (reduced) {
+        finish();
+        return;
+      }
+      const mark = document.querySelector('[data-vr-logo]') as SVGElement | null;
+      if (!mark) {
+        finish();
+        return;
+      }
+      const a = badge.getBoundingClientRect();
+      const b = mark.getBoundingClientRect();
+      const w = a.height;
+      if (!w || !b.width) {
+        finish();
+        return;
+      }
+
+      const fly = mark.cloneNode(true) as SVGElement;
+      fly.setAttribute('class', 'st-flight');
+      Object.assign(fly.style, {
+        left: `${a.left + (a.width - w) / 2}px`,
+        top: `${a.top}px`,
+        width: `${w}px`,
+        height: `${w}px`,
+      });
+      document.body.appendChild(fly);
+      flyEl = fly;
+
+      badge.style.visibility = 'hidden';
+      mark.style.visibility = 'hidden';
+
+      const end = `translate(${b.left - a.left - (a.width - w) / 2}px,${b.top - a.top}px) scale(${
+        b.width / w
+      })`;
+      fly.animate(
+        [
+          { transform: 'none', color: MINT },
+          { transform: end, color: getComputedStyle(mark).color },
+        ],
+        { duration: FLIGHT_MS, easing: 'cubic-bezier(.62,0,.22,1)', fill: 'forwards' }
+      );
+      fadeAnim = bootEl.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 710,
+        delay: 96,
+        fill: 'forwards',
+      });
+      doneTimer = window.setTimeout(finish, FLIGHT_MS);
+    };
+
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      if (!active) return;
+      const t = reduced ? TOTAL_INTRO_MS : Math.max(0, Math.min(TOTAL_INTRO_MS, now - startTime));
+      const v = t / TOTAL_INTRO_MS;
+
+      paint(pen!, t * 0.665, logoPath!);
+
+      if (titleRef.current) {
+        if (t < 1800) {
+          const word = 'Vivek Rathod';
+          const coded = Array.from(word, (ch, i) =>
+            i < (t - 200) / 80 || ch === ' '
+              ? ch
+              : '0123456789ABCDEF'[(i * 13 + Math.floor(t / 65)) % 16]
+          ).join('');
+          titleRef.current.innerHTML = `${coded.slice(0, 5)} <i>${coded.slice(6)}</i>`;
+        } else if (titleRef.current.textContent !== 'Vivek Rathod') {
+          titleRef.current.innerHTML = 'Vivek <i>Rathod</i>';
+        }
+      }
+
+      if (t < 2700) {
+        pen!.save();
+        const phi = t * 0.000765;
+        const spots: [number, number][] = [];
+        for (let j = 0; j < 9; j++) {
+          const angle = phi + j * 1.65;
+          const h = 0.63 * Math.sin(j * 2.75);
+          const x = Math.cos(angle) * Math.sqrt(1 - h * h);
+          const z = Math.sin(angle);
+          if (z < 0) continue;
+          spots.push([(x * 0.94 - h * 0.342) * 131, (x * 0.342 + h * 0.94) * 131]);
+        }
+        pen!.globalAlpha = smooth(t / 890) * (1 - smooth((t - 1940) / 680));
+        pen!.lineWidth = 1;
+        pen!.fillStyle = '#ebffd0';
+        pen!.strokeStyle = '#c1ffcf99';
+        for (const [x, y] of spots) {
+          pen!.beginPath();
+          pen!.arc(x, y, 2.6, 0, tau);
+          pen!.fill();
+          for (const [u, w] of spots) {
+            if (u > x && Math.hypot(x - u, y - w) < 140) {
+              pen!.beginPath();
+              pen!.moveTo(x, y);
+              pen!.quadraticCurveTo((x + u) * 0.56, (y + w) * 0.56, u, w);
+              pen!.stroke();
+            }
+          }
+        }
+        pen!.restore();
+      }
+
+      if (t > 4970 && t < 6150) {
+        const h = -174 + (348 * (t - 4970)) / 1180;
+        pen!.save();
+        pen!.beginPath();
+        pen!.rect(-116, h, 232, 1);
+        pen!.shadowBlur = 17;
+        pen!.shadowColor = MINT;
+        pen!.globalAlpha = 0.63;
+        pen!.fillStyle = MINT;
+        pen!.fill();
+        pen!.restore();
+      }
+
+      if (meterBarRef.current) {
+        meterBarRef.current.style.transform = `scaleX(${v})`;
+      }
+      if (meterOutRef.current) {
+        meterOutRef.current.textContent = `${Math.floor(100 * v)}%`;
+      }
+
+      INTRO_LABELS.forEach((label, i) => {
+        const row = msgRefs.current[i];
+        if (!row) return;
+        const n = Math.max(0, Math.floor((t - INTRO_STARTS[i]) / 37) + 1);
+        row.textContent = label.slice(0, n);
+        row.className = n > 0 && n < label.length ? 'st-typing' : '';
+      });
+
+      if (t < TOTAL_INTRO_MS) {
+        frame = requestAnimationFrame(tick);
+      } else if (reduced) {
+        doneTimer = window.setTimeout(finish, 1650);
+      } else {
+        land();
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [closeBoot]);
 
-  // Cleanup on unmount
-  useEffect(() => closeBoot, [closeBoot]);
+    const guardTimer = window.setTimeout(finish, GUARD_MS);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') finish();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    tick(startTime);
+
+    return () => {
+      active = false;
+      cancelAnimationFrame(frame);
+      window.clearTimeout(guardTimer);
+      if (doneTimer !== null) window.clearTimeout(doneTimer);
+      fadeAnim?.cancel();
+      flyEl?.remove();
+      window.removeEventListener('keydown', onKeyDown);
+
+      if (badge) badge.style.visibility = '';
+      const mark = document.querySelector('[data-vr-logo]') as HTMLElement | null;
+      if (mark) mark.style.visibility = '';
+
+      document.documentElement.style.overflow = '';
+      setInert(false);
+      setIntroOpen(false);
+    };
+  }, [visible, setInert, setIntroOpen]);
 
   if (!visible) return null;
 
@@ -490,7 +487,7 @@ export const IntroBoot: React.FC = () => {
           ))}
         </div>
       </div>
-      <button type="button" className="st-boot-skip" onClick={closeBoot}>
+      <button type="button" className="st-boot-skip" onClick={dismiss}>
         Skip ↗
       </button>
     </div>
