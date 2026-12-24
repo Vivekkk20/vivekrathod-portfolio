@@ -385,19 +385,40 @@ body {
   margin-top: 26px;
 }
 
-/* ── PRESERVED Original Portrait Frame (ALWAYS white mat + blue corners) ── */
+/* ── Theme-Aware Sage + Tide Portrait Frame (Photograph 100% Untouched) ── */
 .st-id.hero-portrait-frame {
   position: relative;
   isolation: isolate;
   width: 100%;
   margin: 0;
-  background: #f8fafd !important;
-  color: #0b192c !important;
+  --frame-bg: #e3ebdd;
+  --frame-ink: #092f29;
+  --frame-accent: #11745b;
+  --frame-border: rgba(17, 116, 91, 0.35);
+  --frame-rule: rgba(17, 116, 91, 0.38);
+  --frame-offset: rgba(17, 116, 91, 0.32);
+  --frame-photo-border: rgba(9, 47, 41, 0.22);
+  --frame-shadow: 0 24px 48px -14px rgba(9, 47, 41, 0.18), 0 6px 16px -4px rgba(17, 116, 91, 0.12);
+  background: var(--frame-bg);
+  color: var(--frame-ink);
   padding: 16px;
-  border: 1px solid #0b192cd9;
+  border: 1px solid var(--frame-border);
   border-radius: 3px;
-  box-shadow: 0 24px 48px -14px #0b192c2e, 0 6px 16px -4px #0066ff14;
+  box-shadow: var(--frame-shadow);
   transform: perspective(1200px) translateZ(8px);
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.night .st-id.hero-portrait-frame,
+html.night .st-id.hero-portrait-frame {
+  --frame-bg: #103a34;
+  --frame-ink: #eff2e6;
+  --frame-accent: #a6f0c2;
+  --frame-border: rgba(166, 240, 194, 0.32);
+  --frame-rule: rgba(166, 240, 194, 0.36);
+  --frame-offset: rgba(166, 240, 194, 0.28);
+  --frame-photo-border: rgba(239, 242, 230, 0.22);
+  --frame-shadow: 0 24px 48px -14px rgba(0, 0, 0, 0.45), 0 6px 20px -4px rgba(166, 240, 194, 0.14);
 }
 
 .st-id.hero-portrait-frame::before {
@@ -405,9 +426,10 @@ body {
   position: absolute;
   inset: 14px -7px -7px 12px;
   z-index: -2;
-  border-right: 1px solid #65758877;
-  border-bottom: 1px solid #65758877;
+  border-right: 1px solid var(--frame-offset);
+  border-bottom: 1px solid var(--frame-offset);
   border-radius: 3px;
+  transition: border-color 0.25s ease;
 }
 
 .st-id.hero-portrait-frame picture {
@@ -420,10 +442,11 @@ body {
   aspect-ratio: 5 / 6;
   object-fit: cover;
   object-position: 50% 0;
-  border: 1px solid #0b192c40;
+  border: 1px solid var(--frame-photo-border);
   background: #f7faff;
   filter: none !important;
   transform: none !important;
+  transition: border-color 0.25s ease;
 }
 
 .st-id.hero-portrait-frame figcaption {
@@ -435,7 +458,8 @@ body {
   height: 27px;
   padding-bottom: 9px;
   white-space: nowrap;
-  color: #0b192c !important;
+  color: var(--frame-ink);
+  transition: color 0.25s ease;
 }
 
 .st-id.hero-portrait-frame figcaption:last-child {
@@ -445,37 +469,41 @@ body {
 
 .st-id.hero-portrait-frame figcaption:first-of-type::before {
   content: '';
-  background: #06f;
+  background: var(--frame-accent);
   width: 6px;
   height: 6px;
   flex-shrink: 0;
+  transition: background-color 0.25s ease;
 }
 
 .st-id.hero-portrait-frame figcaption:first-of-type::after {
   content: '';
-  background: #06f;
+  background: var(--frame-accent);
   width: 20px;
   height: 1px;
   margin-left: auto;
   flex-shrink: 0;
+  transition: background-color 0.25s ease;
 }
 
 .st-id.hero-portrait-frame figcaption:last-child::after {
   content: '';
   width: 4px;
   height: 4px;
-  border: 1px solid #06f;
+  border: 1px solid var(--frame-accent);
   margin-left: auto;
   flex-shrink: 0;
+  transition: border-color 0.25s ease;
 }
 
 .st-id.hero-portrait-frame figcaption:last-child::before {
   content: '';
   position: absolute;
   right: 29px;
-  background: #aab0b7;
+  background: var(--frame-rule);
   width: 24px;
   height: 1px;
+  transition: background-color 0.25s ease;
 }
 
 .st-corner {
@@ -484,15 +512,16 @@ body {
   height: 14px;
   top: -5px;
   left: -5px;
-  border: solid #0b192c;
+  border: solid var(--frame-accent);
   border-width: 2px 0 0 2px;
+  transition: border-color 0.25s ease;
 }
 
 .st-tr {
   left: auto;
   right: -5px;
   transform: rotate(90deg);
-  border-color: #06f;
+  border-color: var(--frame-accent);
 }
 
 .st-br {
@@ -501,14 +530,14 @@ body {
   top: auto;
   bottom: -5px;
   transform: rotate(180deg);
-  border-color: #0b192c;
+  border-color: var(--frame-accent);
 }
 
 .st-bl {
   top: auto;
   bottom: -5px;
   transform: rotate(-90deg);
-  border-color: #06f;
+  border-color: var(--frame-accent);
 }
 
 /* ── Dark Tide Band ──────────────────────────────────────────────────────── */
