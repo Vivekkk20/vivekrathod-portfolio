@@ -5,8 +5,6 @@ interface ThemeIntroContextValue {
   toggleTheme: () => void;
   introOpen: boolean;
   setIntroOpen: (open: boolean) => void;
-  replayCount: number;
-  replayIntro: () => void;
 }
 
 const ThemeIntroContext = createContext<ThemeIntroContextValue | null>(null);
@@ -14,7 +12,6 @@ const ThemeIntroContext = createContext<ThemeIntroContextValue | null>(null);
 export const ThemeIntroProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isNight, setIsNight] = useState(false);
   const [introOpen, setIntroOpen] = useState(false);
-  const [replayCount, setReplayCount] = useState(0);
 
   // Hydrate persisted theme preference after mount to keep SSR/prerender HTML consistent
   useEffect(() => {
@@ -47,14 +44,8 @@ export const ThemeIntroProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     });
   }, []);
 
-  const replayIntro = useCallback(() => {
-    setReplayCount((c) => c + 1);
-  }, []);
-
   return (
-    <ThemeIntroContext.Provider
-      value={{ isNight, toggleTheme, introOpen, setIntroOpen, replayCount, replayIntro }}
-    >
+    <ThemeIntroContext.Provider value={{ isNight, toggleTheme, introOpen, setIntroOpen }}>
       {children}
     </ThemeIntroContext.Provider>
   );

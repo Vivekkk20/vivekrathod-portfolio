@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { HeroPortrait3D } from '../components/hero/HeroPortrait3D';
 import { WaveCanvas } from '../components/common/WaveCanvas';
 import { ProjectArtwork } from '../components/projects/ProjectArtwork';
-import { useThemeIntro } from '../context/ThemeIntroContext';
 import {
   PERSONAL_INFO,
   PROJECTS_DATA,
@@ -17,14 +16,18 @@ const CertificateModal = React.lazy(() =>
 );
 
 const SKILL_LOGOS: { name: string; file: string }[] = [
+  // Row 1
   { name: 'Python', file: 'python.svg' },
   { name: 'Linux', file: 'linux.svg' },
   { name: 'Windows', file: 'windows11.svg' },
-  { name: 'Flask', file: 'flask.svg' },
   { name: 'C', file: 'c.svg' },
   { name: 'JavaScript', file: 'javascript.svg' },
-  { name: 'SQLite', file: 'sqlite.svg' },
+  // Row 2
   { name: 'HTML', file: 'html5.svg' },
+  { name: 'Nmap', file: 'nmap.png' },
+  { name: 'Wireshark', file: 'wireshark.png' },
+  { name: 'Windows Server', file: 'windows-server.svg' },
+  { name: 'Burp Suite', file: 'burpsuite.svg' },
 ];
 
 const FEATURED_CERT_THUMBNAILS: Record<string, string> = {
@@ -36,7 +39,6 @@ const FEATURED_CERT_THUMBNAILS: Record<string, string> = {
 };
 
 export const HomePage: React.FC = () => {
-  const { replayIntro } = useThemeIntro();
   const [projectIndex, setProjectIndex] = useState(0);
   const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -149,10 +151,6 @@ export const HomePage: React.FC = () => {
             </a>
             <span>{PERSONAL_INFO.location}</span>
           </div>
-
-          <button type="button" className="st-intro-replay st-replay" onClick={replayIntro}>
-            ▷ Replay intro
-          </button>
         </div>
 
         <HeroPortrait3D />
@@ -317,13 +315,15 @@ export const HomePage: React.FC = () => {
         <div className="st-skills-logos">
           {SKILL_LOGOS.map((skill) => (
             <div key={skill.name} className="st-tool">
-              <img
-                src={`/images/skills/${skill.file}`}
-                alt=""
-                width={64}
-                height={64}
-                loading="lazy"
-              />
+              <div className="st-tool-icon">
+                <img
+                  src={`/images/skills/${skill.file}`}
+                  alt={`${skill.name} logo`}
+                  width={42}
+                  height={42}
+                  loading="lazy"
+                />
+              </div>
               <span>{skill.name}</span>
             </div>
           ))}

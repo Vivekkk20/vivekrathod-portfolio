@@ -385,18 +385,6 @@ body {
   margin-top: 26px;
 }
 
-.st-intro-replay {
-  font-size: 12px;
-  color: var(--accent);
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  margin-top: 16px;
-  background: none;
-  border: 0;
-  padding: 0;
-}
-
 /* ── PRESERVED Original Portrait Frame (ALWAYS white mat + blue corners) ── */
 .st-id.hero-portrait-frame {
   position: relative;
@@ -632,33 +620,49 @@ body {
 /* ── Expertise Logos & Accordions ────────────────────────────────────────── */
 .st-skills-logos {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 10px;
-  margin: 34px auto 20px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: 38px auto 24px;
 }
 
 .st-tool {
   display: grid;
   justify-items: center;
-  gap: 13px;
+  gap: 12px;
   font-size: 13px;
+  text-align: center;
   align-content: start;
+  min-width: 0;
 }
 
-.st-tool img {
-  height: 64px;
-  width: 64px;
-  object-fit: contain;
+.st-tool-icon {
+  height: 68px;
+  width: 68px;
+  display: grid;
+  place-items: center;
   padding: 12px;
   background: #fafbf5;
   border-radius: 18px;
-  transition: transform 0.32s, box-shadow 0.32s;
   border: 1px solid #143c2b1c;
+  transition: transform 0.32s, box-shadow 0.32s;
 }
 
-.st-tool:hover img {
+.st-tool-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.st-tool:hover .st-tool-icon {
   transform: translateY(-6px) rotate(-5deg);
   box-shadow: 0 8px 16px #0b362918;
+}
+
+.st-tool span {
+  line-height: 1.3;
+  overflow-wrap: break-word;
+  max-width: 100%;
 }
 
 .st-list {
@@ -958,18 +962,24 @@ body {
   padding-top: 26px;
 }
 
-.st-footer-bottom a,
-.st-replay {
+.st-footer-bottom a {
   background: none;
   border: 0;
   color: inherit;
   font: inherit;
   padding: 0;
+  text-decoration: none;
 }
 
-.st-footer-bottom a:hover,
-.st-replay:hover {
+.st-footer-bottom a:hover {
   color: var(--mint);
+}
+
+.st-footer-copy {
+  font: 11px/1.45 'Courier New', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #c6d8cf;
 }
 
 /* ── Scroll Progress & Back to Top ───────────────────────────────────────── */
@@ -1461,6 +1471,51 @@ body.night .hover\:bg-blue-600:hover {
   border-color: var(--rule) !important;
 }
 
+.text-blue-500,
+.text-blue-600,
+.text-blue-700,
+.text-blue-800,
+.text-cyan-accent,
+.text-cyan-600 {
+  color: var(--accent) !important;
+}
+
+.bg-blue-100,
+.bg-cyan-50,
+.bg-cyan-100 {
+  background-color: var(--surface-soft) !important;
+}
+
+.from-blue-electric,
+.from-blue-600,
+.from-blue-500 {
+  --tw-gradient-from: var(--ink) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: color-mix(in srgb, var(--ink) 0%, transparent) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+.to-cyan-500,
+.to-cyan-accent,
+.to-blue-600,
+.to-blue-700 {
+  --tw-gradient-to: var(--accent) var(--tw-gradient-to-position) !important;
+}
+
+.hover\:border-blue-electric\/40:hover,
+.hover\:border-blue-electric\/50:hover,
+.hover\:border-blue-300:hover {
+  border-color: var(--accent) !important;
+}
+
+.hover\:text-blue-electric:hover,
+.hover\:text-blue-700:hover {
+  color: var(--accent) !important;
+}
+
+.focus-visible\:ring-blue-electric:focus-visible {
+  --tw-ring-color: #de9537 !important;
+}
+
 .btn-3d-primary {
   background: var(--ink) !important;
   color: var(--paper) !important;
@@ -1695,16 +1750,18 @@ body.night select {
     margin-left: 0;
   }
   .st-skills-logos {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px 4px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px 8px;
   }
   .st-tool {
     font-size: 11px;
-    gap: 6px;
+    gap: 8px;
   }
-  .st-tool img {
+  .st-tool-icon {
     width: 56px;
     height: 56px;
+    padding: 10px;
+    border-radius: 15px;
   }
   .st-cred,
   .st-cred:nth-child(n + 4) {
@@ -1774,6 +1831,20 @@ body.night select {
   }
   .st-meter {
     margin-top: 7px;
+  }
+}
+
+@media (max-width: 520px) {
+  .st-skills-logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+  .st-tool-icon {
+    width: 60px;
+    height: 60px;
+  }
+  .st-tool {
+    font-size: 12px;
   }
 }
 

@@ -1,11 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { PERSONAL_INFO } from '../../data/portfolioData';
-import { useThemeIntro } from '../../context/ThemeIntroContext';
 import { WaveCanvas } from './WaveCanvas';
 
 export const Footer: React.FC = () => {
-  const { replayIntro } = useThemeIntro();
+  const currentYear = new Date().getFullYear();
 
   const handleBackHomeTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -61,9 +60,7 @@ export const Footer: React.FC = () => {
           <Link to="/" onClick={handleBackHomeTop}>
             {PERSONAL_INFO.name} ↑
           </Link>
-          <button type="button" className="st-replay" onClick={replayIntro}>
-            ▷ Replay intro
-          </button>
+          <span className="st-footer-copy">&copy; {currentYear} {PERSONAL_INFO.name}</span>
         </div>
       </div>
     </footer>

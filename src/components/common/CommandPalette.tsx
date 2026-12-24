@@ -6,7 +6,6 @@ import {
   SKILL_CATEGORIES,
   PERSONAL_INFO,
 } from '../../data/portfolioData';
-import { useThemeIntro } from '../../context/ThemeIntroContext';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -27,7 +26,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
-  const { replayIntro } = useThemeIntro();
 
   useEffect(() => {
     if (isOpen) {
@@ -192,17 +190,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
             ))
           )}
         </nav>
-
-        <button
-          type="button"
-          className="st-link st-replay"
-          onClick={() => {
-            onClose();
-            replayIntro();
-          }}
-        >
-          ▷ Replay intro
-        </button>
       </div>
     </div>
   );

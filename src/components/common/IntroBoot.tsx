@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { useLocation, useNavigationType } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { useThemeIntro } from '../../context/ThemeIntroContext';
 import { WaveCanvas } from './WaveCanvas';
 
@@ -183,9 +183,8 @@ function paint(g: CanvasRenderingContext2D, t: number, logoPath: Path2D) {
 }
 
 export const IntroBoot: React.FC = () => {
-  const { setIntroOpen, replayCount } = useThemeIntro();
+  const { setIntroOpen } = useThemeIntro();
   const location = useLocation();
-  const navType = useNavigationType();
 
   const [visible, setVisible] = useState(false);
   const bootRef = useRef<HTMLDivElement>(null);
@@ -201,7 +200,6 @@ export const IntroBoot: React.FC = () => {
   const fadeAnimRef = useRef<Animation | null>(null);
   const flyElRef = useRef<Element | null>(null);
   const startedOnceRef = useRef(false);
-  const lastReplayRef = useRef(0);
   const openRef = useRef(false);
 
   const setInert = useCallback((inert: boolean) => {
@@ -421,7 +419,11 @@ export const IntroBoot: React.FC = () => {
     startedOnceRef.current = true;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || location.pathname !== '/' || location.hash || navType === 'POP') {
+    const navEntry = performance.getEntriesByType?.('navigation')?.[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    const isBackForward = navEntry?.type === 'back_forward';
+    if (reduced || location.pathname !== '/' || location.hash || isBackForward) {
       return;
     }
 
@@ -436,15 +438,7 @@ export const IntroBoot: React.FC = () => {
     if (!seen) {
       startIntro();
     }
-  }, [location.pathname, location.hash, navType, startIntro]);
-
-  // Manual Replay trigger
-  useEffect(() => {
-    if (replayCount > lastReplayRef.current) {
-      lastReplayRef.current = replayCount;
-      startIntro();
-    }
-  }, [replayCount, startIntro]);
+  }, [location.pathname, location.hash, startIntro]);
 
   // Escape key closes intro
   useEffect(() => {
