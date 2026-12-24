@@ -1,0 +1,81 @@
+# SEO Sentinel — Autonomous Monitoring & Reporting Plan
+
+> **Status:** Planning & Feasibility Assessment Only *(Prepared on Day 15 — December 24, 2026)*  
+> **Scheduled Implementation:** December 31, 2026  
+> **Autonomous Activation:** January 1, 2027  
+> **Target Property:** `https://vivekrathod-portfolio.vercel.app/` (`Vivekkk20/vivekrathod-portfolio`)
+
+## 1. Purpose & Guardrails
+
+**SEO Sentinel** is a planned, zero-cost, read-only monitoring workflow that keeps track of search indexing, technical SEO health, performance, and historical trends for Vivek Rathod's portfolio **without requiring daily manual prompts** or leaving a local computer turned on.
+
+### Hard Boundaries
+- **Monitor, report, and recommend only** — it will **never** automatically edit production source code, redeploy Vercel, submit unchanged IndexNow URLs, or modify external profiles.
+- **Zero paid dependencies** — relies exclusively on free-tier official APIs and GitHub Actions minutes for public repositories.
+- **No policy violations** — zero CAPTCHA bypassing, zero unauthorized scraping, zero artificial traffic, and zero fabricated rankings.
+- **No credentials committed** — all keys/tokens live exclusively in GitHub Actions Secrets (`least privilege`).
+
+---
+
+## 2. Recommended Architecture (Runs While PC Is Off)
+
+Running **SEO Sentinel** via **GitHub Actions** (`schedule` cron + `workflow_dispatch`) inside `Vivekkk20/vivekrathod-portfolio` provides completely serverless, PC-off execution on GitHub-hosted `ubuntu-latest` runners (free for public repositories).
+
+```text
+GitHub Actions Cron (e.g., Daily Technical Health / Weekly Full SEO Digest)
+  ├── 1. Technical & Asset Checks (HTTP 200, canonical, meta, JSON-LD, sitemap, robots, llms.txt, favicon, portrait, broken links)
+  ├── 2. Official Search APIs (GSC Search Analytics, GSC URL Inspection, Bing Webmaster API)
+  ├── 3. Performance Lab Check (Google PageSpeed Insights API — CrUX + Lighthouse JSON)
+  ├── 4. Historical Diff Engine (Compare latest snapshot vs committed JSON baseline in repo or release artifact)
+  └── 5. Reporting & Alerts (Write weekly Markdown digest + open/update GitHub Issue on critical regression or send email/webhook)
+```
+
+---
+
+## 3. Integration Feasibility Matrix
+
+| Integration | API Availability | Auth Requirements | Free-Tier Limits & Quotas | Required Permissions | Runs While PC Is Off? | Limitations / Manual Setup Needed |
+| --- | --- | --- | --- | --- | --- | --- |
+| **GSC Search Analytics API** (`searchconsole.googleapis.com`) | Official & stable (v1/v3) | Google Cloud Service Account JSON key **or** OAuth2 refresh token | 1,200 queries/min per project (plenty for daily/weekly checks); free | Add Service Account email (`...iam.gserviceaccount.com`) as **Restricted** user on GSC property | **Yes** (GitHub Actions) | One-time Google Cloud project creation + enabling Search Console API + adding Service Account in GSC UI. Data has standard 2–3 day reporting lag. |
+| **GSC URL Inspection API** (`urlInspection.index.inspect`) | Official & stable (v1) | Same Service Account JSON key | 2,000 queries/day per site, 600/min; free | **Restricted** or **Full** user on GSC property | **Yes** (GitHub Actions) | Read-only (checks index status, last crawl time, canonical, mobile/rich results). **Cannot** trigger "Request Indexing" via API. |
+| **Bing Webmaster API** (`ssl.bing.com/webmaster/api.svc`) | Official & stable (JSON/REST) | Bing Webmaster API Key (generated in Bing WMT Settings → API Access) | Generous free read quota (tens of thousands/day for verified sites) | Verified owner key scoped to `vivekrathod-portfolio.vercel.app` | **Yes** (GitHub Actions) | One-time API key copy into GitHub Secret (`BING_WEBMASTER_API_KEY`). Mirrors Bing WMT data; cannot fix Bing-side transient live-inspection processor errors. |
+| **Website Availability & Uptime** | Native HTTP `fetch()` | None | Unlimited (keep polling modest, e.g. daily/6h) | None | **Yes** (GitHub Actions) | Checks HTTP status, TTFB, TLS response, redirect chains across all 15 canonical routes. |
+| **Canonical & Meta Validation** | Native HTML parser (Node `cheerio` / regex) | None | Unlimited | None | **Yes** (GitHub Actions) | Verifies exact 1 `<meta name="description">` (≤160 chars on `/`), `<link rel="canonical">`, no stray `noindex`, GSC/Bing verification tags. |
+| **Sitemap, `robots.txt` & `llms.txt` Check** | Native HTTP `fetch()` + XML parser | None | Unlimited | None | **Yes** (GitHub Actions) | Verifies `HTTP 200`, valid XML, `15` expected `<loc>` entries, `Sitemap:` directive in `robots.txt`, non-empty `llms.txt`, and IndexNow key file body. |
+| **Structured Data (`JSON-LD`) Validation** | Native `JSON.parse` + schema invariants | None | Unlimited | None | **Yes** (GitHub Actions) | Validates syntax, `@id` continuity (`#person`), `sameAs` URLs, ISO-8601 `dateModified`, `WebSite`/`Person`/`ProfilePage`/`ItemList`. Note: structural check != Google Rich Results guarantee. |
+| **Broken Link Detection** | Native HTTP `HEAD`/`GET` crawler | None | Unlimited (rate-limit external domains politely) | None | **Yes** (GitHub Actions) | Checks internal links and key external URLs (GitHub, portfolio assets). Some hosts (e.g., LinkedIn `999`) block headless requests — whitelist known anti-bot domains as *skip/warn*. |
+| **Performance Monitoring (PageSpeed Insights API)** | Official Google PSI v5 API | Optional free API key (higher quota) | Free: up to 25,000 queries/day with free key (400/100s) | Google Cloud API key restricted to PSI API | **Yes** (GitHub Actions) | Lab Lighthouse scores vary run-to-run; pair with **manual** Vercel Speed Insights RES field data reviews (Vercel Web Analytics/Speed Insights read API requires Pro or manual dashboard check on Hobby). |
+| **Historical Ranking & Indexing Comparisons** | Local JSON snapshots (`reports/seo-history/`) | None | Free (repo storage; tiny KB/week JSON files) | `contents: write` on repo (or GitHub Actions Artifact) | **Yes** (GitHub Actions) | Compares Day-over-Day / Week-over-Week deltas for clicks, impressions, avg position, indexed URLs, and Lighthouse scores. |
+| **Automated Weekly Reports** | Markdown generator + GitHub Job Summary / committed report | Default `GITHUB_TOKEN` | Free | `contents: write` (if committing) or `issues: write` | **Yes** (GitHub Actions) | Writes clean weekly Markdown table + deltas in `reports/weekly-YYYY-WW.md` and/or posts a single rolling GitHub Issue comment. |
+| **Critical Issue Notifications** | GitHub Issues / email notification (via repo Watch) or optional Slack/Discord webhook | Default `GITHUB_TOKEN` (no extra secret for Issues!) | Free | `issues: write` | **Yes** (GitHub Actions) | Fires only on critical regressions (e.g., route != 200, missing canonical, missing GSC/Bing tag, accidental `noindex`, JSON-LD parse error, drop in indexed pages). Zero spam when healthy. |
+
+---
+
+## 4. AI Search Visibility (ChatGPT, Claude, Gemini) — Honest Feasibility
+
+**Critical Distinction:** **API-generated LLM answers are NOT equivalent to consumer search results.**  
+Calling OpenAI, Anthropic, or Gemini APIs tests model recall or API-side grounding — it does **not** replicate what an unrelated signed-out user sees in `chatgpt.com`, `claude.ai`, or `gemini.google.com/app` (different ranking stacks, UI citation chips, favicons, personalization, and caching).
+
+| Platform | Automated Consumer Search Option? | Free-Tier API Option? | Recommended Approach for Jan 2027 |
+| --- | --- | --- | --- |
+| **ChatGPT Search** (`chatgpt.com`) | **No official public API** matching consumer UI citations. Automated headless browser scraping violates ToS / hits anti-bot. | Paid API only (`gpt-*` with `web_search` tool); no recurring free tier. | Keep **manual monthly/bi-weekly spot checks** (6 fresh temporary chats) triggered by a gentle reminder in the weekly GitHub report. |
+| **Claude Web Search** (`claude.ai`) | **No official public API** matching consumer web UI. Login-walled. | Paid API only (`web_search` tool); no recurring free tier. | Keep **manual monthly/bi-weekly spot checks** (6 fresh incognito chats). Focus upstream effort on external authority & Bing/Google indexation. |
+| **Google Gemini** (`gemini.google.com`) | **No official public API** matching consumer UI link chips. | **Yes — Google AI Studio free tier** exists for Gemini models (with rate limits; Google Search grounding quota varies by model/tier). | Optional low-frequency diagnostic check only — always label output explicitly as **`API (not consumer UI)`**. Keep manual consumer UI spot checks for true link-chip verification. |
+| **Google Organic / AI Mode** | **No free official SERP API**; automated scraping triggers HTTP `429` `/sorry/` reCAPTCHA. | Use **GSC Search Analytics API** for exact-name impressions, clicks, and average position! | Rely on **GSC API** for automated ranking trends (completely ToS-safe and zero CAPTCHA) + occasional manual signed-out Google checks. |
+
+---
+
+## 5. Planned Secret & Configuration Checklist (Create on Dec 31, 2026)
+
+Do **not** create these yet — listed here strictly for Dec 31 readiness:
+1. `GSC_SERVICE_ACCOUNT_JSON` — Minimal Google Cloud Service Account JSON with **Restricted** read-only access on `https://vivekrathod-portfolio.vercel.app/` in Google Search Console.
+2. `BING_WEBMASTER_API_KEY` — Read-only API key from Bing Webmaster Tools (`Settings → API Access`).
+3. `PAGESPEED_API_KEY` *(optional)* — Free Google Cloud API key restricted exclusively to `pagespeedonline.googleapis.com`.
+4. `ALERT_WEBHOOK_URL` *(optional)* — Discord/Slack webhook URL if instant phone alerts are preferred over GitHub Issue email notifications (GitHub Issues work out-of-the-box with zero extra secrets via default `GITHUB_TOKEN`).
+
+---
+
+## 6. Recommended Execution Schedule (Starting Jan 1, 2027)
+
+- **Daily (`09:00 IST`, cron `30 3 * * *`):** Lightweight technical health check (`15` routes, meta description length, canonicals, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, `/favicon.ico`, portrait, verification tags, IndexNow key). Opens a GitHub Issue **only** if a critical failure occurs.
+- **Weekly (Monday `09:30 IST`, cron `0 4 * * 1`):** Full digest combining GSC Search Analytics (`7d` vs prior `7d` + exact-name `"vivek rathod"` query), GSC URL Inspection (5 priority identity pages), Bing Webmaster API stats, PageSpeed Insights scores, broken-link check, and a concise manual checklist reminder for ChatGPT/Claude/Gemini/Vercel Speed Insights.

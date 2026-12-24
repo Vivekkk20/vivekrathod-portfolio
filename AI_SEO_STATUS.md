@@ -431,3 +431,46 @@ Reviewed live [public/llms.txt](file:///d:/projects/portfolio/public/llms.txt) (
 ### B. External Authority & GitHub Section 02 Readiness (`Tasks 10 & 11`)
 - **Reviewed Drafts (No Accounts Created / Nothing Published):** `external-identity-plan.md` & `technical-articles-drafts.md` verified grounded in real repo implementations (`StegoVault`, `NetGuard`, `File Integrity Checker`). Recommended starting pair: **Dev.to (`vivek-rathod`) + Article 1 (`StegoVault`)**.
 - **GitHub Automation:** `4` consecutive daily `schedule` runs succeeded (`Dec 18`–`21`, latest `50770350508`), `7` projects / `24` certs intact at `fca1e5c`. Section 02 still contains `"currently working as a Cybersecurity Intern"` (flagged for optional update upon approval).
+
+
+---
+
+## 17. Day 14 GEO & AI Search Audit (`2026-12-23`)
+
+*(Read-only verification against production commit `9c70d645047df953e87d587b24175c8226ed8278` and GitHub profile `2429e5eee19418f72fd644252bfb180daa5c7f61` — zero source code or deployment changes.)*
+
+### A. Day 13 (`Dec 22`) vs Day 14 (`Dec 23`) AI Platform Matrix
+
+| Platform | Dec 22 (`Day 13`) | Dec 23 (`Day 14`) | Change & Key Observations |
+| --- | --- | --- | --- |
+| **Google Gemini** (`gemini.google.com/app`, temporary chats) | `5 / 6` (`Q1`, `Q3–Q6`) | **`6 / 6` identified** / **`3 / 6` direct portfolio link chips (`Q3`, `Q4`, `Q6`)** | `Q1` & `Q2` both identified `B.Sc. Cyber & Digital Science at SPPU / Nashik` (#4 under Maharashtra students, without link chip today); `Q3` (#1) & `Q4` (#1 + `GitHub`) & `Q6` (#2) cited `vivekrathod-portfolio.vercel.app` directly; `Q5` ranked #1 in education table. |
+| **ChatGPT Search** (`chatgpt.com/?temporary-chat=true&hints=search`) | `3 / 6` id / `1 / 6` (`Q6`, mirror) | **`3 / 6` id** (`Q3 #3`, `Q4 #2`, `Q6 #1`) / **`3 / 6` direct portfolio citations (`+2`!)** | **`Q3`, `Q4`, and `Q6` all directly cite `https://vivekrathod-portfolio.vercel.app/`**; `Q4` links canonical `https://github.com/Vivekkk20` (though inline `GitHub` source chip favicon on `Q4`/`Q6` still renders from `github.itlym.cn`). **Zero SignalHire `"Analyst"` labels and zero unrelated images.** |
+| **Claude Web Search** (`claude.ai`, incognito + web search) | *Blocked (timeout)* | **`0 / 6` identified / `0 / 6` citations / `0` raw hits** | All 6 queries returned higher-authority homonyms (CV/ML researcher, Bengaluru Director of Engineering, Vivek Ramachandran, Toptal). |
+| **Google AI Mode** (`udm=50`, `&pws=0`) | *Blocked (`429`)* | **`Cybersecurity`: #2** (LinkedIn only); `Nashik`: omitted | Ranks `Vivek Rathod (Cybersecurity Student at SPPU Pune)` #2 via LinkedIn; `vivekrathod-portfolio.vercel.app` not yet cited in AI Mode. |
+| **Bing Copilot / AI Mode** | `1 / 2` (`Q4`, LinkedIn) | `Cybersecurity`: LinkedIn only; portfolio omitted | `0` Bing-indexed portfolio pages continues to block Copilot portfolio citations. |
+
+### B. Technical GEO & GitHub Sync Verification
+- **All `15/15` Canonical Routes + Technical Endpoints:** `HTTP 200 OK` (`/`, `/about`, `/education`, `/experience`, `/expertise`, `/projects/*`, `/certifications`, `/contact`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`, `/favicon.ico`, `/images/vivek-portrait.jpg`, `/bbd2e5675508f573b4fdc43046c5f2b2.txt`), `1` homepage meta description (`204` decoded chars), valid `Person` + `ProfilePage` JSON-LD.
+- **GitHub Automation:** `6` consecutive daily `sync-profile-readme` runs succeeded (`Dec 18`–`23`, latest `51292547672`); `Generate Contribution Snake` succeeded (`51253357990`); live `Vivekkk20/Vivekkk20` profile displays `7` projects, `24` certifications, accurate education, `Vivek Rathod — Official Portfolio` backlinks, and `assets/ascii-portrait.gif`.
+
+
+---
+
+## 18. Day 15 GEO & AI Search Audit (`2026-12-24`)
+
+*(Read-only verification against production commit `1ac514860eebbb78d3967c8287e2822bb247b91e` and GitHub profile `2429e5eee19418f72fd644252bfb180daa5c7f61` — zero source code, deployment, or external account changes.)*
+
+### A. Day 14 (`Dec 23`) vs Day 15 (`Dec 24`) AI Platform Matrix
+
+| Platform | Dec 23 (`Day 14`) | Dec 24 (`Day 15`) | Key Findings |
+| --- | --- | --- | --- |
+| **Google Gemini** (`gemini.google.com/app`, 6 fresh signed-out chats) | `6 / 6` id / `3 / 6` direct portfolio link chips | **`6 / 6` id / `6 / 6` direct portfolio citation chips (`+3`!)** | `Q1` (#5) & `Q2` (#4) now include direct `vivekrathod-portfolio.vercel.app` chips; `Q3` (#1, cited 2×), `Q4` (#1), `Q5` (#1 → `/education`), `Q6` (row #2 direct link). **Zero inaccuracies.** |
+| **ChatGPT Search** (`chatgpt.com/?hints=search`, 6 fresh logged-out chats) | `3 / 6` id / `3 / 6` direct portfolio citations | **`3 / 6` id (`Q3 #1`, `Q4 #1`, `Q6 #1`) / `1 / 6` portfolio link (`Q6`, discovered via GitHub)** | `Q3` & `Q4` linked LinkedIn + **`github.itlym.cn/Vivekkk20` mirror** instead of canonical `github.com/Vivekkk20` or portfolio; `Q6` generic globe favicon suggests mirror persistence. **Zero SignalHire `"Analyst"` labels.** Q4 displayed 1 unrelated PowerPoint thumbnail. `Q1`, `Q2`, `Q5` still `0/3`. |
+| **Claude Web Search** (`claude.ai`) | `0 / 6` id / `0 / 6` citations / `0` raw hits | **Blocked — login wall (`claude.ai/login`)** | Stopped cleanly without bypassing authentication. |
+| **Google AI Mode** (`udm=50&pws=0`) | `Cybersecurity`: `#2` (LinkedIn only); `Nashik`: omitted | **`Cybersecurity`: `#2` (LinkedIn only)**; `Who is` & `Nashik` omitted | Still does not directly cite `vivekrathod-portfolio.vercel.app`. |
+| **Bing Copilot / AI Answer** | `Cybersecurity`: LinkedIn only | **Blocked/skipped** (Cloudflare Turnstile on `site:` query) | Stopped cleanly without bypassing Turnstile. |
+
+### B. Technical GEO, Live Meta & GitHub Automation
+- **Homepage Meta Description (`1ac5148`):** Verified live at **`159` decoded chars** (`163` raw). Bing Live URL Inspection cleared both processor error and length warning (**`URL can be indexed by Bing`**, **`No SEO/GEO issues found`**).
+- **All `15/15` Canonical Routes + GEO Assets:** `HTTP 200 OK`; `/llms.txt` (`2,981` B), `/robots.txt` (`107` B), `/sitemap.xml` (`15` URLs), `/favicon.ico` (`3,174` B), `/images/vivek-portrait.jpg` (`57,464` B), IndexNow key (`200`), `Person`/`ProfilePage`/`WebSite`/`ItemList` JSON-LD intact.
+- **GitHub Sync (`Vivekkk20/Vivekkk20`):** `7` consecutive daily `sync-profile-readme` runs `success` (Dec 24: `51552956265`), `Generate Contribution Snake` `success` (Dec 24: `51516012014`), `assets/ascii-portrait.gif` (`152,188` B), dry-run parity `changed: false` (`7` projects / `24` certs).
