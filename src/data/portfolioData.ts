@@ -360,7 +360,7 @@ export const CERTIFICATES_DATA: Certificate[] = [
     originalFile: '/deloite%20forge.pdf',
     verificationUrl: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Deloitte/YPMyyeu5zrm5422rG_Deloitte_6af1c0cf91c2494301f0374c_completion_certificate.pdf',
     skills: ['Cybersecurity Assessment', 'Incident Response', 'Threat Analysis', 'Client Communication'],
-    featured: true,
+    featured: false,
     description:
       'Completed practical tasks in cybersecurity strategy, vulnerability identification, and client incident analysis reflecting enterprise cybersecurity consulting workflows.',
   },
@@ -494,7 +494,7 @@ export const CERTIFICATES_DATA: Certificate[] = [
     credentialId: 'CSF-6b0e7b68b39f1c4013a0cd82',
     originalFile: '/cwl-csf-certificate.pdf',
     skills: ['Cloud Security', 'AWS Security', 'Azure Security', 'GCP Security'],
-    featured: false,
+    featured: true,
     description:
       'Completed the Certified Cloud Security Fundamentals (CSF) examination by CyberWarfare Labs covering foundational cloud security concepts across AWS, Azure, and Google Cloud.',
   },

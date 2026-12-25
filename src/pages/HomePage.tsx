@@ -30,8 +30,16 @@ const SKILL_LOGOS: { name: string; file: string }[] = [
   { name: 'Burp Suite', file: 'burpsuite.svg' },
 ];
 
+const FEATURED_CERT_ORDER = [
+  'cwl-csf',
+  'cuh-ai-cyber-conclave',
+  'mastercard-cyber',
+  'thm-aoc-2023',
+  'cyber-ninja-bootcamp',
+];
+
 const FEATURED_CERT_THUMBNAILS: Record<string, string> = {
-  'deloitte-cyber': '/images/certs/cert-0.jpg',
+  'cwl-csf': '/images/certs/cert-csf.jpg',
   'cuh-ai-cyber-conclave': '/images/certs/cert-1.jpg',
   'mastercard-cyber': '/images/certs/cert-2.jpg',
   'thm-aoc-2023': '/images/certs/cert-3.jpg',
@@ -45,7 +53,9 @@ export const HomePage: React.FC = () => {
 
   const projects = PROJECTS_DATA;
   const activeProject = projects[projectIndex % projects.length];
-  const featuredCerts = CERTIFICATES_DATA.filter((c) => c.featured);
+  const featuredCerts = FEATURED_CERT_ORDER.map((id) =>
+    CERTIFICATES_DATA.find((c) => c.id === id)
+  ).filter((c): c is Certificate => Boolean(c));
 
   // Subtle magnetic button pull on pointer hover devices (matches reference)
   const handleBtnMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
