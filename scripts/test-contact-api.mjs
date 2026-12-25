@@ -191,7 +191,7 @@ test('rejects localhost Origin when VERCEL_ENV is production', async () => {
   }
 });
 
-test('vercel.json includes required defensive headers and CSP Report-Only', async () => {
+test('vercel.json includes enforced defensive headers and strict script-src CSP', async () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8'));
   const globalRule = cfg.headers.find((h) => h.source === '/(.*)');
   assert.ok(globalRule, 'Expected global /(.*) header rule');
@@ -200,7 +200,14 @@ test('vercel.json includes required defensive headers and CSP Report-Only', asyn
   assert.equal(map['Referrer-Policy'], 'strict-origin-when-cross-origin');
   assert.equal(map['X-Frame-Options'], 'DENY');
   assert.ok(map['Permissions-Policy'].includes('camera=()'));
-  assert.ok(map['Content-Security-Policy-Report-Only'].includes("frame-ancestors 'none'"));
+  const csp = map['Content-Security-Policy'];
+  assert.ok(csp, 'Expected enforced Content-Security-Policy header');
+  const scriptSrc = (csp.match(/script-src[^;]*/i) || [''])[0];
+  assert.ok(!scriptSrc.includes("'unsafe-inline'"), 'script-src must not allow unsafe-inline');
+  assert.ok(!scriptSrc.includes("'unsafe-eval'"), 'script-src must not allow unsafe-eval');
+  assert.ok(csp.includes("frame-ancestors 'none'"));
+  assert.ok(csp.includes("base-uri 'self'"));
+  assert.ok(csp.includes("form-action 'self'"));
 });
 
 async function main() {
