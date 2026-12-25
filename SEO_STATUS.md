@@ -926,3 +926,36 @@ Updated README author attribution cleanly (preserving all existing docs, license
   - **Dec 27:** Set up **Gravatar** (`vivekrathod` / `vivek-rathod`) with verified portfolio, GitHub, and LinkedIn links + portrait.
   - **Dec 28:** Create **Peerlist** (`vivek-rathod`), import top repos, publish Article 3 (**File Integrity Checker**) on Dev.to/Hashnode.
   - **Dec 29:** Verify all live `200 OK` profile URLs, then update `BASE_PERSON_SCHEMA.sameAs` in `src/seo/seoConfig.ts` (if approved) and review Day 20 readiness before Dec 30 final audit & Dec 31 Sentinel build.
+
+
+---
+
+## 23. Day 16 Post-Redesign & Security-Hardened SEO Audit (`2026-12-25`)
+
+*(Read-only verification against production commit `8f78f93` / Vercel deployment **`dpl_FEgW9Yq2iBqLfYq3mzGFN4vnisjm`** (`fm874l8mw`) — zero website source edits, zero deployments, zero IndexNow resubmissions, zero external accounts created.)*
+
+### A. Day 15 (`Dec 24`) vs Day 16 (`Dec 25`) Comparison
+
+| Metric / Signal | Day 15 (`Dec 24`) | Day 16 (`Dec 25`) | Change / Notes |
+| --- | --- | --- | --- |
+| **GSC Exact-Name (`"vivek rathod"`)** | `10` imp, `1` click (`10%`), pos `6.6` | **`24h`: `7` clicks, `9` imp (`43.8%` overall CTR, pos `3.5`)**; **`7d`: `2` clicks, `13` imp (`7.3`)**; **`3m`: `2` clicks, `13` imp** | Huge `24h` spike (note: likely includes some testing traffic alongside organic velocity) |
+| **GSC Total (`3m`, Dec 9–23)** | `63` imp, `10` clicks, `15.9%`, pos `7.7` | **`73` imp (`+10`), `11` clicks (`+1`), `15.1%` CTR, avg pos `7.4` (`-0.3` better)** | `7d`: `3` clicks, `39` imp, `7.7%`, pos `7.3` |
+| **GSC Homepage `/` Last Crawl** | `Dec 11, 2026` | **`Dec 25, 2026, 1:02:04 PM`** | **RECRAWLED TODAY!** Valid `Profile page`, canonical `Inspected URL` |
+| **GSC Indexed / Sitemap** | `3` / `15` (`Dec 22`) | **`3` indexed / `12` not indexed** (`Discovered - not indexed`); sitemap `Success` (`15` URLs, `Dec 22`) | `/about` (`Dec 12`), `/education` (`Dec 14`), `/experience` & `/expertise` unindexed |
+| **GSC Links** | `1` external / `3` internal | **`3` external (`+2`!) (`github.com` → `/` `2`, `/education` `1`) / `5` internal (`+2`!)** | Strong authority movement |
+| **Google Organic (`pws=0`)** | Bare NR; `Who is` `#6`; `Nashik` `#1`; `Cyber` `#1`; `EH` `#3`; `Port` `#1` | **Bare NR; `Who is` `#7`; `Nashik` `#1` (`/`), `#7`; `Cyber` `#1` (`/about`), `#2` (`/`), `#5`; `EH` `#1` (`/about`), `#4` (`/`); `Portfolio` `#1` (`/about`), `#2` (`/`), `#6`** | **`Ethical Hacker` rose `#3 → #1`!** Zero CAPTCHA/429 |
+| **Google Images (`tbm=isch&pws=0`)** | Bare `#8`; `Nashik` `#1, #3`; `Cyber` `#1, #2`; `EH` `#1, #2` | **Bare `#7` (`+1`!)**; `Nashik` **`#1, #3`**; `Cyber` **`#1, #2`**; `EH` **`#1, #2`** — **`100%` NEW studio portrait!** | New portrait indexed globally within ~19h of deploy! |
+| **Google AI Mode (`udm=50`)** | `Cyber` `#2` (LinkedIn only) | **`Cyber` `#2` (LinkedIn only)**; `Who is` & `Nashik` omitted | Still no direct portfolio citation |
+| **Bing Index / Live URL / `site:`** | `0` indexed; Live URL indexable | **`site:` NOW RETURNS `2` INDEXED PAGES** (`/projects/file-integrity-checker`, `/projects/windows-login-log-analyzer`); Live URL `/` indexable (`No SEO/GEO issues found`, `2` markups) | **First confirmed Bing indexation of live domain!** `0` clicks/imp in dashboard |
+| **Bing Organic / Copilot** | `Cyber`: LinkedIn `#1`, GitHub `#6`; Turnstile blocked Copilot | **`Cyber`: LinkedIn `#2`, GitHub repo `#5`**; **Copilot recognizes target `#1`** (cites LinkedIn + GitHub repo; no Vercel URL) | Zero Turnstile blocks today |
+| **GitHub Automation** | `7` daily sync runs (`51552956265`) | **`8` daily sync runs (`51762477059`, Dec 25) + push (`51731561531`) + Snake (`51728258047`, Dec 25)** | All `success` |
+| **Vercel Analytics (`30d`)** | `40` V, `73` PV, `63%` B (`google: 11`, `gemini: 3`, `github: 1`) | **`51` V (`+11`), `167` PV (`+94`), `57%` B (`-6%`)** (`google: 17`, `gemini: 4`, `linkedin: 1`, `github: 1`) | Note: PV surge partially reflects verification sessions |
+| **Vercel Speed Insights (`7d`)** | Desktop RES `70` (`/` `70`), Mobile `99` | **Desktop RES `100` (`187` ev; `/` `100`, `134` ev), Mobile RES `100` (`99` ev; `/` `100`, `67` ev)** | **Desktop FULLY RECOVERED!** (`/contact` `64` [`12` ev], `/certifications` `63` [`11` ev]; CWV details gated behind Plus) |
+
+### B. Post-Redesign SEO, Security & Crawler Audit (`Tasks 1, 2, 8`)
+- **`15/15` Canonical Routes:** `HTTP 200 OK`, matching canonicals, `1` meta desc each (homepage **`159` decoded chars**), valid JSON-LD (`WebSite`, `Person`, `ProfilePage`, `ItemList`, `BreadcrumbList`, `SoftwareApplication`, `CollectionPage`, `ContactPage`), `5,755` chars of static homepage text without JS, zero intro overlay leak, zero `noindex`, invalid URL returns `HTTP 404`.
+- **Enforced Security Headers:** `Content-Security-Policy` (zero `'unsafe-inline'`/`'unsafe-eval'` in `script-src`), `HSTS`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Permissions-Policy`, `content-encoding: br`.
+- **Simulated AI/Search Crawlers (`8/8` `HTTP 200 OK`):** `Googlebot`, `Googlebot-Image` (`69,725 B` JPEG), `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot` — all receive full `46,859 B` prerendered HTML with enforced CSP. *(Simulated UA checks — not verified provider crawler visits.)*
+- **Certification Structure (`Task 8`):** Verified `Certified Cloud Security Fundamentals (CSF)` is **#1** of **5** homepage Featured Certifications (`cert-csf.jpg`, `244,530 B`), and `/certifications` preserves all **24** credentials including **`Deloitte — Cyber Job Simulation`**.
+- **External Authority Prep (`Task 10`):** `external-identity-plan.md` & `technical-articles-drafts.md` (`StegoVault`) verified ready; zero accounts created or articles published.
+- **SEO Sentinel Plan (`Task 11`):** Updated [SEO_AUTOMATION_PLAN.md](file:///d:/projects/portfolio/SEO_AUTOMATION_PLAN.md) with post-redesign CSP, header, prerender, portrait, intro, and Dec 29–Jan 1 timeline.

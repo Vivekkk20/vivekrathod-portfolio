@@ -474,3 +474,23 @@ Reviewed live [public/llms.txt](file:///d:/projects/portfolio/public/llms.txt) (
 - **Homepage Meta Description (`1ac5148`):** Verified live at **`159` decoded chars** (`163` raw). Bing Live URL Inspection cleared both processor error and length warning (**`URL can be indexed by Bing`**, **`No SEO/GEO issues found`**).
 - **All `15/15` Canonical Routes + GEO Assets:** `HTTP 200 OK`; `/llms.txt` (`2,981` B), `/robots.txt` (`107` B), `/sitemap.xml` (`15` URLs), `/favicon.ico` (`3,174` B), `/images/vivek-portrait.jpg` (`57,464` B), IndexNow key (`200`), `Person`/`ProfilePage`/`WebSite`/`ItemList` JSON-LD intact.
 - **GitHub Sync (`Vivekkk20/Vivekkk20`):** `7` consecutive daily `sync-profile-readme` runs `success` (Dec 24: `51552956265`), `Generate Contribution Snake` `success` (Dec 24: `51516012014`), `assets/ascii-portrait.gif` (`152,188` B), dry-run parity `changed: false` (`7` projects / `24` certs).
+
+
+---
+
+## 19. Day 16 GEO & AI Search Audit (`2026-12-25`)
+
+*(Read-only post-redesign verification against production commit `8f78f93` / `dpl_FEgW9Yq2iBqLfYq3mzGFN4vnisjm` — zero source code, deployment, or external account changes.)*
+
+### A. Day 15 (`Dec 24`) vs Day 16 (`Dec 25`) AI Platform Matrix
+
+| Platform | Dec 24 (`Day 15`) | Dec 25 (`Day 16`) | Key Findings |
+| --- | --- | --- | --- |
+| **Google Gemini** (`gemini.google.com/app`, 6 fresh signed-out chats) | `6 / 6` id / `6 / 6` direct portfolio chips | **`4 / 6` id / `4 / 6` direct portfolio chips** (`Q3 #1`, `Q4 #1`, `Q5 #1`, `Q6 #2`) | `Q1` & `Q2` omitted target today (normal LLM variance); **zero factual inaccuracies** on all 4 hits. |
+| **ChatGPT Search** (`chatgpt.com/?hints=search`, 6 fresh logged-out chats) | `3 / 6` id / `1 / 6` portfolio (`Q6` via GitHub) | **`3 / 6` id (`Q3 #1`, `Q4 #2`, `Q6 #1`) / `1 / 6` portfolio (`Q6` via GitHub)** | **`github.itlym.cn/Vivekkk20` mirror persisted in `Q4` & `Q6`** (`Q6` opened to `Security error`!); **`vivekrathodportfolio.netlify.app` (ADYPU Pune) caused confusion in `Q1`, `Q2`, `Q4`**; `Q4` showed 1 unrelated thumbnail (Amit Patil, HySpades); `0/6` SignalHire `"Analyst"` labels. |
+| **Claude Web Search** (`claude.ai`) | Blocked (`claude.ai/login`) | **Blocked (`claude.ai/login`)** | Stopped cleanly without bypassing login wall. |
+| **Google AI Mode** (`udm=50&pws=0`) | `Cyber`: `#2` (LinkedIn only) | **`Cyber`: `#2` (LinkedIn only)**; `Who is` & `Nashik` omitted | Still no direct `vivekrathod-portfolio.vercel.app` citation. |
+| **Bing Copilot** (`bing.com`) | Blocked (Turnstile) | **Recognizes target `#1`** (disambiguated from Triflo/ADYPU `#2`) | Cites LinkedIn + canonical `github.com/Vivekkk20/vivekrathod-portfolio`; no Vercel URL yet (`site:` shows 2 project subpages indexed). |
+
+### B. Simulated AI Crawler Compatibility (Strict Enforced CSP)
+- **`8/8` simulated UAs (`HTTP 200 OK`):** `Googlebot`, `Googlebot-Image`, `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot` all receive full `46,859 B` prerendered HTML with enforced CSP (`0` blocks, `0` `noindex`). *(Simulated UA tests — not verified provider crawler visits.)*

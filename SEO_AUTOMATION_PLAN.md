@@ -75,7 +75,22 @@ Do **not** create these yet — listed here strictly for Dec 31 readiness:
 
 ---
 
-## 6. Recommended Execution Schedule (Starting Jan 1, 2027)
+## 6. Post-Redesign & Security-Hardened Monitoring Additions (`Updated Dec 25, 2026`)
 
-- **Daily (`09:00 IST`, cron `30 3 * * *`):** Lightweight technical health check (`15` routes, meta description length, canonicals, JSON-LD, `robots.txt`, `sitemap.xml`, `llms.txt`, `/favicon.ico`, portrait, verification tags, IndexNow key). Opens a GitHub Issue **only** if a critical failure occurs.
+Following the **Sage + Tide** redesign, updated studio portrait, strict enforced **Content-Security-Policy**, and **Contact API** hardening (`8f78f93`), **SEO Sentinel** will additionally monitor:
+- **CSP & Security Headers:** Assert enforced `Content-Security-Policy` (no `'unsafe-inline'`/`'unsafe-eval'` in `script-src`), `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, and `Permissions-Policy` on `/` and `/api/contact`.
+- **Prerendered Content Integrity:** Confirm all `15` canonical routes return meaningful non-empty static HTML (`textLen > 1000`), `<h1>`, self-referencing canonical, zero `noindex`, and zero intro overlay leak (`Initializing system`).
+- **Portrait & Asset Accessibility:** Verify `HTTP 200`, byte sizes, and MIME types for `/images/vivek-portrait.jpg`, `/images/vivek-portrait.webp`, `/images/vivek-portrait-480.webp`, `/og-image.png`, `cert-csf.jpg`, and all `10` skill logos.
+- **Intro Animation & CWV Monitoring:** Track lab Lighthouse **LCP, FCP, TBT, CLS** and `renderBlocking` items across runs to ensure the 8-second Globe-to-VR intro and Google Fonts loading never cause unexpected regressions (without weakening CSP or removing the animation).
+- **Certification Structure Check:** Confirm `Featured Certifications` on `/` includes exactly 5 items (`Certified Cloud Security Fundamentals (CSF)` #1) and `/certifications` exposes all `24` credentials including `Deloitte — Cyber Job Simulation`.
+
+## 7. Final Timeline & Execution Schedule
+
+- **December 29, 2026:** Complete Day 20 optimization phase.
+- **December 30, 2026:** Final comprehensive pre-automation audit.
+- **December 31, 2026:** Build, test, and deploy **SEO Sentinel** (GitHub Actions + secrets + alerts).
+- **January 1, 2027:** Begin autonomous monitoring without daily manual prompts.
+
+**Cron Cadence (Starting Jan 1, 2027):**
+- **Daily (`09:00 IST`, cron `30 3 * * *`):** Lightweight technical health, security headers, CSP, prerender integrity, portrait, and route check. Opens a GitHub Issue **only** if a critical regression occurs.
 - **Weekly (Monday `09:30 IST`, cron `0 4 * * 1`):** Full digest combining GSC Search Analytics (`7d` vs prior `7d` + exact-name `"vivek rathod"` query), GSC URL Inspection (5 priority identity pages), Bing Webmaster API stats, PageSpeed Insights scores, broken-link check, and a concise manual checklist reminder for ChatGPT/Claude/Gemini/Vercel Speed Insights.
