@@ -15,3 +15,21 @@ dist/
 .vercel/
 *.log
 npm-debug.log*
+
+# Temporary verification, recordings & reports
+tmp/
+temp/
+screenshots/
+test-results/
+playwright-report/
+coverage/
+lighthouse-*.json
+lighthouse-*.html
+lh-*.json
+lh-*.html
+*.webm
+*.mp4
+!public/**/*.mp4
+!public/**/*.webm
+.DS_Store
+Thumbs.db

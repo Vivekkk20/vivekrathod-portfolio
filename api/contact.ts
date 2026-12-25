@@ -308,7 +308,6 @@ async function dispatchEmailWithEmailJS(data: {
     if (!response.ok) {
       console.error('[contact-api] EmailJS rejected send:', {
         status: response.status,
-        detail: responseText.slice(0, 300),
       });
 
       if (response.status === 429) {
@@ -534,7 +533,6 @@ export async function processContactRequest(
   const rate = inspectRateLimit(clientIp, now);
   if (!rate.allowed) {
     console.warn('[contact-api] Rate limit exceeded:', {
-      clientIp,
       sendCount: rate.sendCount,
       attemptCount: rate.attemptCount,
       retryAfterSec: rate.retryAfterSec,
@@ -579,16 +577,59 @@ export async function processContactRequest(
   };
 }
 
+function isAllowedOrigin(req: IncomingMessage): boolean {
+  const secFetchSite = req.headers['sec-fetch-site'];
+  if (typeof secFetchSite === 'string' && secFetchSite === 'cross-site') {
+    return false;
+  }
+
+  const origin = req.headers['origin'];
+  if (typeof origin !== 'string' || !origin.trim()) {
+    // Non-browser clients / same-origin requests without Origin header
+    return true;
+  }
+
+  try {
+    const parsed = new URL(origin);
+    const hostname = parsed.hostname.toLowerCase();
+    const env = process.env.VERCEL_ENV;
+    const isProd = hostname === 'vivekrathod-portfolio.vercel.app';
+    const isPreview =
+      env !== 'production' &&
+      hostname.startsWith('vivekrathod-portfolio-') &&
+      hostname.endsWith('-nits15.vercel.app');
+    const isLocal =
+      env !== 'production' &&
+      (hostname === 'localhost' || hostname === '127.0.0.1');
+    return (isProd || isPreview || isLocal) && (parsed.protocol === 'https:' || isLocal);
+  } catch {
+    return false;
+  }
+}
+
 function readJsonBody(req: IncomingMessage): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const maybeParsed = (req as IncomingMessage & { body?: unknown }).body;
     if (maybeParsed !== undefined) {
       if (typeof maybeParsed === 'string') {
+        if (Buffer.byteLength(maybeParsed, 'utf8') > MAX_BODY_BYTES) {
+          reject(new Error('PAYLOAD_TOO_LARGE'));
+          return;
+        }
         try {
           resolve(JSON.parse(maybeParsed));
         } catch {
           reject(new Error('INVALID_JSON'));
         }
+        return;
+      }
+      try {
+        if (Buffer.byteLength(JSON.stringify(maybeParsed), 'utf8') > MAX_BODY_BYTES) {
+          reject(new Error('PAYLOAD_TOO_LARGE'));
+          return;
+        }
+      } catch {
+        reject(new Error('INVALID_JSON'));
         return;
       }
       resolve(maybeParsed);
@@ -633,6 +674,7 @@ function sendJson(
   res.statusCode = status;
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   if (extraHeaders) {
     for (const [k, v] of Object.entries(extraHeaders)) {
       res.setHeader(k, v);
@@ -652,8 +694,13 @@ export default async function handler(req: IncomingMessage, res: ServerResponse)
     return;
   }
 
+  if (!isAllowedOrigin(req)) {
+    sendJson(res, 403, { ok: false, error: 'Forbidden origin.' });
+    return;
+  }
+
   const contentType = String(req.headers['content-type'] || '');
-  if (contentType && !contentType.toLowerCase().includes('application/json')) {
+  if (!contentType.toLowerCase().includes('application/json')) {
     sendJson(res, 415, { ok: false, error: 'Content-Type must be application/json.' });
     return;
   }
