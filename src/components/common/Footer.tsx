@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
           <Link to="/" onClick={handleBackHomeTop}>
             {PERSONAL_INFO.name} ↑
           </Link>
-          <span className="st-footer-copy">&copy; {currentYear} {PERSONAL_INFO.name}</span>
+          <span className="st-footer-copy">&copy; {currentYear} {PERSONAL_INFO.name}. All Rights Reserved.</span>
         </div>
       </div>
     </footer>
