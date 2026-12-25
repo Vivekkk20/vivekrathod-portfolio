@@ -169,6 +169,28 @@ test('enforces rate limit with 429 and Retry-After', async () => {
   assert.ok(Number(last.headers['Retry-After']) > 0);
 });
 
+test('rejects localhost Origin when VERCEL_ENV is production', async () => {
+  const prev = process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV = 'production';
+  try {
+    const res = mockRes();
+    await handler(
+      mockReq({
+        headers: {
+          origin: 'http://localhost:5173',
+          'content-type': 'application/json',
+        },
+        body: { name: 'Alice', email: 'alice@example.com', subject: 'Local', message: 'Prod origin test.' },
+      }),
+      res
+    );
+    assert.equal(res.statusCode, 403);
+  } finally {
+    if (prev === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = prev;
+  }
+});
+
 test('vercel.json includes required defensive headers and CSP Report-Only', async () => {
   const cfg = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8'));
   const globalRule = cfg.headers.find((h) => h.source === '/(.*)');

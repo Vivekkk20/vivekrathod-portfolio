@@ -592,11 +592,15 @@ function isAllowedOrigin(req: IncomingMessage): boolean {
   try {
     const parsed = new URL(origin);
     const hostname = parsed.hostname.toLowerCase();
+    const env = process.env.VERCEL_ENV;
     const isProd = hostname === 'vivekrathod-portfolio.vercel.app';
     const isPreview =
+      env !== 'production' &&
       hostname.startsWith('vivekrathod-portfolio-') &&
       hostname.endsWith('-nits15.vercel.app');
-    const isLocal = hostname === 'localhost' || hostname === '127.0.0.1';
+    const isLocal =
+      env !== 'production' &&
+      (hostname === 'localhost' || hostname === '127.0.0.1');
     return (isProd || isPreview || isLocal) && (parsed.protocol === 'https:' || isLocal);
   } catch {
     return false;
