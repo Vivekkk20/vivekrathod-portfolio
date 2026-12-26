@@ -1655,6 +1655,31 @@ body.night select {
   }
 }
 
+@media (min-width: 761px) and (max-width: 880px) {
+  .st-bar {
+    padding: 0 14px;
+  }
+  .st-bar .st-brand {
+    letter-spacing: 1.5px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  .st-bar .st-logo {
+    width: 38px;
+    height: 38px;
+  }
+  .st-bar .st-actions {
+    gap: 8px;
+  }
+  .st-bar .st-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .st-search {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 760px) {
   html {
     scroll-padding-top: 80px;
@@ -1888,6 +1913,648 @@ body.night select {
   }
   .st-strip b {
     font-size: 17px;
+  }
+}
+
+/* ========================================================================== */
+/* FEATURE C — INTERACTIVE 3D PROJECT CARDS                                   */
+/* ========================================================================== */
+.st-project-stage {
+  perspective: 1150px;
+  perspective-origin: 50% 50%;
+}
+
+.st-artwork.st-artwork-3d {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --glare-x: 50%;
+  --glare-y: 50%;
+  --glare-opacity: 0;
+  --shadow-x: 0px;
+  --shadow-y: 20px;
+  position: relative;
+  display: block;
+  aspect-ratio: 1.44;
+  border-radius: 14px;
+  border: 1px solid rgba(166, 240, 194, 0.24);
+  overflow: visible;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateZ(0);
+  transition: transform 0.65s cubic-bezier(0.22, 1.32, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.3s ease;
+  box-shadow: var(--shadow-x) var(--shadow-y) 42px -12px rgba(2, 16, 14, 0.68),
+    0 0 0 1px rgba(166, 240, 194, 0.08);
+  will-change: transform;
+  background: transparent;
+}
+
+.st-artwork.st-artwork-3d::before,
+.st-artwork.st-artwork-3d::after {
+  display: none;
+}
+
+.st-artwork.st-artwork-3d.is-tilting {
+  transition: transform 0.1s ease-out, box-shadow 0.15s ease-out, border-color 0.25s ease;
+  border-color: rgba(166, 240, 194, 0.46);
+  transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-4px) translateZ(8px);
+}
+
+.st-artwork.st-artwork-3d:active {
+  transform: scale(0.985) translateZ(0);
+}
+
+.st-artwork.st-artwork-3d:focus-visible {
+  outline: 3px solid #de9537;
+  outline-offset: 5px;
+  border-color: rgba(166, 240, 194, 0.6);
+  transform: translateY(-4px) translateZ(10px);
+}
+
+.st-artwork-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at center, #1b5850, #052622 78%);
+  overflow: hidden;
+  transform: translateZ(0);
+}
+
+.st-artwork-layer {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 13px;
+  overflow: hidden;
+  transform: translateZ(26px);
+  pointer-events: none;
+}
+
+.st-artwork.st-artwork-3d .st-artwork-layer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 12px 18px rgba(2, 18, 15, 0.45));
+}
+
+.st-artwork.st-artwork-3d:hover .st-artwork-layer svg {
+  transform: scale(1.045);
+}
+
+.st-artwork-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 13px;
+  pointer-events: none;
+  opacity: var(--glare-opacity);
+  background: radial-gradient(
+    circle at var(--glare-x) var(--glare-y),
+    rgba(210, 255, 228, 0.52) 0%,
+    rgba(166, 240, 194, 0.14) 28%,
+    transparent 62%
+  );
+  transition: opacity 0.3s ease;
+  transform: translateZ(32px);
+}
+
+.st-artwork-corner-tl,
+.st-artwork-corner-br {
+  position: absolute;
+  font: 16px monospace;
+  color: #a6f0c2;
+  pointer-events: none;
+  transform: translateZ(38px);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.st-artwork-corner-tl {
+  top: 12px;
+  left: 15px;
+}
+
+.st-artwork-corner-br {
+  right: 15px;
+  bottom: 12px;
+  font-size: 22px;
+}
+
+/* ========================================================================== */
+/* FEATURE F — 3D FLOATING CERTIFICATE GALLERY (HOMEPAGE ONLY)                */
+/* ========================================================================== */
+.st-cert-gallery-3d {
+  margin: 34px 0 28px;
+  outline: none;
+}
+
+.st-cert-gallery-3d:focus-visible .st-cert-card-3d.is-center .st-cert-glass-frame {
+  outline: 3px solid #de9537;
+  outline-offset: 6px;
+}
+
+.st-cert-stage {
+  --drag-x: 0px;
+  position: relative;
+  width: 100%;
+  height: clamp(275px, 36vw, 455px);
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  padding: 28px 0 46px;
+}
+
+.st-cert-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.st-cert-card-3d {
+  position: absolute;
+  width: min(74%, 500px);
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease,
+    filter 0.55s ease;
+  will-change: transform, opacity;
+}
+
+.st-cert-stage.is-dragging .st-cert-card-3d {
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.st-cert-card-3d[data-offset='0'] {
+  transform: translate3d(calc(0% + var(--drag-x)), 0, 75px) rotateY(0deg) scale(1);
+  opacity: 1;
+  filter: none;
+}
+
+.st-cert-card-3d[data-offset='-1'] {
+  transform: translate3d(calc(-56% + var(--drag-x) * 0.6), 4px, -70px) rotateY(24deg) scale(0.82);
+  opacity: 0.72;
+  filter: saturate(0.88);
+}
+
+.st-cert-card-3d[data-offset='1'] {
+  transform: translate3d(calc(56% + var(--drag-x) * 0.6), 4px, -70px) rotateY(-24deg) scale(0.82);
+  opacity: 0.72;
+  filter: saturate(0.88);
+}
+
+.st-cert-card-3d[data-offset='-2'] {
+  transform: translate3d(calc(-94% + var(--drag-x) * 0.35), 10px, -180px) rotateY(36deg) scale(0.66);
+  opacity: 0.38;
+  filter: saturate(0.75);
+}
+
+.st-cert-card-3d[data-offset='2'] {
+  transform: translate3d(calc(94% + var(--drag-x) * 0.35), 10px, -180px) rotateY(-36deg) scale(0.66);
+  opacity: 0.38;
+  filter: saturate(0.75);
+}
+
+.st-cert-card-3d:not(.is-center):hover {
+  opacity: 0.92;
+}
+
+.st-cert-glass-frame {
+  position: relative;
+  display: block;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(17, 116, 91, 0.24);
+  box-shadow: 0 26px 52px -20px rgba(9, 47, 41, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+html.night .st-cert-glass-frame,
+body.night .st-cert-glass-frame {
+  background: rgba(16, 58, 52, 0.58);
+  border-color: rgba(166, 240, 194, 0.26);
+  box-shadow: 0 28px 58px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(166, 240, 194, 0.2);
+}
+
+.st-cert-card-3d.is-center:hover .st-cert-glass-frame {
+  transform: translateY(-4px);
+  border-color: rgba(17, 116, 91, 0.48);
+  box-shadow: 0 32px 60px -18px rgba(9, 47, 41, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html.night .st-cert-card-3d.is-center:hover .st-cert-glass-frame,
+body.night .st-cert-card-3d.is-center:hover .st-cert-glass-frame {
+  border-color: rgba(166, 240, 194, 0.52);
+}
+
+.st-cert-glass-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.414;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #f4f7f1;
+}
+
+.st-cert-inspect-badge {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #062f2a;
+  color: #ecf7df;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  box-shadow: 0 6px 16px rgba(4, 30, 26, 0.35);
+}
+
+.st-cert-reflection {
+  display: block;
+  height: 22px;
+  margin: 8px 18px 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(17, 116, 91, 0.24) 0%, transparent 72%);
+  pointer-events: none;
+}
+
+html.night .st-cert-reflection,
+body.night .st-cert-reflection {
+  background: radial-gradient(ellipse at center, rgba(166, 240, 194, 0.16) 0%, transparent 72%);
+}
+
+.st-cert-active-meta {
+  text-align: center;
+  max-width: 680px;
+  margin: 8px auto 20px;
+  padding: 0 12px;
+}
+
+.st-cert-active-meta small {
+  color: var(--accent);
+}
+
+.st-cert-active-meta h3 {
+  font-size: clamp(24px, 2.8vw, 38px) !important;
+  margin: 8px 0 6px !important;
+  line-height: 1.12;
+}
+
+.st-cert-issuer {
+  margin: 0 auto 16px !important;
+  font-size: 14px;
+  color: var(--muted-ink) !important;
+}
+
+.st-cert-meta-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.st-cert-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.st-cert-dots {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.st-cert-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  padding: 0;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.st-cert-dot.is-active {
+  width: 28px;
+  background: var(--accent);
+}
+
+/* ========================================================================== */
+/* FEATURES G & I — ACTIVE DIRECTORY HOME LAB (3D + WALKTHROUGH)              */
+/* ========================================================================== */
+.st-lab-header {
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.st-lab-subtitle {
+  margin: 12px 0 0 !important;
+  font-size: 16px;
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+
+.st-lab-intro {
+  margin: 12px 0 0 !important;
+  max-width: 660px;
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.st-lab-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.st-lab-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.st-lab-viewport {
+  position: relative;
+  min-height: 410px;
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: #0b3531;
+  overflow: hidden;
+  box-shadow: 0 18px 36px -24px rgba(4, 30, 26, 0.42);
+}
+
+html.night .st-lab-viewport,
+body.night .st-lab-viewport {
+  background: #07211f;
+}
+
+.st-lab-canvas-mount {
+  width: 100%;
+  height: 100%;
+  min-height: 410px;
+}
+
+.st-lab-loading {
+  width: 100%;
+  height: 100%;
+  min-height: 410px;
+  display: grid;
+  place-items: center;
+  color: #c6d8cf;
+  padding: 24px;
+  text-align: center;
+}
+
+.st-lab-quick-pills {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.st-lab-pill {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 216, 207, 0.35);
+  background: rgba(7, 33, 31, 0.85);
+  color: #eef4e4;
+  font: 600 11px/1.15 'Courier New', monospace;
+  letter-spacing: 0.4px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.st-lab-pill:hover {
+  border-color: #a6f0c2;
+  color: #a6f0c2;
+}
+
+.st-lab-pill.is-active {
+  background: #a6f0c2;
+  color: #052e26;
+  border-color: #a6f0c2;
+}
+
+.st-lab-panel {
+  border-radius: 14px;
+  border: 1px solid var(--rule);
+  background: var(--surface-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.st-lab-panel small.st-mono {
+  color: var(--accent);
+}
+
+.st-lab-panel h3 {
+  font-size: clamp(26px, 2.4vw, 36px) !important;
+  margin: 8px 0 12px !important;
+}
+
+.st-lab-panel p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 16px !important;
+}
+
+.st-lab-specs {
+  margin: 6px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.st-lab-specs > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+}
+
+.st-lab-specs dt {
+  color: var(--muted-ink);
+}
+
+.st-lab-specs dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+}
+
+.st-lab-walkthrough-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 8px;
+}
+
+.st-lab-walkthrough-controls .st-btn {
+  padding: 10px 16px;
+  font-size: 13px;
+}
+
+.st-lab-walkthrough-controls .st-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.st-lab-walkthrough-controls .st-link {
+  margin-top: 0;
+}
+
+.st-lab-fallback {
+  min-height: 410px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 36px 20px 64px;
+  color: #eef4e4;
+}
+
+.st-lab-fallback-node {
+  flex: 1 1 150px;
+  max-width: 220px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(166, 240, 194, 0.25);
+  background: rgba(16, 58, 52, 0.55);
+  display: grid;
+  gap: 6px;
+  text-align: center;
+}
+
+.st-lab-fallback-node small {
+  color: #a6f0c2;
+}
+
+.st-lab-fallback-node span {
+  font-size: 12px;
+  color: #c6d8cf;
+}
+
+.st-lab-fallback-link {
+  font-size: 20px;
+  color: #a6f0c2;
+}
+
+.st-lab-config-list {
+  margin: 28px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 28px;
+}
+
+.st-lab-config-item {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  min-width: 0;
+}
+
+.st-lab-config-item dt {
+  color: var(--accent);
+  font-size: 10px !important;
+  margin-bottom: 4px;
+}
+
+.st-lab-config-item dd {
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive rules for 3D features */
+@media (max-width: 960px) {
+  .st-lab-shell {
+    grid-template-columns: 1fr;
+  }
+  .st-lab-viewport,
+  .st-lab-canvas-mount,
+  .st-lab-loading {
+    min-height: 360px;
+    height: 360px;
+  }
+  .st-lab-config-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .st-cert-stage {
+    height: clamp(235px, 56vw, 320px);
+    padding: 18px 0 36px;
+  }
+  .st-cert-card-3d {
+    width: 82%;
+  }
+  .st-cert-card-3d[data-offset='-1'] {
+    transform: translate3d(calc(-42% + var(--drag-x) * 0.6), 4px, -70px) rotateY(22deg) scale(0.76);
+    opacity: 0.56;
+  }
+  .st-cert-card-3d[data-offset='1'] {
+    transform: translate3d(calc(42% + var(--drag-x) * 0.6), 4px, -70px) rotateY(-22deg) scale(0.76);
+    opacity: 0.56;
+  }
+  .st-cert-card-3d[data-offset='-2'],
+  .st-cert-card-3d[data-offset='2'] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .st-cert-glass-frame {
+    padding: 8px;
+    border-radius: 12px;
+  }
+  .st-cert-inspect-badge {
+    width: 32px;
+    height: 32px;
+    right: 14px;
+    bottom: 14px;
+    font-size: 16px;
+  }
+  .st-lab-viewport,
+  .st-lab-canvas-mount,
+  .st-lab-loading {
+    min-height: 310px;
+    height: 310px;
+  }
+  .st-lab-panel {
+    padding: 20px;
+  }
+  .st-lab-config-list {
+    grid-template-columns: 1fr;
   }
 }
 

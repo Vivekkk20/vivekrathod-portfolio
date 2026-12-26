@@ -2,7 +2,9 @@ import React, { Suspense, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { HeroPortrait3D } from '../components/hero/HeroPortrait3D';
 import { WaveCanvas } from '../components/common/WaveCanvas';
-import { ProjectArtwork } from '../components/projects/ProjectArtwork';
+import { ProjectCard3D } from '../components/projects/ProjectCard3D';
+import { FeaturedCertsGallery3D } from '../components/certifications/FeaturedCertsGallery3D';
+import { HomeLabSection } from '../components/homelab/HomeLabSection';
 import {
   PERSONAL_INFO,
   PROJECTS_DATA,
@@ -248,14 +250,11 @@ export const HomePage: React.FC = () => {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            <Link
+            <ProjectCard3D
               key={`art-${activeProject.slug}`}
-              className="st-artwork st-enter"
-              to={`/projects/${activeProject.slug}`}
-              aria-label={`Open ${activeProject.title} case study`}
-            >
-              <ProjectArtwork slug={activeProject.slug} />
-            </Link>
+              slug={activeProject.slug}
+              title={activeProject.title}
+            />
 
             <div key={`info-${activeProject.slug}`} className="st-enter">
               <div className="st-mono">
@@ -309,6 +308,11 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* ============================================================== */}
+      {/* 4B. ACTIVE DIRECTORY HOME LAB (3D + GUIDED WALKTHROUGH)        */}
+      {/* ============================================================== */}
+      <HomeLabSection />
 
       {/* ============================================================== */}
       {/* 5. EXPERTISE, SKILLS LOGOS, EXPERIENCE & EDUCATION             */}
@@ -414,29 +418,11 @@ export const HomePage: React.FC = () => {
           Industry simulations and academic training credentials from Deloitte, Mastercard, Central University of Haryana, and TryHackMe.
         </p>
 
-        <div className="st-list st-certs">
-          {featuredCerts.map((cert) => {
-            const thumb = FEATURED_CERT_THUMBNAILS[cert.id];
-            return (
-              <button
-                key={cert.id}
-                type="button"
-                className="st-cred"
-                onClick={() => setSelectedCert(cert)}
-              >
-                <span className="st-cover">
-                  <img
-                    loading="lazy"
-                    src={thumb || cert.originalFile || ''}
-                    alt={cert.title}
-                  />
-                </span>
-                <small>{cert.issueDate}</small>
-                <span className="st-serif">{cert.title}</span>
-              </button>
-            );
-          })}
-        </div>
+        <FeaturedCertsGallery3D
+          certificates={featuredCerts}
+          thumbnails={FEATURED_CERT_THUMBNAILS}
+          onSelectCertificate={(cert) => setSelectedCert(cert)}
+        />
 
         <Link className="st-link" to="/certifications">
           View All {CERTIFICATES_DATA.length} Certifications ↗
