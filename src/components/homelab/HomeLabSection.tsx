@@ -13,12 +13,9 @@ const ActiveDirectoryLab3D = React.lazy(() =>
 export const HomeLabSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [shouldLoad3D, setShouldLoad3D] = useState(false);
-  const [selectedDevice, setSelectedDevice] = useState<LabDeviceId | null>('ubuntu-dc');
+  const [selectedDevice, setSelectedDevice] = useState<LabDeviceId | null>(null);
   const [walkthroughStep, setWalkthroughStep] = useState<number | null>(null);
-  const [resetSignal, setResetSignal] = useState(0);
 
-  // Lazy-mount the Three.js scene only when the user scrolls near the Home Lab section
-  // (never initializes during the 8-second opening intro animation).
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
@@ -49,22 +46,12 @@ export const HomeLabSection: React.FC = () => {
     const clamped = Math.max(1, Math.min(WALKTHROUGH_STEPS.length, step));
     setWalkthroughStep(clamped);
     const meta = WALKTHROUGH_STEPS[clamped - 1];
-    if (meta.focus === 'all') {
-      setSelectedDevice(null);
-    } else {
-      setSelectedDevice(meta.focus);
-    }
+    setSelectedDevice(meta.focus === 'all' ? null : meta.focus);
   };
 
   const exitWalkthrough = () => {
     setWalkthroughStep(null);
-    setResetSignal((n) => n + 1);
-  };
-
-  const handleResetCamera = () => {
-    setWalkthroughStep(null);
     setSelectedDevice(null);
-    setResetSignal((n) => n + 1);
   };
 
   return (
@@ -81,41 +68,37 @@ export const HomeLabSection: React.FC = () => {
             Active Directory <i>Home Lab</i>
           </h2>
           <p className="st-lab-subtitle">
-            Ubuntu Samba AD DC &amp; Windows 10 Domain Integration
+            Designed, Built &amp; Configured by Vivek Rathod
+          </p>
+          <p className="st-lab-intro">
+            I built this home lab using Ubuntu Server, Samba Active Directory and a Windows 10
+            client in VMware Workstation. I configured DNS, joined the client to the domain and
+            tested network connectivity.
           </p>
         </div>
 
-        <div className="st-lab-header-actions">
-          {walkthroughStep === null ? (
+        {walkthroughStep === null && (
+          <div className="st-lab-header-actions">
             <button type="button" className="st-btn st-solid" onClick={startWalkthrough}>
               Explore Lab <span>→</span>
             </button>
-          ) : (
-            <button type="button" className="st-btn" onClick={exitWalkthrough}>
-              Exit Walkthrough <span>×</span>
-            </button>
-          )}
-          <button type="button" className="st-btn" onClick={handleResetCamera}>
-            Reset Camera
-          </button>
-        </div>
+          </div>
+        )}
       </div>
 
-      {/* Interactive 3D Viewport */}
       <div className="st-lab-shell">
         <div className="st-lab-viewport">
           {shouldLoad3D ? (
             <Suspense
               fallback={
                 <div className="st-lab-loading" aria-live="polite">
-                  <span className="st-mono">Preparing interactive topology…</span>
+                  <span className="st-mono">Loading lab model…</span>
                 </div>
               }
             >
               <ActiveDirectoryLab3D
                 selectedDevice={selectedDevice}
                 walkthroughStep={walkthroughStep}
-                resetSignal={resetSignal}
                 onSelectDevice={(id) => {
                   setWalkthroughStep(null);
                   setSelectedDevice(id);
@@ -124,13 +107,9 @@ export const HomeLabSection: React.FC = () => {
             </Suspense>
           ) : (
             <div className="st-lab-loading">
-              <span className="st-mono">Interactive 3D topology loads when viewed</span>
+              <span className="st-mono">Loading lab model…</span>
             </div>
           )}
-
-          <div className="st-lab-hint st-mono" aria-hidden="true">
-            Drag to rotate · Click a device to inspect
-          </div>
 
           <div className="st-lab-quick-pills" role="group" aria-label="Select lab device">
             {(['ubuntu-dc', 'vmnet8', 'win10-client'] as LabDeviceId[]).map((id) => {
@@ -158,28 +137,14 @@ export const HomeLabSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Walkthrough Panel OR Selected Device Inspector */}
         <div className="st-lab-panel" aria-live="polite">
           {currentWalkthrough ? (
             <div className="st-lab-walkthrough">
-              <div className="st-lab-progress-row">
-                <small className="st-mono">
-                  Step {currentWalkthrough.step} of {WALKTHROUGH_STEPS.length} ·{' '}
-                  {currentWalkthrough.badge}
-                </small>
-                <div className="st-lab-progress-track" aria-hidden="true">
-                  {WALKTHROUGH_STEPS.map((s) => (
-                    <span
-                      key={s.step}
-                      className={`st-lab-progress-seg${s.step <= currentWalkthrough.step ? ' is-filled' : ''}`}
-                    />
-                  ))}
-                </div>
-              </div>
-
+              <small className="st-mono">
+                Step {currentWalkthrough.step} of {WALKTHROUGH_STEPS.length}
+              </small>
               <h3 className="st-serif">{currentWalkthrough.title}</h3>
               <p>{currentWalkthrough.description}</p>
-              <p className="st-lab-detail-note">{currentWalkthrough.detail}</p>
 
               <div className="st-lab-walkthrough-controls">
                 <button
@@ -188,37 +153,17 @@ export const HomeLabSection: React.FC = () => {
                   disabled={currentWalkthrough.step === 1}
                   onClick={() => setStep(currentWalkthrough.step - 1)}
                 >
-                  ← Previous
-                </button>
-                {currentWalkthrough.step < WALKTHROUGH_STEPS.length ? (
-                  <button
-                    type="button"
-                    className="st-btn st-solid"
-                    onClick={() => setStep(currentWalkthrough.step + 1)}
-                  >
-                    Next Step →
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="st-btn st-solid"
-                    onClick={() => setStep(1)}
-                  >
-                    Restart Walkthrough ↺
-                  </button>
-                )}
-                <button
-                  type="button"
-                  className="st-link"
-                  onClick={() => setStep(1)}
-                >
-                  Restart
+                  Previous
                 </button>
                 <button
                   type="button"
-                  className="st-link"
-                  onClick={exitWalkthrough}
+                  className="st-btn st-solid"
+                  disabled={currentWalkthrough.step === WALKTHROUGH_STEPS.length}
+                  onClick={() => setStep(currentWalkthrough.step + 1)}
                 >
+                  Next
+                </button>
+                <button type="button" className="st-link" onClick={exitWalkthrough}>
                   Exit
                 </button>
               </div>
@@ -239,12 +184,11 @@ export const HomeLabSection: React.FC = () => {
             </div>
           ) : (
             <div className="st-lab-device-info">
-              <small className="st-mono">Topology Overview</small>
+              <small className="st-mono">Completed Practical Lab</small>
               <h3 className="st-serif">cyberlab.internal</h3>
               <p>
-                Select a device in the 3D scene or launch the guided walkthrough to explore how the
-                Windows 10 workstation discovers and joins the Samba Active Directory domain on
-                ubuntu-dc through VMnet8 NAT.
+                This model represents my completed home lab setup. Select a device to see its role,
+                or step through how the client connects to the domain.
               </p>
               <button type="button" className="st-btn st-solid" onClick={startWalkthrough}>
                 Explore Lab <span>→</span>
@@ -254,10 +198,9 @@ export const HomeLabSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Semantic HTML Lab Configuration (always indexed & accessible outside canvas) */}
-      <dl className="st-lab-config-grid" aria-label="Verified Active Directory Home Lab configuration">
+      <dl className="st-lab-config-list" aria-label="Home lab configuration">
         {LAB_CONFIG_ITEMS.map((item) => (
-          <div key={item.label} className="st-lab-config-card">
+          <div key={item.label} className="st-lab-config-item">
             <dt className="st-mono">{item.label}</dt>
             <dd>{item.value}</dd>
           </div>

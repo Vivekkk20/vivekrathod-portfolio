@@ -4,8 +4,7 @@ import { LabDeviceId } from './labData';
 
 interface ActiveDirectoryLab3DProps {
   selectedDevice: LabDeviceId | null;
-  walkthroughStep: number | null; // 1..4 when active, null otherwise
-  resetSignal: number;
+  walkthroughStep: number | null;
   onSelectDevice: (id: LabDeviceId | null) => void;
 }
 
@@ -15,62 +14,45 @@ function makeScreenTexture(): THREE.CanvasTexture {
   canvas.height = 320;
   const ctx = canvas.getContext('2d');
   if (ctx) {
-    // Calm Tide/Slate desktop wallpaper
     const grad = ctx.createLinearGradient(0, 0, 512, 320);
-    grad.addColorStop(0, '#0c3b38');
-    grad.addColorStop(0.55, '#125a4e');
-    grad.addColorStop(1, '#082725');
+    grad.addColorStop(0, '#0e3c38');
+    grad.addColorStop(1, '#092725');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 512, 320);
 
-    // Subtle geometric accent ribbon
-    ctx.strokeStyle = 'rgba(166, 240, 194, 0.25)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, 220);
-    ctx.bezierCurveTo(150, 120, 320, 270, 512, 130);
-    ctx.stroke();
-
-    // Minimalist Windows-style window card
-    ctx.fillStyle = 'rgba(239, 242, 230, 0.94)';
-    ctx.fillRect(92, 56, 328, 178);
+    // Simple Windows-style dialog card
+    ctx.fillStyle = '#eff2e6';
+    ctx.fillRect(96, 62, 320, 168);
     ctx.fillStyle = '#092f29';
-    ctx.fillRect(92, 56, 328, 28);
+    ctx.fillRect(96, 62, 320, 26);
 
-    ctx.fillStyle = '#a6f0c2';
-    ctx.font = 'bold 13px monospace';
-    ctx.fillText('SYSTEM PROPERTIES  ·  DOMAIN', 106, 75);
+    ctx.fillStyle = '#d6ebe0';
+    ctx.font = 'bold 12px monospace';
+    ctx.fillText('SYSTEM PROPERTIES', 110, 79);
 
     ctx.fillStyle = '#092f29';
     ctx.font = 'bold 18px Arial, sans-serif';
-    ctx.fillText('Windows 10 Client', 112, 114);
+    ctx.fillText('Windows 10 Client', 116, 118);
 
     ctx.fillStyle = '#11745b';
     ctx.font = 'bold 13px monospace';
-    ctx.fillText('DOMAIN: cyberlab.internal', 112, 146);
+    ctx.fillText('Domain: cyberlab.internal', 116, 148);
     ctx.fillStyle = '#33524b';
     ctx.font = '12px monospace';
-    ctx.fillText('DNS:    Samba Internal DNS', 112, 170);
-    ctx.fillText('LINK:   VMnet8 NAT', 112, 192);
-    ctx.fillStyle = '#1da375';
-    ctx.fillRect(112, 206, 12, 12);
-    ctx.fillStyle = '#092f29';
-    ctx.font = 'bold 12px Arial, sans-serif';
-    ctx.fillText('Domain trust ready', 132, 217);
+    ctx.fillText('DNS: Samba Internal DNS', 116, 174);
+    ctx.fillText('Network: VMnet8 NAT', 116, 198);
 
     // Taskbar
-    ctx.fillStyle = '#051f1e';
-    ctx.fillRect(0, 284, 512, 36);
-    // Four-pane logo
+    ctx.fillStyle = '#071f1e';
+    ctx.fillRect(0, 286, 512, 34);
     ctx.fillStyle = '#a6f0c2';
-    ctx.fillRect(14, 294, 7, 7);
-    ctx.fillRect(23, 294, 7, 7);
-    ctx.fillRect(14, 303, 7, 7);
-    ctx.fillRect(23, 303, 7, 7);
+    ctx.fillRect(14, 296, 6, 6);
+    ctx.fillRect(22, 296, 6, 6);
+    ctx.fillRect(14, 304, 6, 6);
+    ctx.fillRect(22, 304, 6, 6);
     ctx.fillStyle = '#c6d8cf';
     ctx.font = '11px monospace';
-    ctx.fillText('cyberlab.internal', 44, 306);
-    ctx.fillText('AD LAB', 446, 306);
+    ctx.fillText('cyberlab.internal', 40, 307);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -85,16 +67,16 @@ function makeSwitchLabelTexture(): THREE.CanvasTexture {
   if (ctx) {
     ctx.fillStyle = '#0d2b29';
     ctx.fillRect(0, 0, 512, 192);
-    ctx.strokeStyle = 'rgba(166, 240, 194, 0.45)';
-    ctx.lineWidth = 4;
+    ctx.strokeStyle = 'rgba(166, 240, 194, 0.35)';
+    ctx.lineWidth = 3;
     ctx.strokeRect(10, 10, 492, 172);
-    ctx.fillStyle = '#a6f0c2';
+    ctx.fillStyle = '#d4e6db';
     ctx.font = 'bold 34px monospace';
     ctx.textAlign = 'center';
     ctx.fillText('VMnet8 NAT', 256, 88);
-    ctx.fillStyle = '#d4e6db';
+    ctx.fillStyle = '#9ec0b2';
     ctx.font = '20px Arial, sans-serif';
-    ctx.fillText('VMware Virtual Switch', 256, 132);
+    ctx.fillText('VMware Virtual Network', 256, 132);
   }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -110,24 +92,24 @@ function getCameraTargetForFocus(focus: LabDeviceId | 'all' | null): {
   switch (focus) {
     case 'ubuntu-dc':
       return {
-        angle: -0.58,
+        angle: -0.52,
         pitch: 0.42,
-        radius: 8.4,
-        lookAt: new THREE.Vector3(-3.0, 1.35, -0.3),
+        radius: 9.6,
+        lookAt: new THREE.Vector3(-3.0, 1.35, -0.25),
       };
     case 'vmnet8':
       return {
-        angle: 0.05,
-        pitch: 0.56,
-        radius: 7.4,
-        lookAt: new THREE.Vector3(0, 0.45, 0.25),
+        angle: 0.04,
+        pitch: 0.54,
+        radius: 8.6,
+        lookAt: new THREE.Vector3(0, 0.45, 0.3),
       };
     case 'win10-client':
       return {
-        angle: 0.55,
+        angle: 0.5,
         pitch: 0.44,
-        radius: 8.0,
-        lookAt: new THREE.Vector3(3.0, 0.9, 0.25),
+        radius: 8.8,
+        lookAt: new THREE.Vector3(3.0, 0.85, 0.25),
       };
     default:
       return {
@@ -142,7 +124,6 @@ function getCameraTargetForFocus(focus: LabDeviceId | 'all' | null): {
 export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
   selectedDevice,
   walkthroughStep,
-  resetSignal,
   onSelectDevice,
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -152,7 +133,6 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
   const stepRef = useRef<number | null>(walkthroughStep);
   const onSelectRef = useRef(onSelectDevice);
 
-  // Camera transition targets controlled from props
   const targetCamRef = useRef(getCameraTargetForFocus(null));
   const currentCamRef = useRef({
     angle: 0.14,
@@ -178,13 +158,6 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
   }, [selectedDevice, walkthroughStep, onSelectDevice]);
 
   useEffect(() => {
-    if (resetSignal > 0) {
-      targetCamRef.current = getCameraTargetForFocus(null);
-      requestRenderRef.current();
-    }
-  }, [resetSignal]);
-
-  useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
 
@@ -202,9 +175,9 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
 
     const isMobile = window.innerWidth < 768;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-    renderer.shadowMap.enabled = false; // Soft contact planes avoid expensive shadow map passes
+    renderer.shadowMap.enabled = false;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.06;
 
     const getSize = () => ({
       width: Math.max(container.clientWidth, 280),
@@ -216,7 +189,7 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
     renderer.domElement.setAttribute('role', 'img');
     renderer.domElement.setAttribute(
       'aria-label',
-      'Interactive 3D topology showing Ubuntu Server domain controller, VMware VMnet8 NAT virtual switch, and Windows 10 domain client'
+      'Interactive 3D illustration of my Active Directory Home Lab showing Ubuntu Server, VMware VMnet8 NAT virtual switch, and Windows 10 client'
     );
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
@@ -234,85 +207,78 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
       return obj;
     };
 
-    // Lights
-    const hemiLight = new THREE.HemisphereLight(0xf2f7eb, 0x0f3b35, 1.3);
+    // Soft, natural lighting
+    const hemiLight = new THREE.HemisphereLight(0xf4f7ef, 0x16443d, 1.45);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xf7fbf0, 1.65);
-    keyLight.position.set(8, 13, 10);
+    const keyLight = new THREE.DirectionalLight(0xf8fbf2, 1.75);
+    keyLight.position.set(8, 14, 11);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x95e3b4, 0.72);
-    rimLight.position.set(-9, 6, -8);
-    scene.add(rimLight);
+    const fillLight = new THREE.DirectionalLight(0xaad5c0, 0.55);
+    fillLight.position.set(-8, 6, -7);
+    scene.add(fillLight);
 
-    // Subtle technical grid floor
-    let gridHelper = new THREE.GridHelper(18, 24, 0x4b8774, 0x26544a);
+    // Subtle floor grid
+    const gridHelper = new THREE.GridHelper(18, 24, 0x3b7061, 0x1e473f);
     gridHelper.position.y = 0;
     const updateThemePalette = () => {
       const isDark =
         document.documentElement.classList.contains('night') ||
         document.body.classList.contains('night');
-      scene.background = new THREE.Color(isDark ? 0x07211f : 0x062d2a);
-      hemiLight.intensity = isDark ? 1.25 : 1.38;
-      rimLight.intensity = isDark ? 0.8 : 0.65;
+      scene.background = new THREE.Color(isDark ? 0x07211f : 0x0b3531);
+      hemiLight.intensity = isDark ? 1.38 : 1.5;
       const mats = Array.isArray(gridHelper.material)
         ? gridHelper.material
         : [gridHelper.material];
       mats.forEach((m, idx) => {
         if (m instanceof THREE.LineBasicMaterial) {
-          m.color.setHex(idx === 0 ? (isDark ? 0x3b7a68 : 0x468875) : isDark ? 0x173e37 : 0x1e4c44);
+          m.color.setHex(idx === 0 ? 0x386a5c : 0x1e453e);
           m.transparent = true;
-          m.opacity = idx === 0 ? 0.42 : 0.25;
+          m.opacity = idx === 0 ? 0.34 : 0.2;
         }
       });
     };
     scene.add(gridHelper);
     updateThemePalette();
 
-    // Shared materials (reused across meshes)
+    // Shared materials
     const darkMetalMat = track(
-      new THREE.MeshStandardMaterial({ color: 0x182625, metalness: 0.62, roughness: 0.38 })
+      new THREE.MeshStandardMaterial({ color: 0x1c2b2a, metalness: 0.55, roughness: 0.42 })
     );
     const rackTrimMat = track(
-      new THREE.MeshStandardMaterial({ color: 0x2a403d, metalness: 0.72, roughness: 0.28 })
+      new THREE.MeshStandardMaterial({ color: 0x314945, metalness: 0.62, roughness: 0.34 })
     );
     const bezelMat = track(
-      new THREE.MeshStandardMaterial({ color: 0x111c1b, metalness: 0.45, roughness: 0.52 })
+      new THREE.MeshStandardMaterial({ color: 0x13201f, metalness: 0.4, roughness: 0.55 })
     );
     const ventMat = track(
-      new THREE.MeshStandardMaterial({ color: 0x07100f, metalness: 0.2, roughness: 0.85 })
+      new THREE.MeshStandardMaterial({ color: 0x081211, metalness: 0.2, roughness: 0.85 })
     );
     const contactShadowMat = track(
-      new THREE.MeshBasicMaterial({ color: 0x021210, transparent: true, opacity: 0.48 })
-    );
-    const mintGlowMat = track(
-      new THREE.MeshBasicMaterial({ color: 0xa6f0c2 })
+      new THREE.MeshBasicMaterial({ color: 0x021210, transparent: true, opacity: 0.42 })
     );
     const subtleRingMat = track(
-      new THREE.MeshBasicMaterial({ color: 0xa6f0c2, transparent: true, opacity: 0.22, side: THREE.DoubleSide })
-    );
-    const switchAccentMat = track(
-      new THREE.MeshStandardMaterial({
-        color: 0x164a42,
-        metalness: 0.55,
-        roughness: 0.32,
-        emissive: 0x09332c,
-        emissiveIntensity: 0.35,
+      new THREE.MeshBasicMaterial({
+        color: 0xa6f0c2,
+        transparent: true,
+        opacity: 0.16,
+        side: THREE.DoubleSide,
       })
     );
+    const switchBodyMat = track(
+      new THREE.MeshStandardMaterial({ color: 0x1b4640, metalness: 0.48, roughness: 0.36 })
+    );
     const laptopShellMat = track(
-      new THREE.MeshStandardMaterial({ color: 0x243836, metalness: 0.65, roughness: 0.32 })
+      new THREE.MeshStandardMaterial({ color: 0x2a403d, metalness: 0.55, roughness: 0.36 })
     );
     const keycapMat = track(
-      new THREE.MeshStandardMaterial({ color: 0x0d1918, metalness: 0.3, roughness: 0.6 })
+      new THREE.MeshStandardMaterial({ color: 0x101c1b, metalness: 0.28, roughness: 0.62 })
     );
 
     const pickables: THREE.Object3D[] = [];
     const deviceRings: Record<LabDeviceId, THREE.Mesh> = {} as Record<LabDeviceId, THREE.Mesh>;
-    const deviceGroups: Record<LabDeviceId, THREE.Group> = {} as Record<LabDeviceId, THREE.Group>;
     const registerDevice = (id: LabDeviceId, group: THREE.Group, ring: THREE.Mesh) => {
-      deviceGroups[id] = group;
       deviceRings[id] = ring;
       group.traverse((child) => {
         if (child instanceof THREE.Mesh) {
@@ -323,19 +289,17 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
     };
 
     const makeSelectionRing = (radius: number, x: number, z: number) => {
-      const geo = track(new THREE.RingGeometry(radius - 0.08, radius, 48));
+      const geo = track(new THREE.RingGeometry(radius - 0.06, radius, 48));
       const mat = subtleRingMat.clone();
       track(mat);
       const ring = new THREE.Mesh(geo, mat);
       ring.rotation.x = -Math.PI / 2;
-      ring.position.set(x, 0.015, z);
+      ring.position.set(x, 0.014, z);
       scene.add(ring);
       return ring;
     };
 
-    // =========================================================================
-    // 1. UBUNTU SERVER RACK (ubuntu-dc)
-    // =========================================================================
+    // 1. Ubuntu Server Rack (ubuntu-dc)
     const serverGroup = new THREE.Group();
     serverGroup.position.set(-3.2, 0, -0.3);
 
@@ -344,7 +308,6 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
     rackShadow.position.y = 0.008;
     serverGroup.add(rackShadow);
 
-    // Rack outer frame
     const rackBase = new THREE.Mesh(track(new THREE.BoxGeometry(1.75, 0.14, 1.55)), rackTrimMat);
     rackBase.position.y = 0.07;
     serverGroup.add(rackBase);
@@ -353,7 +316,6 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
     rackTop.position.y = 2.74;
     serverGroup.add(rackTop);
 
-    // Four vertical corner posts
     const postGeo = track(new THREE.BoxGeometry(0.11, 2.58, 0.11));
     [
       [-0.78, -0.68],
@@ -366,7 +328,6 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
       serverGroup.add(post);
     });
 
-    // Side panels
     const sideGeo = track(new THREE.BoxGeometry(0.06, 2.48, 1.32));
     [-0.81, 0.81].forEach((sx) => {
       const side = new THREE.Mesh(sideGeo, darkMetalMat);
@@ -374,18 +335,16 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
       serverGroup.add(side);
     });
 
-    // Back panel
     const backPanel = new THREE.Mesh(track(new THREE.BoxGeometry(1.56, 2.48, 0.06)), darkMetalMat);
     backPanel.position.set(0, 1.41, -0.71);
     serverGroup.add(backPanel);
 
-    // 4 stacked server chassis blades with ventilation & blinking LEDs
     const ledMaterials: THREE.MeshBasicMaterial[] = [];
     const chassisGeo = track(new THREE.BoxGeometry(1.52, 0.5, 1.34));
     const bezelGeo = track(new THREE.BoxGeometry(1.48, 0.44, 0.08));
     const ventGeo = track(new THREE.BoxGeometry(0.68, 0.045, 0.04));
     const driveGeo = track(new THREE.BoxGeometry(0.16, 0.28, 0.05));
-    const ledGeo = track(new THREE.SphereGeometry(0.028, 8, 8));
+    const ledGeo = track(new THREE.SphereGeometry(0.025, 8, 8));
 
     for (let i = 0; i < 4; i++) {
       const cy = 0.45 + i * 0.58;
@@ -397,48 +356,33 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
       bezel.position.set(0, cy, 0.65);
       serverGroup.add(bezel);
 
-      // Horizontal ventilation louver bars
       for (let v = -1; v <= 1; v++) {
         const vent = new THREE.Mesh(ventGeo, ventMat);
         vent.position.set(-0.26, cy + v * 0.095, 0.69);
         serverGroup.add(vent);
       }
 
-      // Drive bays
       for (let d = 0; d < 2; d++) {
         const drive = new THREE.Mesh(driveGeo, rackTrimMat);
         drive.position.set(0.28 + d * 0.2, cy, 0.69);
         serverGroup.add(drive);
       }
 
-      // Blinking status LEDs
-      for (let l = 0; l < 2; l++) {
-        const lMat = track(
-          new THREE.MeshBasicMaterial({ color: l === 0 ? 0x62f2a8 : 0xa6f0c2 })
-        );
-        ledMaterials.push(lMat);
-        const led = new THREE.Mesh(ledGeo, lMat);
-        led.position.set(0.58 + l * 0.09, cy + 0.12, 0.7);
-        serverGroup.add(led);
-      }
+      const lMat = track(new THREE.MeshBasicMaterial({ color: 0x7fdcb0 }));
+      ledMaterials.push(lMat);
+      const led = new THREE.Mesh(ledGeo, lMat);
+      led.position.set(0.62, cy + 0.12, 0.7);
+      serverGroup.add(led);
     }
 
-    // Subtle top accent bar
-    const topLedStrip = new THREE.Mesh(track(new THREE.BoxGeometry(1.1, 0.03, 0.06)), mintGlowMat);
-    topLedStrip.position.set(0, 2.74, 0.77);
-    serverGroup.add(topLedStrip);
-
     scene.add(serverGroup);
-    const serverRing = makeSelectionRing(1.55, -3.2, -0.3);
-    registerDevice('ubuntu-dc', serverGroup, serverRing);
+    registerDevice('ubuntu-dc', serverGroup, makeSelectionRing(1.52, -3.2, -0.3));
 
-    // =========================================================================
-    // 2. VMWARE VIRTUAL NETWORK SWITCH (VMnet8 NAT)
-    // =========================================================================
+    // 2. VMware Virtual Network Switch (VMnet8 NAT)
     const switchGroup = new THREE.Group();
     switchGroup.position.set(0, 0, 0.35);
 
-    const swShadow = new THREE.Mesh(track(new THREE.PlaneGeometry(2.6, 1.55)), contactShadowMat);
+    const swShadow = new THREE.Mesh(track(new THREE.PlaneGeometry(2.55, 1.5)), contactShadowMat);
     swShadow.rotation.x = -Math.PI / 2;
     swShadow.position.y = 0.008;
     switchGroup.add(swShadow);
@@ -447,45 +391,35 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
     pedestal.position.y = 0.06;
     switchGroup.add(pedestal);
 
-    const swBody = new THREE.Mesh(track(new THREE.BoxGeometry(2.05, 0.36, 0.98)), switchAccentMat);
+    const swBody = new THREE.Mesh(track(new THREE.BoxGeometry(2.05, 0.36, 0.98)), switchBodyMat);
     swBody.position.y = 0.3;
     switchGroup.add(swBody);
 
-    // Top procedural label plate
     const swLabelTex = track(makeSwitchLabelTexture());
-    const swLabelMat = track(
-      new THREE.MeshBasicMaterial({ map: swLabelTex })
-    );
+    const swLabelMat = track(new THREE.MeshBasicMaterial({ map: swLabelTex }));
     const swLabelPlate = new THREE.Mesh(track(new THREE.PlaneGeometry(1.75, 0.65)), swLabelMat);
     swLabelPlate.rotation.x = -Math.PI / 2;
     swLabelPlate.position.set(0, 0.486, 0);
     switchGroup.add(swLabelPlate);
 
-    // Front RJ-45 ports & animated indicator LEDs
     const portGeo = track(new THREE.BoxGeometry(0.14, 0.13, 0.05));
-    const swLedGeo = track(new THREE.BoxGeometry(0.05, 0.04, 0.03));
-    const swLedMats: THREE.MeshBasicMaterial[] = [];
-
+    const swLedGeo = track(new THREE.BoxGeometry(0.05, 0.035, 0.03));
+    const swLedMat = track(new THREE.MeshBasicMaterial({ color: 0x89d9b4 }));
     for (let p = 0; p < 8; p++) {
       const px = -0.77 + p * 0.22;
       const port = new THREE.Mesh(portGeo, ventMat);
       port.position.set(px, 0.27, 0.49);
       switchGroup.add(port);
 
-      const sLedMat = track(new THREE.MeshBasicMaterial({ color: 0xa6f0c2 }));
-      swLedMats.push(sLedMat);
-      const sLed = new THREE.Mesh(swLedGeo, sLedMat);
+      const sLed = new THREE.Mesh(swLedGeo, swLedMat);
       sLed.position.set(px, 0.39, 0.495);
       switchGroup.add(sLed);
     }
 
     scene.add(switchGroup);
-    const switchRing = makeSelectionRing(1.5, 0, 0.35);
-    registerDevice('vmnet8', switchGroup, switchRing);
+    registerDevice('vmnet8', switchGroup, makeSelectionRing(1.48, 0, 0.35));
 
-    // =========================================================================
-    // 3. WINDOWS 10 CLIENT LAPTOP / WORKSTATION
-    // =========================================================================
+    // 3. Windows 10 Client Laptop
     const clientGroup = new THREE.Group();
     clientGroup.position.set(3.2, 0, 0.25);
 
@@ -494,17 +428,14 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
     clShadow.position.y = 0.008;
     clientGroup.add(clShadow);
 
-    // Minimalist desk pad
     const pad = new THREE.Mesh(track(new THREE.BoxGeometry(2.15, 0.06, 1.65)), rackTrimMat);
     pad.position.y = 0.03;
     clientGroup.add(pad);
 
-    // Laptop base chassis
     const base = new THREE.Mesh(track(new THREE.BoxGeometry(1.78, 0.1, 1.24)), laptopShellMat);
     base.position.set(0, 0.11, 0.12);
     clientGroup.add(base);
 
-    // Keyboard recessed tray + keycap rows
     const kbTray = new THREE.Mesh(track(new THREE.BoxGeometry(1.48, 0.02, 0.62)), bezelMat);
     kbTray.position.set(0, 0.165, 0.0);
     clientGroup.add(kbTray);
@@ -518,12 +449,10 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
       }
     }
 
-    // Trackpad
     const trackpad = new THREE.Mesh(track(new THREE.BoxGeometry(0.46, 0.015, 0.28)), rackTrimMat);
     trackpad.position.set(0, 0.165, 0.52);
     clientGroup.add(trackpad);
 
-    // Display lid hinged open
     const lidPivot = new THREE.Group();
     lidPivot.position.set(0, 0.15, -0.49);
     lidPivot.rotation.x = -0.22;
@@ -544,12 +473,9 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
 
     clientGroup.add(lidPivot);
     scene.add(clientGroup);
-    const clientRing = makeSelectionRing(1.5, 3.2, 0.25);
-    registerDevice('win10-client', clientGroup, clientRing);
+    registerDevice('win10-client', clientGroup, makeSelectionRing(1.48, 3.2, 0.25));
 
-    // =========================================================================
-    // CONNECTION CABLES & ANIMATED DATA FLOW PACKETS
-    // =========================================================================
+    // Restrained connection cables + gentle packet indicators (visible during walkthrough)
     const curveLeft = new THREE.CatmullRomCurve3([
       new THREE.Vector3(-2.35, 0.34, -0.15),
       new THREE.Vector3(-1.7, 0.14, 0.18),
@@ -562,21 +488,20 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
     ]);
 
     const tubeMat = track(
-      new THREE.MeshBasicMaterial({ color: 0x3ea684, transparent: true, opacity: 0.72 })
+      new THREE.MeshBasicMaterial({ color: 0x4b997f, transparent: true, opacity: 0.7 })
     );
-    const tubeLeft = new THREE.Mesh(track(new THREE.TubeGeometry(curveLeft, 24, 0.032, 8, false)), tubeMat);
-    const tubeRight = new THREE.Mesh(track(new THREE.TubeGeometry(curveRight, 24, 0.032, 8, false)), tubeMat);
-    scene.add(tubeLeft, tubeRight);
+    scene.add(
+      new THREE.Mesh(track(new THREE.TubeGeometry(curveLeft, 24, 0.028, 8, false)), tubeMat),
+      new THREE.Mesh(track(new THREE.TubeGeometry(curveRight, 24, 0.028, 8, false)), tubeMat)
+    );
 
-    const packetGeo = track(new THREE.SphereGeometry(0.085, 12, 12));
-    const packetMat = track(new THREE.MeshBasicMaterial({ color: 0xbdfcd8 }));
-    const packetsLeft = [new THREE.Mesh(packetGeo, packetMat), new THREE.Mesh(packetGeo, packetMat)];
-    const packetsRight = [new THREE.Mesh(packetGeo, packetMat), new THREE.Mesh(packetGeo, packetMat)];
-    scene.add(...packetsLeft, ...packetsRight);
+    const packetGeo = track(new THREE.SphereGeometry(0.068, 12, 12));
+    const packetMat = track(new THREE.MeshBasicMaterial({ color: 0xc2f5d8 }));
+    const pktLeft = new THREE.Mesh(packetGeo, packetMat);
+    const pktRight = new THREE.Mesh(packetGeo, packetMat);
+    scene.add(pktLeft, pktRight);
 
-    // =========================================================================
-    // INTERACTION: HORIZONTAL DRAG ROTATION + RAYCAST SELECTION
-    // =========================================================================
+    // Drag rotation & click selection
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let isDragging = false;
@@ -626,12 +551,10 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
     window.addEventListener('pointerup', handlePointerUp);
     window.addEventListener('pointercancel', handlePointerUp);
 
-    // Theme observer
     const themeObs = new MutationObserver(updateThemePalette);
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     themeObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
-    // Resize handling
     const handleResize = () => {
       const { width, height } = getSize();
       camera.aspect = width / height;
@@ -641,30 +564,29 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
     };
     window.addEventListener('resize', handleResize);
 
-    // Reduced motion + visibility + IntersectionObserver loop gating
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let inView = true;
     let tabVisible = !document.hidden;
     let rafId: number | null = null;
-    let startTime = performance.now() * 0.001;
+    const startTime = performance.now() * 0.001;
 
     const renderOnce = (t: number) => {
       const cur = currentCamRef.current;
       const tgt = targetCamRef.current;
-      const lerp = reducedMotion ? 1 : 0.085;
+      const lerp = reducedMotion ? 1 : 0.08;
 
       cur.angle += (tgt.angle - cur.angle) * lerp;
       cur.pitch += (tgt.pitch - cur.pitch) * lerp;
       cur.radius += (tgt.radius - cur.radius) * lerp;
       cur.lookAt.lerp(tgt.lookAt, lerp);
 
-      const x = cur.lookAt.x + Math.sin(cur.angle) * Math.cos(cur.pitch) * cur.radius;
-      const y = cur.lookAt.y + Math.sin(cur.pitch) * cur.radius;
-      const z = cur.lookAt.z + Math.cos(cur.angle) * Math.cos(cur.pitch) * cur.radius;
-      camera.position.set(x, y, z);
+      camera.position.set(
+        cur.lookAt.x + Math.sin(cur.angle) * Math.cos(cur.pitch) * cur.radius,
+        cur.lookAt.y + Math.sin(cur.pitch) * cur.radius,
+        cur.lookAt.z + Math.cos(cur.angle) * Math.cos(cur.pitch) * cur.radius
+      );
       camera.lookAt(cur.lookAt);
 
-      // Determine highlighted device(s)
       const step = stepRef.current;
       const sel = selectedRef.current;
       const activeIds: LabDeviceId[] =
@@ -681,54 +603,29 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
           : [];
 
       (['ubuntu-dc', 'vmnet8', 'win10-client'] as LabDeviceId[]).forEach((id) => {
-        const ring = deviceRings[id];
-        const mat = ring.material as THREE.MeshBasicMaterial;
-        const isActive = activeIds.includes(id);
-        const pulse = reducedMotion ? 1 : 0.85 + Math.sin(t * 3.2) * 0.15;
-        mat.opacity = isActive ? 0.85 * pulse : 0.14;
-        ring.scale.setScalar(isActive ? 1.03 + (reducedMotion ? 0 : Math.sin(t * 3.2) * 0.025) : 1);
+        const mat = deviceRings[id].material as THREE.MeshBasicMaterial;
+        mat.opacity = activeIds.includes(id) ? 0.62 : 0.12;
       });
 
-      // Blinking server LEDs
+      // Gentle LED heartbeat on server
       ledMaterials.forEach((m, i) => {
         if (reducedMotion) {
-          m.color.setHex(i % 2 === 0 ? 0x62f2a8 : 0xa6f0c2);
+          m.color.setHex(0x7fdcb0);
         } else {
-          const on = Math.sin(t * (2.2 + (i % 3) * 0.9) + i * 1.4) > -0.15;
-          m.color.setHex(on ? (i % 2 === 0 ? 0x62f2a8 : 0xa6f0c2) : 0x163830);
+          const on = Math.sin(t * 1.8 + i * 1.7) > -0.3;
+          m.color.setHex(on ? 0x7fdcb0 : 0x224a3f);
         }
       });
 
-      // Switch link LEDs
-      swLedMats.forEach((m, i) => {
-        if (reducedMotion) {
-          m.color.setHex(0xa6f0c2);
-        } else {
-          const active = Math.sin(t * 4.5 + i * 0.9) > 0;
-          m.color.setHex(active ? 0xa6f0c2 : 0x20594d);
-        }
-      });
-
-      // Data flow packets (speed & visibility enhanced during Walkthrough Steps 2 & 4)
-      const isDnsFlow = step === 2;
-      const isTrustFlow = step === 4;
-      const speed = reducedMotion ? 0 : isDnsFlow ? 0.58 : isTrustFlow ? 0.44 : 0.24;
-
-      packetsRight.forEach((pkt, i) => {
-        const raw = (t * speed + i * 0.5) % 1;
-        // Step 2: client -> switch (1 -> 0); Step 4: bidirectional
-        const u = isTrustFlow && i === 1 ? raw : 1 - raw;
-        pkt.position.copy(curveRight.getPointAt(Math.max(0, Math.min(1, u))));
-        pkt.scale.setScalar(isDnsFlow || isTrustFlow ? 1.25 : 0.85);
-      });
-
-      packetsLeft.forEach((pkt, i) => {
-        const raw = (t * speed + i * 0.5 + 0.25) % 1;
-        // Step 2: switch -> ubuntu-dc (1 -> 0); Step 4: bidirectional
-        const u = isTrustFlow && i === 1 ? raw : 1 - raw;
-        pkt.position.copy(curveLeft.getPointAt(Math.max(0, Math.min(1, u))));
-        pkt.scale.setScalar(isDnsFlow || isTrustFlow ? 1.25 : 0.85);
-      });
+      // Show calm packet movement primarily during walkthrough steps 2 & 4
+      const showPackets = step === 2 || step === 4;
+      pktLeft.visible = showPackets;
+      pktRight.visible = showPackets;
+      if (showPackets) {
+        const u = reducedMotion ? 0.5 : 1 - ((t * 0.42) % 1);
+        pktRight.position.copy(curveRight.getPointAt(u));
+        pktLeft.position.copy(curveLeft.getPointAt(u));
+      }
 
       renderer.render(scene, camera);
     };
@@ -745,8 +642,7 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
         stopLoop();
         return;
       }
-      const elapsed = performance.now() * 0.001 - startTime;
-      renderOnce(elapsed);
+      renderOnce(performance.now() * 0.001 - startTime);
       if (!reducedMotion) {
         rafId = requestAnimationFrame(tick);
       } else {
@@ -757,9 +653,7 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
     const startLoop = () => {
       if (rafId === null && inView && tabVisible) {
         renderOnce(performance.now() * 0.001 - startTime);
-        if (!reducedMotion) {
-          rafId = requestAnimationFrame(tick);
-        }
+        if (!reducedMotion) rafId = requestAnimationFrame(tick);
       }
     };
 
@@ -814,23 +708,23 @@ export const ActiveDirectoryLab3D: React.FC<ActiveDirectoryLab3DProps> = ({
 
   if (webglFailed) {
     return (
-      <div className="st-lab-fallback" role="region" aria-label="Active Directory Home Lab topology overview">
+      <div className="st-lab-fallback" role="region" aria-label="Active Directory Home Lab overview">
         <div className="st-lab-fallback-node">
           <small className="st-mono">Domain Controller</small>
           <strong>ubuntu-dc</strong>
-          <span>Ubuntu Server · Samba AD · Internal DNS</span>
+          <span>Ubuntu Server · Samba Active Directory</span>
         </div>
         <div className="st-lab-fallback-link" aria-hidden="true">↔</div>
         <div className="st-lab-fallback-node">
           <small className="st-mono">Virtual Network</small>
           <strong>VMnet8 NAT</strong>
-          <span>VMware Workstation Switch</span>
+          <span>VMware Workstation</span>
         </div>
         <div className="st-lab-fallback-link" aria-hidden="true">↔</div>
         <div className="st-lab-fallback-node">
-          <small className="st-mono">Client Workstation</small>
+          <small className="st-mono">Client</small>
           <strong>Windows 10</strong>
-          <span>Joined to cyberlab.internal</span>
+          <span>cyberlab.internal</span>
         </div>
       </div>
     );
