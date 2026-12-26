@@ -385,6 +385,73 @@ body {
   margin-top: 26px;
 }
 
+/* Balanced 3-button hero CTA group */
+.st-lead .st-hero-actions {
+  gap: 12px;
+  align-items: stretch;
+}
+
+.st-lead .st-hero-actions .st-btn {
+  min-height: 48px;
+  padding: 12px 18px;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.st-btn-icon {
+  flex-shrink: 0;
+}
+
+.st-btn-outline {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  color: var(--ink);
+}
+
+.st-btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.st-btn-secondary {
+  background: var(--surface-card);
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.st-btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--surface-soft);
+}
+
+@media (max-width: 640px) {
+  .st-lead .st-hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .st-lead .st-hero-actions .st-hero-primary {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .st-lead .st-hero-actions .st-btn {
+    padding: 12px 10px;
+    font-size: 13px;
+    gap: 6px;
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+@media (max-width: 350px) {
+  .st-lead .st-hero-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── Theme-Aware Sage + Tide Portrait Frame (Photograph 100% Untouched) ── */
 .st-id.hero-portrait-frame {
   position: relative;

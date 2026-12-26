@@ -19,6 +19,10 @@ const MINT = '#b9ffdb';
 const LOGO_SVG_PATH =
   'M-83 -40L-43 43 2 -40H53C92 -40 92 6 54 6H14L-5 43M44 6L78 43';
 
+// Document-lifetime guard: resets on fresh document loads/new tabs,
+// persists across React StrictMode remounts and internal SPA navigation.
+let introEvaluatedForDocument = false;
+
 const pi = Math.PI;
 const tau = 2 * pi;
 const { sin, cos } = Math;
@@ -208,34 +212,42 @@ export const IntroBoot: React.FC = () => {
     setVisible(false);
   }, []);
 
-  // Effect 1: Decide once on initial mount whether to show the intro this session
+  // Effect 1: Decide once per document lifetime whether to play the intro (Option B)
   useEffect(() => {
-    if (checkedRef.current) return;
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        introEvaluatedForDocument = true;
+        setVisible(false);
+      }
+    };
+    window.addEventListener('pageshow', onPageShow);
+
+    if (checkedRef.current) {
+      return () => window.removeEventListener('pageshow', onPageShow);
+    }
     checkedRef.current = true;
+
+    if (introEvaluatedForDocument) {
+      return () => window.removeEventListener('pageshow', onPageShow);
+    }
+    introEvaluatedForDocument = true;
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const navEntry = performance.getEntriesByType?.('navigation')?.[0] as
       | PerformanceNavigationTiming
       | undefined;
-    const isBackForward = navEntry?.type === 'back_forward';
+    const navType = navEntry?.type;
+    const isReloadOrHistory =
+      navType === 'reload' ||
+      navType === 'back_forward' ||
+      navType === 'prerender';
 
-    if (reduced || location.pathname !== '/' || location.hash || isBackForward) {
-      return;
+    if (reduced || location.pathname !== '/' || location.hash || isReloadOrHistory) {
+      return () => window.removeEventListener('pageshow', onPageShow);
     }
 
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem('vr-seen') === '1';
-      if (!seen) {
-        sessionStorage.setItem('vr-seen', '1');
-      }
-    } catch {
-      seen = true;
-    }
-
-    if (!seen) {
-      setVisible(true);
-    }
+    setVisible(true);
+    return () => window.removeEventListener('pageshow', onPageShow);
   }, [location.pathname, location.hash]);
 
   // Effect 2: Run animation ONLY AFTER <div className="st-boot"> & <canvas> are committed in DOM
