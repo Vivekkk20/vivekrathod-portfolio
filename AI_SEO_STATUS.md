@@ -494,3 +494,24 @@ Reviewed live [public/llms.txt](file:///d:/projects/portfolio/public/llms.txt) (
 
 ### B. Simulated AI Crawler Compatibility (Strict Enforced CSP)
 - **`8/8` simulated UAs (`HTTP 200 OK`):** `Googlebot`, `Googlebot-Image`, `Bingbot`, `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot` all receive full `46,859 B` prerendered HTML with enforced CSP (`0` blocks, `0` `noindex`). *(Simulated UA tests — not verified provider crawler visits.)*
+
+
+---
+
+## 20. Day 18 GEO & AI Identity Recognition Audit (`2026-12-27`)
+
+*(Read-only verification against production commit `9a46ad7` / `dpl_8PvewhHmcQwbLo2kYnscSEPdB8tE` — zero source edits, zero deployments, zero external account changes. **Claude completely skipped per user instruction.**)*
+
+### A. Day 16 (`Dec 25`) vs Day 18 (`Dec 27`) AI Platform Matrix
+
+| Platform | Day 16 (`Dec 25`) | Day 18 (`Dec 27`) | Key Findings |
+| --- | --- | --- | --- |
+| **ChatGPT Search** (`?temporary-chat=true&hints=search`, 6 fresh chats) | `3/6` id / **`1/6`** portfolio (`Q6`, mirror persisted) | **`3/6` id (`Q3 #1/3`, `Q4 #2/2`, `Q6 #1/4`) / `3/6` direct portfolio citations (`+2`!)** | **`github.itlym.cn/Vivekkk20` mirror: `0/6` (GONE!)**; canonical `github.com/Vivekkk20` cited directly (`Q4`) + source button (`Q6`). **`0/6` SignalHire `"Analyst"`**, **`0/6` wrong images**. Gap: ADYPU Pune (`vivekrathodportfolio.netlify.app`) appeared in `3/6` (`Q2 #5/9`, `Q4 #1/2`, `Q6 #2/4`). |
+| **Google Gemini** (`Temporary Chat`, 6 fresh chats) | `4/6` id / `4/6` direct portfolio chips | **`5/6` id** (`Q2 #5/5`, `Q3 #1/3`, `Q4 #1 sole`, `Q5 #1/4`, `Q6 #1/3`) / **`3/6` direct portfolio chips** (`Q3 /about`, `Q4 /`, `Q6 /`) | **0/6 ADYPU confusion, 0/6 inaccuracies**; `Q4` cites canonical GitHub for NetGuard. `Q1` remained ambiguous without chip. |
+| **Google AI Mode** (`udm=50&pws=0`) | `Cyber`: `#2` (LinkedIn only) | **`4/5` direct portfolio citations!** (`Vivek Rathod` → `/about`; `Nashik` → `/`, `/about`, `/education`; `Cyber` → `/`, `/about`, LI; `EH` → `/`, `/about`, `/expertise`, LI) | First-ever bare **`Vivek Rathod`** direct citation in Google AI Mode; only `Who is Vivek Rathod?` omitted. |
+| **Microsoft Copilot** (`bing.com/copilotsearch`) | Recognizes target `#1` (LI + GH repo) | **`Who is Vivek Rathod in cybersecurity?`: `#1`** (LinkedIn only); `Who is` absent | Portfolio URL still not cited in Copilot. |
+| **Claude Web Search** | Blocked (`login`) | **Skipped completely** | Excluded per Day 18 instructions. |
+
+### B. Correlation & Practical Disambiguation Notes
+- **Mirror Disappearance & Citation Jump:** ChatGPT dropped `github.itlym.cn/Vivekkk20` (`0/6`) and jumped from `1/6 → 3/6` direct `vivekrathod-portfolio.vercel.app` citations alongside Google's Dec 25 `/` recrawl and Dec 26 sitemap refresh — *note: correlation only; do not claim direct causation without internal retrieval logs.*
+- **Single Highest-Leverage Remaining GEO Gap:** Displacing ADYPU Pune (`vivekrathodportfolio.netlify.app`) on ChatGPT `Q4` and capturing `Q1`/`Q2`/`Q5` requires independent third-party authority (`Dev.to`, `Hashnode`, `Gravatar`, `Peerlist` + original technical articles linking `vivekrathod-portfolio.vercel.app` and `github.com/Vivekkk20`).

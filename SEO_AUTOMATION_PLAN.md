@@ -94,3 +94,24 @@ Following the **Sage + Tide** redesign, updated studio portrait, strict enforced
 **Cron Cadence (Starting Jan 1, 2027):**
 - **Daily (`09:00 IST`, cron `30 3 * * *`):** Lightweight technical health, security headers, CSP, prerender integrity, portrait, and route check. Opens a GitHub Issue **only** if a critical regression occurs.
 - **Weekly (Monday `09:30 IST`, cron `0 4 * * 1`):** Full digest combining GSC Search Analytics (`7d` vs prior `7d` + exact-name `"vivek rathod"` query), GSC URL Inspection (5 priority identity pages), Bing Webmaster API stats, PageSpeed Insights scores, broken-link check, and a concise manual checklist reminder for ChatGPT/Claude/Gemini/Vercel Speed Insights.
+
+
+---
+
+## 8. Final Implementation Checklist (Prepared Day 18 — Dec 27, 2026)
+
+> **Do NOT create credentials or build the bot before December 31, 2026.**
+
+| Checklist Item | Specification | Automation Type |
+| --- | --- | --- |
+| **1. Required API Credentials** | Google Cloud Service Account JSON (Search Console API read-only); Bing Webmaster API Key (read-only); optional Google PSI API key | Automated (GitHub Actions) |
+| **2. Authentication Methods** | Service Account **Restricted** user on GSC property; API key header for Bing WMT; default `GITHUB_TOKEN` for Issues/commits | Automated |
+| **3. GitHub Actions Secrets** | `GSC_SERVICE_ACCOUNT_JSON`, `BING_WEBMASTER_API_KEY`, optional `PAGESPEED_API_KEY`, optional `ALERT_WEBHOOK_URL` | Stored in GitHub Secrets only |
+| **4. Minimum Permissions** | `contents: write` (only for `reports/seo-history/` JSON/MD snapshots) + `issues: write` (critical regression alerts only); **no** Vercel deploy token | Least privilege |
+| **5. Workflow Schedules** | Daily `09:00 IST` (`30 3 * * *`) technical/CSP/route health; Weekly Mon `09:30 IST` (`0 4 * * 1`) full digest + historical diff | Serverless (PC can be off) |
+| **6. Report Storage** | Committed tiny JSON snapshots + weekly Markdown summaries under `reports/seo-history/` | Repo history |
+| **7. Notification Delivery** | Open/comment on a GitHub Issue **only** on critical failure (HTTP ≠ 200, missing canonical/GSC/Bing tag, CSP weakening, `noindex`, JSON-LD error, indexed-page drop); email via repo Watch or optional webhook | Zero spam when healthy |
+| **8. Failure Handling** | Non-zero exit on unexpected fetch/schema error; retry transient `5xx`/`429` with backoff; mark anti-bot domains (LinkedIn `999`) as *skip/warn*; never auto-modify production code | Safe fail-closed |
+| **9. Free-Tier Usage Limits** | GitHub Actions public repo (unlimited standard runners); GSC API `1,200 q/min`; URL Inspection `2,000 q/day`; PSI API `25,000 q/day` with free key | `$0 / month` |
+| **10. Fully Automated vs. Manual** | **Automated:** 15-route uptime, CSP/headers, canonical/meta/JSON-LD, sitemap/robots/`llms.txt`/IndexNow/portrait/favicon, GSC Search Analytics + URL Inspection, Bing WMT API, PSI lab CWV, historical diffs, alerts.<br>**Manual Spot Checks:** Consumer UI answers on ChatGPT Search, Claude, Google Gemini, Google AI Mode, Bing Copilot, and Vercel Hobby Speed Insights field data. | Honest split |
+| **11. Manual Setup Needed on Dec 31** | Create GCP Service Account + add as Restricted GSC user; copy Bing WMT API key; add GitHub Secrets; run one dry-run `workflow_dispatch`; confirm clean activation for **January 1, 2027**. | One-time setup |
