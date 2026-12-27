@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../../data/portfolioData';
 import { WaveCanvas } from './WaveCanvas';
 
@@ -29,6 +30,14 @@ export const Footer: React.FC = () => {
           <a className="st-btn" href={`mailto:${PERSONAL_INFO.email}`}>
             Email Directly ↗
           </a>
+          <a
+            className="st-btn"
+            href="/resume.pdf"
+            download="Vivek_Rathod_Resume.pdf"
+          >
+            <Download size={16} aria-hidden="true" className="st-btn-icon" />
+            Download Resume
+          </a>
         </div>
 
         <div className="st-footer-links">
@@ -39,9 +48,6 @@ export const Footer: React.FC = () => {
           <Link to="/education">Education</Link>
           <Link to="/certifications">Certifications</Link>
           <Link to="/contact">Contact</Link>
-          <a href="/resume.pdf" download="Vivek_Rathod_Resume.pdf">
-            Resume PDF
-          </a>
           <a href={PERSONAL_INFO.githubUrl} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>

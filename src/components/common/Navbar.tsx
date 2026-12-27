@@ -48,7 +48,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
         <a
           className="st-btn"
           href="/resume.pdf"
-          download="Vivek_Rathod_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           Resume ↗
         </a>

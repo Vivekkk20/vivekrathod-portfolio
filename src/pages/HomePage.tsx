@@ -1,6 +1,5 @@
 import React, { Suspense, useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, Download } from 'lucide-react';
 import { HeroPortrait3D } from '../components/hero/HeroPortrait3D';
 import { WaveCanvas } from '../components/common/WaveCanvas';
 import { ProjectCard3D } from '../components/projects/ProjectCard3D';
@@ -135,9 +134,9 @@ export const HomePage: React.FC = () => {
           <p>{PERSONAL_INFO.tagline}</p>
           <p>{PERSONAL_INFO.heroDescription}</p>
 
-          <div className="st-actions st-hero-actions">
+          <div className="st-actions">
             <a
-              className="st-btn st-solid st-hero-primary"
+              className="st-btn st-solid"
               href="#projects"
               onPointerMove={handleBtnMove}
               onPointerLeave={handleBtnLeave}
@@ -145,25 +144,14 @@ export const HomePage: React.FC = () => {
               Explore My Work <span>↓</span>
             </a>
             <a
-              className="st-btn st-btn-outline"
+              className="st-btn"
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               onPointerMove={handleBtnMove}
               onPointerLeave={handleBtnLeave}
             >
-              <Eye size={16} aria-hidden="true" className="st-btn-icon" />
-              View Resume
-            </a>
-            <a
-              className="st-btn st-btn-secondary"
-              href="/resume.pdf"
-              download="Vivek_Rathod_Resume.pdf"
-              onPointerMove={handleBtnMove}
-              onPointerLeave={handleBtnLeave}
-            >
-              <Download size={16} aria-hidden="true" className="st-btn-icon" />
-              Download Resume
+              Resume <span>↗</span>
             </a>
           </div>
 
