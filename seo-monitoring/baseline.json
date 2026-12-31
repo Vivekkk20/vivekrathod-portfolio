@@ -1,0 +1,42 @@
+{
+  "recordedAt": "2026-12-29",
+  "source": "Day 20 verified audit (SEO_STATUS.md & AI_SEO_STATUS.md)",
+  "productionCommit": "7f1c9d6",
+  "technical": {
+    "canonicalRoutes": 15,
+    "sitemapUrlCount": 15,
+    "cspEnforced": true,
+    "expertiseParamIssueOpen": true
+  },
+  "gsc": {
+    "window": "3m (Dec 9–27, 2026)",
+    "totalImpressions": 122,
+    "totalClicks": 29,
+    "overallCtr": 23.8,
+    "overallPosition": 5.8,
+    "exactNameImpressions": 38,
+    "exactNameClicks": 18,
+    "exactNamePosition": 4.3,
+    "indexedUrlsTotal": 6,
+    "indexedParameterizedUrls": 3,
+    "externalBacklinks": 3,
+    "internalLinks": 5
+  },
+  "geo": {
+    "lastVerifiedDate": "2026-12-29",
+    "note": "Manual consumer UI observations; Claude excluded.",
+    "googleImagesBareName": 3,
+    "googleImagesBest": 1,
+    "chatgptRecognition": "2/6",
+    "chatgptCitations": "2/6",
+    "geminiRecognition": "6/6",
+    "geminiCitations": "5/6",
+    "googleAiModeCitations": "3/5"
+  },
+  "performance": {
+    "lighthouseProductionCommit": "9a46ad7",
+    "mobilePerfMedian": 94,
+    "desktopPerfMedian": 98,
+    "certificationsDesktopLabPerf": 99
+  }
+}

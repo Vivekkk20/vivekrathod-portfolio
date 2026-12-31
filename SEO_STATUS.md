@@ -999,3 +999,63 @@ Updated README author attribution cleanly (preserving all existing docs, license
 - **Recommended Day 19–20 Focus:**
   1. **Day 19:** Obtain approval to launch **Dev.to** + Article 1 (**StegoVault**) and **Gravatar** (highest leverage to displace ADYPU Netlify on ChatGPT & break bare `"Vivek Rathod"` Page 1). Manually re-check Bing WMT when signed in.
   2. **Day 20:** Complete **Hashnode** + **Peerlist** (if approved), verify `/certifications` Desktop RES (`70` → investigate certificate thumbnails/bundle only if approved), then close Day 20 ahead of **Dec 30 final audit** and **Dec 31 SEO Sentinel build**.
+
+
+---
+
+## 25. Day 20 Final Optimization-Phase Audit (`2026-12-29`)
+
+*(Final scheduled day of active SEO & GEO optimization phase. Read-only audit against actual current production commit **`7f1c9d6`** / Vercel deployment **`dpl_EiC2NvenExRa8a1y8SizpH8mcVnR`** (`READY`, deployed Dec 27). Zero source edits, zero deployments, zero repeated indexing requests, zero IndexNow submissions, zero external account creations. **Claude skipped completely.** No Day 19 report existed — comparison baseline is **Day 18 (`Dec 27`)**.)*
+
+### A. Day 18 (`Dec 27`) vs Day 20 (`Dec 29`) Comparison
+
+| Metric / Signal | Day 18 (`Dec 27`) | Day 20 (`Dec 29`) | Change / Notes |
+| --- | --- | --- | --- |
+| **GSC Total (`3m`, Dec 9–27)** | `89` imp, `18` clicks, `20.2%`, pos `6.7` | **`122` imp (`+33`), `29` clicks (`+11`), `23.8%` CTR, avg pos `5.8` (`-0.9`)** | `7d` (`Dec 21–27`): `72` imp, `20` clicks, `27.8%`, pos `4.3`; `24h`: `3` imp, `1` click, pos `5.3` |
+| **GSC Exact-Name (`"vivek rathod"`)** | `7d/3m`: `22` imp, `9` clicks, `40.9%`, pos `4.8` | **`3m`: `38` imp (`+16`), `18` clicks (`+9`), `47.4%` CTR, pos `4.3` (`-0.5`)** | `7d`: `37` imp, `18` clicks, `48.6%`, pos `4.0`; `24h`: `1` imp, `1` click, pos `1.0` |
+| **GSC Confirmed Indexed Pages** | `3` indexed / `12` not indexed | **`6` indexed (`+3`!) / `13` not indexed** (`12` discovered, `1` alternate canonical) | New indexed: `/expertise?cat=cat-development`, `?cat=cat-defensive`, `?cat=cat-networking` |
+| **GSC Sitemap (`/sitemap.xml`)** | `Success`, `15` URLs (`Dec 26`) | **`Success`, `15` URLs, last read `Dec 26, 2026`** | Unchanged |
+| **GSC Links** | `3` external / `5` internal | **`3` external (`github.com` → `/` `2`, `/education` `1`) / `5` internal** | Unchanged |
+| **Google Organic (`pws=0`)** | Bare NR; `Who is` `#4`; `Nashik` `#1`; `Cyber` `#1`; `EH` `#1` LI / `#2` `/`; `Port` `#1` | **Bare NR (inline Images pack hit); `Who is` `#7` (`/about`); `Nashik` `#1` (`/`), `#3` (GH), `#6`; `Cyber` `#1` (`/`), `#2` (LI), `#3` (`/about`), `#4` (GH), `#6` (`/education`); `EH` `#1` (LI), `#2` (`/`), `#3` (GH), `#4` (`/about`), `#7` (`/expertise?cat=cat-defensive`); `Port` `#1` (`/`), `#5`, `#7`** | Caveat: Chrome profile signed into Google (`pws=0`, footer says `Results are not personalised`) |
+| **Google Images (`tbm=isch&pws=0`)** | Bare `#1`; `Nashik` `#1`; `Cyber` `#1, #2`; `EH` `#2` | **Bare `#3` (still Top 5!)** (`/` dark-blazer studio portrait + `#18` `/about`); `Nashik` **`#1, #3`**; `Cyber` **`#1, #2`**; `EH` **`#2, #3`** | New studio portrait consistently top 3 across all 4 queries |
+| **Google AI Mode (`udm=50`)** | `4/5` direct citations (incl. bare) | **`3/5` direct citations** (`Nashik`, `Cyber`, `EH`); bare `Vivek Rathod` & `Who is` omitted today | AI Overview (`All` SERP): `Nashik`, `Cyber`, `EH`, `Portfolio` cite target; bare & `Who is` do not |
+| **Bing WMT / Organic / Copilot** | Login wall / challenge / `#1` `Cyber` (LI only) | **Bing WMT login wall**; **Bing/Copilot `execute_url` permission timed out** | Unavailable today — stopped cleanly without bypassing |
+| **Vercel Analytics & Speed Insights** | `58` V, `206` PV, `53%` B; D `100`, M `100`, `/certs` `70` | **Permission prompt timed out on `vercel.com`** (`execute_url`) | Unavailable today (lab Lighthouse `/certifications` Desktop ran: **Perf `99`**, `BP 100`, `SEO 100`, `A11y 93`, `FCP/LCP 721ms`, `TBT 0ms`, `CLS 0.0266`) |
+| **GitHub Automation** | `9` sync + `8` Snake (`Dec 26`) | **`11` daily `Sync GitHub Profile README` runs `success` (Dec 28: `52273510650`) + `11` daily `Generate Contribution Snake` runs `success` (Dec 29: `52463166838`)** | 100% healthy (`raw.githubusercontent.com` had transient 10s timeout on `ascii-portrait.gif` fetch) |
+
+### B. `/expertise` Indexing Discrepancy — Root Cause Resolved
+- **Observed:** Bare `https://vivekrathod-portfolio.vercel.app/expertise` shows `URL is unknown to Google`, yet `/expertise` appeared in search results.
+- **Root Cause (Verified via URL Inspection):** Google crawled and indexed **3 query-parameterized URLs** (`?cat=cat-development`, `?cat=cat-defensive`, `?cat=cat-networking`) discovered from internal links on `/`. On `/expertise?cat=cat-development`, our user-declared canonical correctly points to `https://vivekrathod-portfolio.vercel.app/expertise`, **but Google selected the parameterized URL as canonical**.
+- **Recommended Fix (Awaiting Approval — Not Edited Today):** Change homepage category accordion links to clean `/expertise` (or client-side hash anchors `/expertise#cat-...`) so Google consolidates crawl equity onto the canonical bare `/expertise` URL.
+
+### C. `/certifications` Desktop Performance Diagnostic (Read-Only)
+- **Lab Lighthouse Desktop:** **Performance `99`**, **Best Practices `100`**, **SEO `100`**, **Accessibility `93`** (`FCP/LCP 721ms`, `TBT 0ms`, `CLS 0.0266`).
+- **Assets Loaded:** Zero heavy eager images (`index.js` `136 kB` gz, font `31 kB`, `react-vendor` `19 kB`, `index.css` `17 kB`). Day 18's Speed Insights `70` RES (`14` events) reflects small-sample real-user variance rather than a systemic bottleneck.
+- **Optional Future Fixes Flagged:** `select-name` and `label-content-name-mismatch` accessibility audits + minor `0.0266` CLS on the first card grid wrapper (`div.space-y-6 > div.grid > div.h-full > div.relative`).
+
+### D. Day 1 (`Dec 10`) to Day 20 (`Dec 29`) Historical Achievement Summary
+
+| Original Objective | Day 1 Baseline (`Dec 10`) | Day 20 Status (`Dec 29`) | Classification |
+| --- | --- | --- | --- |
+| **GSC Indexing** | `0` confirmed indexed (`14` sitemap URLs) | **`6` confirmed indexed** (`/`, `/about`, `/education`, 3 `/expertise?cat=...`) | **Partially achieved** |
+| **Exact-Name `"vivek rathod"` GSC** | `0` clicks / `0` imp (no data) | **`18` clicks, `38` imp, `47.4%` CTR, avg pos `4.3`** | **Achieved in observed tests** |
+| **Qualified Organic Visibility** | `0` portfolio Page 1 (`LI` `#1–#2`) | **`#1` Nashik, `#1` Cybersecurity, `#1` Portfolio, `#2` Ethical Hacker, `#7` Who is** | **Achieved in observed tests** |
+| **Bare `"Vivek Rathod"` Organic** | Not on Page 1 | Not in Page 1 organic web (inline Images pack hit!) | **Pending** |
+| **Google Images Portrait** | Not in top 5 (Day 2 LI `#24`) | **Bare `#3` (peak `#1` Day 18), Nashik `#1/#3`, Cyber `#1/#2`, EH `#2/#3`** | **Achieved in observed tests** |
+| **ChatGPT Identity & Citations** | Not tested Day 1 (Day 8: `1/6` portfolio) | **`2/6` id / `2/6` portfolio (`Q3, Q4`), `0/6` mirror, ADYPU `3/6`** | **Partially achieved** |
+| **Google Gemini Recognition** | Not tested Day 1 (Day 8: `4/6`) | **`6/6` id / `5/6` direct portfolio chips, `0/6` inaccuracies** | **Achieved in observed tests** |
+| **Google AI Mode** | LinkedIn-only / unavailable signed-out | **`3/5` direct portfolio citations** (peak `4/5` Day 18) | **Partially achieved** |
+| **Bing Index & Copilot** | `0` indexed (`Discovered not crawled`) | Day 16: `2` pages via `site:` + Copilot `#1` Cyber; **Day 20: login/permission blocked** | **Unable to verify (Day 20)** |
+| **External Backlinks & Profiles** | `0` reported in GSC | **`3` ext links (`github.com`)**; Dev.to/Hashnode/Gravatar/Peerlist not yet created | **Pending** |
+| **Technical SEO, Security & CWV** | No CSP, pre-redesign UI, no 3D lab | **`15/15` HTTP 200, strict CSP, `0` vulns, Mobile `94` / Desktop `98` LH, 3D C/F/G/I live** | **Achieved in observed tests** |
+| **GitHub Automation** | Manual README edits | **`11` consecutive daily sync + `11` Snake runs `success`** | **Achieved in observed tests** |
+
+
+---
+
+## 26. SEO Sentinel Implementation & Activation (`2026-12-31`)
+
+- **Status:** Implemented, tested (`16/16` offline tests + live dry-run PASS), merged to `main`, and scheduled to begin **January 1, 2027**.
+- **Code Location:** `scripts/sentinel/` (zero new npm dependencies), `seo-monitoring/` (`baseline.json` + `README.md`), `.github/workflows/seo-sentinel-daily.yml` (`09:00 IST` / `30 3 * * *` UTC), `.github/workflows/seo-sentinel-weekly.yml` (`Mon 09:30 IST` / `0 4 * * 1` UTC).
+- **Guardrails:** Read-only monitoring & GitHub Issues alerting (`seo-sentinel-alert`) only; reports uploaded as 90-day GitHub Actions artifacts (zero repo churn, zero Vercel rebuild loops); **Claude completely excluded**.
+- **Optional Credentials Status:** `GSC_SERVICE_ACCOUNT_JSON`, `BING_WEBMASTER_API_KEY`, and `PAGESPEED_API_KEY` not yet configured — modules gracefully report `disabled` until added.
