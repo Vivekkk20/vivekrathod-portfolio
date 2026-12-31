@@ -1,0 +1,64 @@
+name: SEO Sentinel Weekly
+
+on:
+  schedule:
+    # Weekly Monday 09:30 AM IST (04:00 UTC) — scheduled monitoring begins January 1, 2027
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run weekly audit without opening/closing GitHub Issues"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: seo-sentinel-weekly
+  cancel-in-progress: false
+
+jobs:
+  weekly-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run SEO Sentinel offline tests
+        run: node --test scripts/sentinel/tests/sentinel.test.mjs
+
+      - name: Execute Weekly SEO Sentinel Audit
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/sentinel/run.mjs --mode=weekly --dry-run
+          else
+            node scripts/sentinel/run.mjs --mode=weekly
+          fi
+
+      - name: Upload weekly report artifact
+        if: always() && inputs.dry_run != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-sentinel-weekly-${{ github.run_id }}
+          path: |
+            seo-monitoring/latest.json
+            seo-monitoring/history/
+            seo-monitoring/reports/
+            seo-monitoring/weekly/
+          retention-days: 90
+          if-no-files-found: ignore
