@@ -60,6 +60,24 @@ export async function runGithubHealthAudit({
       });
     }
 
+    const snakeRun = await fetchLatestRun(
+      REPO_OWNER,
+      PROFILE_REPO,
+      'snake.yml',
+      token,
+      fetchImpl
+    );
+    workflows.push({ repo: `${REPO_OWNER}/${PROFILE_REPO}`, ...snakeRun });
+    if (snakeRun.consecutiveFailures >= 2) {
+      findings.push({
+        id: 'gh-workflow-snake-failing',
+        severity: 'warning',
+        title: 'Generate Contribution Snake workflow failing repeatedly',
+        detail: `${snakeRun.consecutiveFailures} consecutive failures on ${REPO_OWNER}/${PROFILE_REPO}:${snakeRun.workflowFile}.`,
+        recommendation: 'Inspect GitHub Actions logs for snake.yml in Vivekkk20/Vivekkk20.',
+      });
+    }
+
     // Check profile repo accessibility & README backlink
     const readmeRes = await safeFetch(
       `https://raw.githubusercontent.com/${REPO_OWNER}/${PROFILE_REPO}/main/README.md`,

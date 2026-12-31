@@ -34,6 +34,22 @@ async function main() {
   const weekLabel = getIsoWeek(now);
   const outRoot = path.resolve('seo-monitoring');
   const baseline = readJsonIfExists(path.join(outRoot, 'baseline.json'));
+  const previousSnapshot = readJsonIfExists(path.join(outRoot, 'previous.json'));
+  const comparisonReference = previousSnapshot
+    ? {
+        recordedAt: previousSnapshot.date,
+        gsc: previousSnapshot.searchConsole?.dataAvailable
+          ? {
+              totalImpressions: previousSnapshot.searchConsole.totals28d?.impressions ?? null,
+              totalClicks: previousSnapshot.searchConsole.totals28d?.clicks ?? null,
+              exactNamePosition: previousSnapshot.searchConsole.exactName28d?.position ?? null,
+            }
+          : baseline?.gsc || null,
+        technical: {
+          sitemapUrlCount: previousSnapshot.technical?.sitemapUrlCount ?? baseline?.technical?.sitemapUrlCount ?? null,
+        },
+      }
+    : baseline;
 
   const [technical, searchConsole, bing, pagespeed, githubHealth] = await Promise.all([
     runTechnicalAudit(),
@@ -51,7 +67,7 @@ async function main() {
     ...(githubHealth.findings || []),
   ];
 
-  const comparison = compareSnapshots({ technical, searchConsole }, baseline);
+  const comparison = compareSnapshots({ technical, searchConsole }, comparisonReference);
   const findings = [...rawFindings, ...comparison.warnings];
 
   const hasCritical = findings.some((f) => f.severity === 'critical');

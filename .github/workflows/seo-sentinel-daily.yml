@@ -37,6 +37,11 @@ jobs:
       - name: Run SEO Sentinel offline tests
         run: node --test scripts/sentinel/tests/sentinel.test.mjs
 
+      - name: Restore previous Sentinel snapshot from latest artifact
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/sentinel/fetch-prev-artifact.mjs
+
       - name: Execute Daily SEO Sentinel Audit
         env:
           GITHUB_TOKEN: ${{ github.token }}
